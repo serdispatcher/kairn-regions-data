@@ -66,6 +66,8 @@ def download_skadi_srtm1_gz(la: int, lo: int) -> bytes | None:
 def cmd_check_only(args: argparse.Namespace) -> None:
     manifest = json.load(open(args.manifest, encoding="utf-8"))
     country_arg = (args.country or "all_pending").strip().lower() or "all_pending"
+    if country_arg.startswith("country:"):
+        country_arg = country_arg.split(":", 1)[1].strip() or "all_pending"
     if country_arg in ("all", "all_pending"):
         candidates = list(rc.COUNTRIES)
     else:
