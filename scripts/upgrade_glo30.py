@@ -65,12 +65,13 @@ def download_skadi_srtm1_gz(la: int, lo: int) -> bytes | None:
 
 def cmd_check_only(args: argparse.Namespace) -> None:
     manifest = json.load(open(args.manifest, encoding="utf-8"))
-    if args.country in ("all", "all_pending"):
+    country_arg = (args.country or "all_pending").strip().lower() or "all_pending"
+    if country_arg in ("all", "all_pending"):
         candidates = list(rc.COUNTRIES)
     else:
-        if args.country not in rc.COUNTRIES:
-            raise SystemExit(f"Unknown country '{args.country}'. Available: {', '.join(rc.COUNTRIES)}")
-        candidates = [args.country]
+        if country_arg not in rc.COUNTRIES:
+            raise SystemExit(f"Unknown country '{country_arg}'. Available: {', '.join(rc.COUNTRIES)}")
+        candidates = [country_arg]
 
     countries_to_upgrade = []
     for c in candidates:
