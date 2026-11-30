@@ -1,0 +1,158 @@
+name: Upgrade DEM Tiles to Copernicus GLO-30 (30m)
+
+on:
+  workflow_dispatch:
+    inputs:
+      country:
+        description: "Country key (e.g. georgia, alps, nepal) or 'all_pending'"
+        type: string
+        required: true
+        default: 'all_pending'
+      max_parallel:
+        description: 'Max parallel country jobs'
+        type: string
+        required: true
+        default: '4'
+
+concurrency:
+  group: kairn-glo30-upgrade
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    name: Plan GLO-30 Tile Upgrades
+    runs-on: ubuntu-latest
+    outputs:
+      has_updates: ${{ steps.check.outputs.has_updates }}
+      countries_matrix: ${{ steps.check.outputs.countries_matrix }}
+    steps:
+      - name: Checkout scripts and manifest
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            manifest.json
+
+      - name: Find countries with non-GLO-30 tiles
+        id: check
+        run: |
+          python3 scripts/upgrade_glo30.py \
+            --check-only \
+            --manifest manifest.json \
+            --country "${{ inputs.country }}" \
+            --github-output "$GITHUB_OUTPUT"
+
+      - name: Ensure regions-latest release exists
+        if: steps.check.outputs.has_updates == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view regions-latest >/dev/null 2>&1 || \
+            gh release create regions-latest \
+              --title "Kairn Offline Regions & GLO-30 DEM Assets" \
+              --notes "Pre-built regional vector/POI packs and Copernicus DEM GLO-30 1-arcsec HGT tiles."
+
+  build-and-upload:
+    name: GLO-30 (${{ matrix.country }})
+    needs: plan
+    if: needs.plan.outputs.has_updates == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        country: ${{ fromJson(needs.plan.outputs.countries_matrix) }}
+    steps:
+      - name: Checkout builder scripts
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            manifest.json
+
+      - name: Build GLO-30 1-arcsec HGT tiles
+        run: |
+          python3 scripts/upgrade_glo30.py \
+            --build-country "${{ matrix.country }}" \
+            --manifest manifest.json \
+            --out-dir build/assets \
+            --meta-out "build/meta_tiles_${{ matrix.country }}.json" \
+            --work-dir build/work \
+            --release-tag regions-latest \
+            --repo "${{ github.repository }}"
+
+      - name: Upload GLO-30 tiles to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          ASSETS=(build/assets/*)
+          if [ ${#ASSETS[@]} -eq 0 ]; then
+            echo "No new GLO-30 tile assets generated for ${{ matrix.country }}"
+            exit 0
+          fi
+          for attempt in 1 2 3 4 5; do
+            if gh release upload regions-latest "${ASSETS[@]}" --clobber; then
+              echo "Uploaded ${#ASSETS[@]} GLO-30 tiles for ${{ matrix.country }}"
+              exit 0
+            fi
+            echo "Upload attempt $attempt failed; retrying in $((attempt * 5))s..."
+            sleep $((attempt * 5))
+          done
+          echo "Failed to upload release assets after 5 attempts" >&2
+          exit 1
+
+      - name: Upload tile metadata artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: meta-tiles-${{ matrix.country }}
+          path: build/meta_tiles_${{ matrix.country }}.json
+          retention-days: 3
+
+  update-manifest:
+    name: Update manifest.json (GLO-30)
+    needs: [plan, build-and-upload]
+    if: always() && needs.plan.outputs.has_updates == 'true' && (needs.build-and-upload.result == 'success' || needs.build-and-upload.result == 'failure')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout manifest
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            manifest.json
+            scripts
+
+      - name: Download tile metadata artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: meta-tiles-*
+          merge-multiple: true
+          path: build/meta
+
+      - name: Merge GLO-30 tile metadata into manifest.json
+        run: |
+          python3 scripts/upgrade_glo30.py \
+            --merge-meta build/meta \
+            --manifest manifest.json
+
+      - name: Commit and push manifest.json
+        run: |
+          if git diff --quiet manifest.json; then
+            echo "manifest.json unchanged; skipping commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "Upgrade DEM tiles to Copernicus GLO-30 ($(date -u +%Y-%m-%d))"
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git pull --rebase origin main
+          done
+          exit 1
