@@ -11,12 +11,6 @@ on:
         type: string
         required: true
         default: 'all'
-          - spain
-          - scotland
-          - iceland
-          - morocco
-          - romania
-          - usa
       force:
         description: 'Force rebuild even if Geofabrik data is newer by less than min_age_days'
         type: boolean
