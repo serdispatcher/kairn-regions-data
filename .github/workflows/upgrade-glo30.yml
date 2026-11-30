@@ -75,14 +75,20 @@ jobs:
             manifest.json
 
       - name: Build GLO-30 1-arcsec HGT tiles
+        id: build
         run: |
+          TAG="regions-latest"
+          if [[ "${{ matrix.country }}" == "russia" ]]; then
+            TAG="glo30-tiles-2"
+          fi
+          echo "release_tag=$TAG" >> "$GITHUB_OUTPUT"
           python3 scripts/upgrade_glo30.py \
             --build-country "${{ matrix.country }}" \
             --manifest manifest.json \
             --out-dir build/assets \
             --meta-out "build/meta_tiles_${{ matrix.country }}.json" \
             --work-dir build/work \
-            --release-tag regions-latest \
+            --release-tag "$TAG" \
             --repo "${{ github.repository }}"
 
       - name: Upload GLO-30 tiles to GitHub Release
@@ -95,16 +101,30 @@ jobs:
             echo "No new GLO-30 tile assets generated for ${{ matrix.country }}"
             exit 0
           fi
-          for attempt in 1 2 3 4 5; do
-            if gh release upload regions-latest "${ASSETS[@]}" --clobber; then
-              echo "Uploaded ${#ASSETS[@]} GLO-30 tiles for ${{ matrix.country }}"
-              exit 0
+          TAG="${{ steps.build.outputs.release_tag }}"
+          gh release view "$TAG" >/dev/null 2>&1 || \
+            gh release create "$TAG" \
+              --title "Kairn GLO-30 DEM Assets ($TAG)" \
+              --notes "Copernicus DEM GLO-30 1-arcsec HGT tiles."
+          BATCH_SIZE=40
+          TOTAL=${#ASSETS[@]}
+          for ((i=0; i<TOTAL; i+=BATCH_SIZE)); do
+            CHUNK=("${ASSETS[@]:i:BATCH_SIZE}")
+            ok=0
+            for attempt in 1 2 3 4 5; do
+              if gh release upload "$TAG" "${CHUNK[@]}" --clobber; then
+                ok=1
+                break
+              fi
+              echo "Upload batch $i attempt $attempt failed; retrying in $((attempt * 5))s..."
+              sleep $((attempt * 5))
+            done
+            if [ "$ok" -ne 1 ]; then
+              echo "Failed to upload release batch starting at $i after 5 attempts" >&2
+              exit 1
             fi
-            echo "Upload attempt $attempt failed; retrying in $((attempt * 5))s..."
-            sleep $((attempt * 5))
           done
-          echo "Failed to upload release assets after 5 attempts" >&2
-          exit 1
+          echo "Uploaded $TOTAL GLO-30 tiles to $TAG for ${{ matrix.country }}"
 
       - name: Upload tile metadata artifact
         uses: actions/upload-artifact@v4
