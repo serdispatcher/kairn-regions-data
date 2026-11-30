@@ -91,20 +91,21 @@ def cmd_check_only(args: argparse.Namespace) -> None:
 
 
 def cmd_build_country(args: argparse.Namespace) -> None:
+    country = args.build_country
     manifest = json.load(open(args.manifest, encoding="utf-8"))
-    pending = pending_tiles_for_country(args.country, manifest)
+    pending = pending_tiles_for_country(country, manifest)
     os.makedirs(args.out_dir, exist_ok=True)
     os.makedirs(args.work_dir, exist_ok=True)
     cog_cache = os.path.join(args.work_dir, "cog_cache")
     os.makedirs(cog_cache, exist_ok=True)
 
     if not pending:
-        print(f"All tiles for '{args.country}' are already GLO-30.", flush=True)
+        print(f"All tiles for '{country}' are already GLO-30.", flush=True)
         with open(args.meta_out, "w", encoding="utf-8") as f:
             json.dump({"tiles": {}}, f, indent=2)
         return
 
-    print(f"Building {len(pending)} GLO-30 tiles for '{args.country}'...", flush=True)
+    print(f"Building {len(pending)} GLO-30 tiles for '{country}'...", flush=True)
 
     # Prefetch needed COGs + East/South/SE neighbors for seamless 1-pixel borders
     cog_coords = set()
@@ -132,7 +133,8 @@ def cmd_build_country(args: argparse.Namespace) -> None:
         source_tag = "glo30"
         try:
             raw_bytes, _ = glo30.build_grid_registered_hgt_bytes(la, lo, cog_cache, decoded_cache)
-        except Exception:
+        except Exception as exc:
+            print(f"  [{idx}/{len(pending)}] {tname}: GLO-30 COG error ({exc}), trying Skadi SRTM1...", flush=True)
             raw_bytes = None
 
         if raw_bytes is None or len(raw_bytes) != RAW_HGT_BYTES_1S:
@@ -161,7 +163,7 @@ def cmd_build_country(args: argparse.Namespace) -> None:
 
     with open(args.meta_out, "w", encoding="utf-8") as f:
         json.dump({"tiles": tiles_meta}, f, ensure_ascii=False, indent=2)
-    print(f"Built {len(tiles_meta)}/{len(pending)} GLO-30 tiles for '{args.country}'.", flush=True)
+    print(f"Built {len(tiles_meta)}/{len(pending)} GLO-30 tiles for '{country}'.", flush=True)
 
 
 def cmd_merge_meta(args: argparse.Namespace) -> None:
