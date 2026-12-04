@@ -766,7 +766,7 @@ def build_region_pack(
     os.remove(gseq)
 
     # 5. POIs: curated + GeoNames + OSM
-    tile_set = set(reg["tiles"])
+    tile_set = {(int(t[0]), int(t[1])) for t in reg["tiles"]}
     buf_deg, min_buf_ele = 1.05, 1400.0
     candidates = []
     for pid, name, lat, lon, ele, ptype, prom in CURATED_PEAKS:
