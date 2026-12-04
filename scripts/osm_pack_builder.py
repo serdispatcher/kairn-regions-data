@@ -306,6 +306,158 @@ def extract_rings(geom):
     return []
 
 
+def extract_polygon_rings_with_holes(geom):
+    gtype = geom.get("type")
+    coords = geom.get("coordinates") or []
+    if gtype == "Polygon" and coords:
+        return [(coords[0], coords[1:])]
+    if gtype == "MultiPolygon":
+        return [(poly[0], poly[1:]) for poly in coords if poly]
+    return []
+
+
+def signed_polygon_area_m2(pts):
+    if len(pts) < 3:
+        return 0.0
+    lat0 = pts[0][0]
+    cos_lat = max(0.1, math.cos(math.radians(lat0)))
+    xy = [((lo - pts[0][1]) * 111320.0 * cos_lat, (la - lat0) * 111320.0) for la, lo in pts]
+    area2 = 0.0
+    for i in range(len(xy)):
+        x1, y1 = xy[i]
+        x2, y2 = xy[(i + 1) % len(xy)]
+        area2 += x1 * y2 - x2 * y1
+    return area2 * 0.5
+
+
+def polygon_area_m2(pts):
+    return abs(signed_polygon_area_m2(pts))
+
+
+def orient_ring(pts, ccw=True):
+    if len(pts) < 4:
+        return list(pts)
+    ring = list(pts)
+    if ring[-1] != ring[0]:
+        ring.append(ring[0])
+    sa = signed_polygon_area_m2(ring[:-1])
+    if (ccw and sa < 0.0) or (not ccw and sa > 0.0):
+        ring.reverse()
+    return ring
+
+
+_JUNK_WATER_TAGS = frozenset({
+    "wastewater",
+    "sewage",
+    "ditch",
+    "drain",
+    "pool",
+    "reflecting_pool",
+    "fountain",
+})
+_RIVER_AREA_WATER_TAGS = frozenset({"river", "riverbank", "canal", "lagoon"})
+
+
+def process_water_feature(rid, feat, within_region_bbox, idx_state):
+    """Converts one OSM water GeoJSON feature into Kairn Trail records and water-only records."""
+    geom, props = feat.get("geometry") or {}, feat.get("properties") or {}
+    ww = (props.get("waterway") or "").lower()
+    nat = (props.get("natural") or "").lower()
+    lu = (props.get("landuse") or "").lower()
+    name = (props.get("name:en") or props.get("name") or "").strip()[:50]
+    interm = props.get("intermittent") == "yes" or props.get("seasonal") == "yes"
+    diff = 1 if interm else 0
+    gtype = geom.get("type")
+
+    new_feats = []
+    new_wfeats = []
+
+    if ww in ("river", "stream") and gtype in ("LineString", "MultiLineString"):
+        kind = 7 if ww == "river" else 8
+        eps = 0.000045 if ww == "river" else 0.00006
+        for line in extract_rings(geom):
+            if len(line) < 2:
+                continue
+            raw_pts = [(c[1], c[0]) for c in line]
+            if not within_region_bbox(raw_pts):
+                continue
+            simp = rdp_simplify(raw_pts, eps)
+            if len(simp) >= 2:
+                idx_state[0] += 1
+                rec = {
+                    "id": f"{rid}_rv_{idx_state[0]}",
+                    "name": name,
+                    "ref": "",
+                    "is_marked": False,
+                    "difficulty": diff,
+                    "kind": kind,
+                    "points": simp,
+                }
+                new_feats.append(rec)
+                if kind == 7:
+                    new_wfeats.append(rec)
+    elif (nat == "water" or ww == "riverbank" or lu == "reservoir") and gtype in ("Polygon", "MultiPolygon"):
+        leisure = (props.get("leisure") or "").lower()
+        water_tag = (props.get("water") or "").lower()
+        if leisure == "swimming_pool" or water_tag in _JUNK_WATER_TAGS:
+            return new_feats, new_wfeats
+        kind = 12 if (ww == "riverbank" or water_tag in _RIVER_AREA_WATER_TAGS) else 9
+        tag_pref = "rva" if kind == 12 else "lk"
+        min_area = 600.0 if name else 1500.0
+        for outer_coords, inner_list in extract_polygon_rings_with_holes(geom):
+            if len(outer_coords) < 4:
+                continue
+            raw_outer = [(c[1], c[0]) for c in outer_coords]
+            if not within_region_bbox(raw_outer):
+                continue
+            if polygon_area_m2(raw_outer) < min_area:
+                continue
+            oriented_outer = orient_ring(raw_outer, ccw=True)
+            simp_outer = rdp_simplify(oriented_outer, 0.000045)
+            if len(simp_outer) < 4:
+                continue
+            if simp_outer[0] != simp_outer[-1]:
+                simp_outer.append(simp_outer[0])
+            idx_state[0] += 1
+            parent_id = f"{rid}_{tag_pref}_{idx_state[0]}"
+            outer_rec = {
+                "id": parent_id,
+                "name": name,
+                "ref": "",
+                "is_marked": False,
+                "difficulty": diff,
+                "kind": kind,
+                "points": simp_outer,
+            }
+            new_feats.append(outer_rec)
+            new_wfeats.append(outer_rec)
+            for i_idx, inner_coords in enumerate(inner_list):
+                if len(inner_coords) < 4:
+                    continue
+                raw_inner = [(c[1], c[0]) for c in inner_coords]
+                if polygon_area_m2(raw_inner) < 1200.0:
+                    continue
+                oriented_inner = orient_ring(raw_inner, ccw=False)
+                simp_inner = rdp_simplify(oriented_inner, 0.000045)
+                if len(simp_inner) < 4:
+                    continue
+                if simp_inner[0] != simp_inner[-1]:
+                    simp_inner.append(simp_inner[0])
+                isl_rec = {
+                    "id": f"{parent_id}_isl_{i_idx}",
+                    "name": "",
+                    "ref": "",
+                    "is_marked": False,
+                    "difficulty": diff,
+                    "kind": kind,
+                    "points": simp_inner,
+                }
+                new_feats.append(isl_rec)
+                new_wfeats.append(isl_rec)
+
+    return new_feats, new_wfeats
+
+
 def _slug_from_url(url):
     return url.split("/")[-1].replace("-latest.osm.pbf", "")
 
@@ -531,44 +683,13 @@ def build_region_pack(
         ["w/waterway=river,stream", "nwr/natural=water", "nwr/waterway=riverbank", "nwr/landuse=reservoir"],
         "water",
     )
-    idx = 0
+    water_idx = [0]
     for feat in iter_geojsonseq(gseq):
-        geom, props = feat.get("geometry") or {}, feat.get("properties") or {}
-        ww, nat, lu = props.get("waterway"), props.get("natural"), props.get("landuse")
-        name = pick_name(props)[:50]
-        gtype = geom.get("type")
-        if ww in ("river", "stream") and gtype in ("LineString", "MultiLineString"):
-            kind = 7 if ww == "river" else 8
-            eps = 0.00018 if ww == "river" else 0.00015
-            for line in extract_rings(geom):
-                if len(line) < 2:
-                    continue
-                raw_pts = [(c[1], c[0]) for c in line]
-                if not within_region_bbox(raw_pts):
-                    continue
-                simp = rdp_simplify(raw_pts, eps)
-                if len(simp) >= 2:
-                    idx += 1
-                    rec = {"id": f"{rid}_rv_{idx}", "name": name, "ref": "", "is_marked": False, "difficulty": 0, "kind": kind, "points": simp}
-                    feats.append(rec)
-                    if kind == 7:
-                        wfeats.append(rec)
-        elif (nat == "water" or ww == "riverbank" or lu == "reservoir") and gtype in ("Polygon", "MultiPolygon"):
-            kind = 12 if ww == "riverbank" else 9
-            for ring in extract_rings(geom):
-                if len(ring) < 4:
-                    continue
-                raw_pts = [(c[1], c[0]) for c in ring]
-                if not within_region_bbox(raw_pts):
-                    continue
-                simp = rdp_simplify(raw_pts, 0.00018)
-                if len(simp) >= 4:
-                    if simp[0] != simp[-1]:
-                        simp.append(simp[0])
-                    idx += 1
-                    rec = {"id": f"{rid}_lk_{idx}", "name": name, "ref": "", "is_marked": False, "difficulty": 0, "kind": kind, "points": simp}
-                    feats.append(rec)
-                    wfeats.append(rec)
+        new_f, new_w = process_water_feature(rid, feat, within_region_bbox, water_idx)
+        if new_f:
+            feats.extend(new_f)
+        if new_w:
+            wfeats.extend(new_w)
     os.remove(gseq)
 
     # 4. Landcover & coastline
