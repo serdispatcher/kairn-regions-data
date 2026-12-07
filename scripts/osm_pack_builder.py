@@ -3,6 +3,7 @@
 Uses only Python 3 standard library, `osmium` CLI, and `curl`.
 """
 import array
+import collections
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 import gzip
@@ -17,9 +18,10 @@ import time
 import urllib.request
 import zipfile
 
-from regions_catalog import CURATED_PEAKS, format_hgt_name
+from regions_catalog import CURATED_PEAKS, CURATED_PEAK_LOCALIZED_NAMES, format_hgt_name
 
 USER_AGENT = "KairnRegionsSync/1.0"
+PACK_SCHEMA_VERSION = 2
 
 
 def fetch_geofabrik_timestamp(pbf_url):
@@ -241,12 +243,15 @@ def encode_ktr1(trails):
         return out_pts
 
     for t in trails:
+        kind_ord = int(t.get("kind") or 0)
+        if kind_ord >= 24:
+            continue
         if len(t["points"]) < 2:
             continue
         pts = split_large_jumps(t["points"])
         if len(pts) < 2:
             continue
-        if t.get("kind") == 15 and t.get("id", "").startswith("tr_ne_land_"):
+        if kind_ord == 15 and t.get("id", "").startswith("tr_ne_land_"):
             valid_records.append((t, t["id"], pts))
         else:
             for chunk_start in range(0, len(pts) - 1, 3500):
@@ -258,7 +263,37 @@ def encode_ktr1(trails):
 
     buf.extend(struct.pack(">I", len(valid_records)))
     for t, rec_id, pts in valid_records:
-        flags = (1 if t["is_marked"] else 0) | ((t["difficulty"] & 3) << 1) | ((t["kind"] & 31) << 3)
+        kind_ord = int(t.get("kind") or 0)
+        if kind_ord == 0:
+            if t.get("is_paved_urban"):
+                is_b = bool(t.get("is_bridge"))
+                is_s = bool(t.get("is_steps"))
+                tier = int(t.get("lod_tier") or 0)
+                if is_b and is_s:
+                    wire_kind = 28
+                elif is_b:
+                    wire_kind = 27
+                elif is_s:
+                    wire_kind = 26
+                elif tier == 1:
+                    wire_kind = 23
+                elif tier == 2:
+                    wire_kind = 24
+                else:
+                    wire_kind = 25
+            elif t.get("is_bridge"):
+                wire_kind = 30
+            elif t.get("is_steps"):
+                wire_kind = 29
+            else:
+                wire_kind = 0
+        elif kind_ord == 23:
+            wire_kind = 31
+        else:
+            wire_kind = kind_ord
+        is_hydro = kind_ord in (7, 8, 9, 12)
+        diff = 1 if (is_hydro and t.get("is_intermittent")) else (int(t.get("difficulty") or 0) & 3)
+        flags = (1 if t["is_marked"] else 0) | (diff << 1) | ((wire_kind & 31) << 3)
         buf.append(flags)
         for s in (rec_id, t.get("name") or "", t.get("ref") or ""):
             b = s.encode("utf-8")[:240]
@@ -278,6 +313,130 @@ def encode_ktr1(trails):
             prev_lat += dlat
             prev_lon += dlon
     return bytes(buf)
+
+
+def encode_ktr2(trails):
+    """Encodes a 'KTR2' binary trail bundle matching Kotlin EmbeddedTrailRepository.encodeKtr2."""
+    buf = bytearray(b"KTR2")
+    valid_records = []
+
+    def split_large_jumps(raw_pts):
+        out_pts = [raw_pts[0]]
+        for k in range(1, len(raw_pts)):
+            la0, lo0 = out_pts[-1]
+            la1, lo1 = raw_pts[k]
+            steps = max(1, math.ceil(max(abs(la1 - la0), abs(lo1 - lo0)) / 0.25))
+            for s in range(1, steps + 1):
+                f = s / steps
+                out_pts.append((la0 + (la1 - la0) * f, lo0 + (lo1 - lo0) * f))
+        return out_pts
+
+    for t in trails:
+        if len(t["points"]) < 2:
+            continue
+        pts = split_large_jumps(t["points"])
+        if len(pts) < 2:
+            continue
+        if t.get("kind") == 15 and t.get("id", "").startswith("tr_ne_land_"):
+            valid_records.append((t, t["id"], pts))
+        else:
+            for chunk_start in range(0, len(pts) - 1, 3500):
+                sub = pts[chunk_start:chunk_start + 3501]
+                if len(sub) < 2:
+                    continue
+                rec_id = t["id"] if chunk_start == 0 else f"{t['id']}_{chunk_start}"
+                valid_records.append((t, rec_id, sub))
+
+    buf.extend(struct.pack(">I", len(valid_records)))
+    for t, rec_id, pts in valid_records:
+        kind_ord = int(t["kind"]) & 0xFF
+        is_hydro = kind_ord in (7, 8, 9, 12)
+        diff = 1 if (is_hydro and t.get("is_intermittent")) else (int(t.get("difficulty") or 0) & 3)
+        flags1 = (1 if t.get("is_marked") else 0) | (diff << 1)
+        flags2 = (
+            (1 if t.get("is_bridge") else 0)
+            | (2 if t.get("is_steps") else 0)
+            | (4 if t.get("is_paved_urban") else 0)
+            | (8 if t.get("is_intermittent") else 0)
+            | ((int(t.get("lod_tier") or 0) & 3) << 4)
+            | (64 if t.get("is_private") else 0)
+            | (128 if t.get("is_ford") else 0)
+        )
+        buf.append(flags1)
+        buf.append(kind_ord)
+        buf.append(flags2)
+        for s in (rec_id, t.get("name") or "", t.get("ref") or ""):
+            b = s.encode("utf-8")[:240]
+            buf.append(len(b))
+            buf.extend(b)
+        buf.extend(struct.pack(">H", len(pts)))
+        lat0 = int(round(pts[0][0] * 1e5))
+        lon0 = int(round(pts[0][1] * 1e5))
+        buf.extend(struct.pack(">ii", lat0, lon0))
+        prev_lat, prev_lon = lat0, lon0
+        for p in pts[1:]:
+            cur_lat = int(round(p[0] * 1e5))
+            cur_lon = int(round(p[1] * 1e5))
+            dlat = max(-32767, min(32767, cur_lat - prev_lat))
+            dlon = max(-32767, min(32767, cur_lon - prev_lon))
+            buf.extend(struct.pack(">hh", dlat, dlon))
+            prev_lat += dlat
+            prev_lon += dlon
+    return bytes(buf)
+
+
+def classify_osm_trail_meta(tags):
+    """Returns (difficulty 0/1/2, is_private, is_ford) from OSM way/relation properties."""
+    sac = str(tags.get("sac_scale") or "").strip().lower()
+    via_ferrata = str(tags.get("via_ferrata_scale") or "").strip()
+    if via_ferrata or any(k in sac for k in ("demanding", "alpine", "difficult")):
+        diff = 2
+    elif "mountain" in sac:
+        diff = 1
+    else:
+        diff = 0
+    access = str(tags.get("access") or "").strip().lower()
+    foot = str(tags.get("foot") or "").strip().lower()
+    is_private = access in ("private", "no") or foot in ("private", "no")
+    ford_val = str(tags.get("ford") or "").strip().lower()
+    ww_val = str(tags.get("waterway") or "").strip().lower()
+    is_ford = ford_val in ("yes", "stepping_stones") or ww_val == "ford"
+    return diff, is_private, is_ford
+
+
+def classify_osm_poi_type(tags):
+    """Maps OSM POI tags to (PoiType_name, base_prominence) or (None, 0.0)."""
+    nat = tags.get("natural")
+    tour = tags.get("tourism")
+    hist = tags.get("historic")
+    amen = tags.get("amenity")
+    man_made = tags.get("man_made")
+    hw = tags.get("highway")
+    rw = tags.get("railway")
+    ww = tags.get("waterway")
+    mpass = tags.get("mountain_pass")
+
+    if nat in ("peak", "volcano"):
+        return "PEAK", 0.50
+    if mpass == "yes" or nat == "saddle":
+        return "SADDLE", 0.50
+    if tour in ("alpine_hut", "wilderness_hut") or amen == "shelter":
+        return "HUT", 0.56
+    if tour in ("camp_site", "caravan_site"):
+        return "CAMP", 0.48
+    if ww == "waterfall":
+        return "WATERFALL", 0.52
+    if nat == "spring" or amen == "drinking_water" or man_made in ("water_well", "water_tap"):
+        return "SPRING", 0.42
+    if amen == "parking" or hw == "bus_stop" or rw in ("station", "halt"):
+        return "PARKING", 0.36
+    if tour == "viewpoint":
+        return "VIEWPOINT", 0.44
+    if hist in ("ruins", "castle", "monastery", "fort", "archaeological_site"):
+        return "RUINS", 0.56
+    if nat == "cave_entrance":
+        return "CAVE", 0.48
+    return None, 0.0
 
 
 def iter_geojsonseq(path):
@@ -563,6 +722,181 @@ def ensure_geonames(code, geonames_dir):
     return txt_path
 
 
+LOCALIZED_FIELDS = ("name_en", "name_ru", "name_tr", "name_local")
+
+
+def has_cyrillic(text):
+    return any("\u0400" <= ch <= "\u04ff" for ch in str(text or ""))
+
+
+def attach_localized_fields(poi, name_en=None, name_ru=None, name_tr=None, name_local=None):
+    base_name = str(poi.get("name") or "").strip()
+    if not base_name:
+        return poi
+    for field, val in (
+        ("name_en", name_en),
+        ("name_ru", name_ru),
+        ("name_tr", name_tr),
+        ("name_local", name_local),
+    ):
+        if val is not None:
+            cleaned = str(val).strip()
+            if cleaned and cleaned != base_name:
+                poi[field] = cleaned
+    return poi
+
+
+def extract_osm_poi_names(props, max_len=60):
+    if not isinstance(props, dict):
+        return "", {}
+    raw_local = str(props.get("name") or "").strip()
+    raw_en = str(props.get("name:en") or "").strip()
+    raw_ru = str(props.get("name:ru") or "").strip()
+    raw_tr = str(props.get("name:tr") or "").strip()
+    base_name = (raw_en or raw_local)[:max_len]
+    loc = {}
+    if raw_en:
+        loc["name_en"] = raw_en[:max_len]
+    if raw_ru:
+        loc["name_ru"] = raw_ru[:max_len]
+    if raw_tr:
+        loc["name_tr"] = raw_tr[:max_len]
+    if raw_local and raw_local[:max_len] != base_name:
+        loc["name_local"] = raw_local[:max_len]
+    return base_name, loc
+
+
+def parse_geonames_alt_names_lines(lines, target_gids):
+    if not target_gids:
+        return {}
+    wanted = {str(g) for g in target_gids}
+    best = {}
+    for raw in lines:
+        line = raw.decode("utf-8", "replace") if isinstance(raw, (bytes, bytearray)) else raw
+        parts = line.rstrip("\r\n").split("\t")
+        if len(parts) < 4:
+            continue
+        gid = parts[1]
+        if gid not in wanted:
+            continue
+        lang = parts[2]
+        if lang not in ("en", "ru", "tr"):
+            continue
+        val = parts[3].strip()
+        if not val:
+            continue
+        is_pref = parts[4] if len(parts) > 4 else ""
+        is_short = parts[5] if len(parts) > 5 else ""
+        is_coll = parts[6] if len(parts) > 6 else ""
+        is_hist = parts[7] if len(parts) > 7 else ""
+        score = (
+            (4 if is_pref == "1" else 0)
+            + (2 if is_short == "1" else 0)
+            - (2 if is_coll == "1" else 0)
+            - (4 if is_hist == "1" else 0)
+            + (3 if lang == "ru" and has_cyrillic(val) else 0)
+        )
+        non_hist = 0 if is_hist == "1" else 1
+        cand_rank = (non_hist, score)
+        key = (gid, lang)
+        prev = best.get(key)
+        if prev is None or cand_rank > prev[0]:
+            best[key] = (cand_rank, val)
+
+    out = collections.defaultdict(dict)
+    for (gid, lang), (_, val) in best.items():
+        out[gid][f"name_{lang}"] = val
+    return dict(out)
+
+
+def ensure_geonames_alt_names(geonames_dir):
+    os.makedirs(geonames_dir, exist_ok=True)
+    tsv_path = os.path.join(geonames_dir, "alternateNames_en_ru_tr.tsv")
+    if os.path.exists(tsv_path) and os.path.getsize(tsv_path) > 0:
+        return tsv_path
+    zip_path = os.path.join(geonames_dir, "alternateNamesV2.zip")
+    tmp_tsv = tsv_path + ".tmp"
+    try:
+        download_file("https://download.geonames.org/export/dump/alternateNamesV2.zip", zip_path)
+        with zipfile.ZipFile(zip_path, "r") as zf, open(tmp_tsv, "wb") as out_f:
+            with zf.open("alternateNamesV2.txt", "r") as in_f:
+                for raw in in_f:
+                    parts = raw.split(b"\t", 4)
+                    if len(parts) >= 3 and parts[2] in (b"en", b"ru", b"tr"):
+                        out_f.write(raw)
+        os.replace(tmp_tsv, tsv_path)
+        return tsv_path
+    except Exception as exc:
+        print(f"Warning: could not fetch GeoNames alternateNamesV2 ({exc}); continuing without alt names", flush=True)
+        if os.path.exists(tmp_tsv):
+            os.remove(tmp_tsv)
+        return None
+    finally:
+        if os.path.exists(zip_path):
+            os.remove(zip_path)
+
+
+def load_geonames_alt_names(geonames_dir, target_gids):
+    if not target_gids:
+        return {}
+    tsv_path = ensure_geonames_alt_names(geonames_dir)
+    if not tsv_path or not os.path.exists(tsv_path):
+        return {}
+    with open(tsv_path, "r", encoding="utf-8", errors="replace") as f:
+        return parse_geonames_alt_names_lines(f, target_gids)
+
+
+def _norm_poi_key_name(text):
+    return str(text or "").strip().lower().replace("ё", "е")[:12]
+
+
+def _poi_all_keys(poi):
+    cell_lat = round(poi["lat"] * 120)
+    cell_lon = round(poi["lon"] * 120)
+    ptype = poi["type"]
+    keys = []
+    seen_norm = set()
+    for field in ("name",) + LOCALIZED_FIELDS:
+        val = poi.get(field)
+        if not val:
+            continue
+        norm = _norm_poi_key_name(val)
+        if norm and norm not in seen_norm:
+            seen_norm.add(norm)
+            keys.append((ptype, cell_lat, cell_lon, norm))
+    return keys
+
+
+def dedupe_and_merge_pois(candidates, limit=8000):
+    sorted_cands = sorted(candidates, key=lambda p: (-p["prominence"], -p["elevation"]))
+    deduped = []
+    grid = {}
+    for raw_p in sorted_cands:
+        p = dict(raw_p)
+        keys = _poi_all_keys(p)
+        winner = None
+        for key_cell in keys:
+            if key_cell in grid:
+                winner = grid[key_cell]
+                break
+        if winner is not None:
+            for field in LOCALIZED_FIELDS:
+                val = p.get(field)
+                if val and not winner.get(field) and val != winner["name"]:
+                    winner[field] = val
+            # Merge bare `name` from duplicate into winner's `name_local` if Cyrillic/non-identical and `name_local` missing?
+            # Only copy explicit localized fields to avoid overwriting canonical Latin names as `name_local`.
+            for key_cell in _poi_all_keys(winner):
+                grid.setdefault(key_cell, winner)
+            continue
+        if len(deduped) >= limit:
+            continue
+        deduped.append(p)
+        for key_cell in keys:
+            grid[key_cell] = p
+    return deduped
+
+
 def _sha256_and_write(path, data_bytes):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = path + ".tmp"
@@ -618,6 +952,7 @@ def build_region_pack(
         geom, props = feat.get("geometry") or {}, feat.get("properties") or {}
         name = pick_name(props)[:50]
         ref = (props.get("ref") or "")[:15]
+        diff, is_private, is_ford = classify_osm_trail_meta(props)
         for line in extract_rings(geom):
             if len(line) < 2:
                 continue
@@ -628,12 +963,31 @@ def build_region_pack(
             if len(simp) >= 2:
                 idx += 1
                 feats.append(
-                    {"id": f"{rid}_rt_{idx}", "name": name, "ref": ref, "is_marked": True, "difficulty": 1, "kind": 0, "points": simp}
+                    {
+                        "id": f"{rid}_rt_{idx}",
+                        "name": name,
+                        "ref": ref,
+                        "is_marked": True,
+                        "difficulty": max(1, diff),
+                        "kind": 0,
+                        "is_private": is_private,
+                        "is_ford": is_ford,
+                        "points": simp,
+                    }
                 )
     os.remove(gseq)
 
-    # 2. Highways / roads / tracks / paths
-    gseq = run_tmp_export(["w/highway"], "hw")
+    # 2. Highways / roads / tracks / paths / railways / power lines / aerialways / cliffs
+    gseq = run_tmp_export(
+        [
+            "w/highway",
+            "w/aerialway",
+            "w/railway=rail,light_rail,narrow_gauge",
+            "w/power=line,minor_line",
+            "w/natural=cliff",
+        ],
+        "hw",
+    )
     idx = 0
     for feat in iter_geojsonseq(gseq):
         geom = feat.get("geometry") or {}
@@ -644,35 +998,57 @@ def build_region_pack(
             continue
         props = feat.get("properties") or {}
         hw = props.get("highway")
-        if hw == "service" and props.get("service") in ("parking_aisle", "driveway", "drive-through"):
-            continue
-        tunnel = props.get("tunnel") == "yes"
-        if hw in ("motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link"):
-            kind, eps = (4 if tunnel else 3), 0.00008
-        elif hw in ("tertiary", "tertiary_link", "unclassified", "road"):
-            kind, eps = 2, 0.00010
-        elif hw in ("residential", "living_street", "service"):
-            kind, eps = 2, 0.00012
-        elif hw == "track":
-            kind, eps = 1, 0.00010
-        elif hw in ("path", "footway", "bridleway", "steps", "pedestrian"):
-            kind, eps = 0, 0.00008
+        aerial = props.get("aerialway")
+        rw = props.get("railway")
+        pwr = props.get("power")
+        nat = props.get("natural")
+
+        if hw:
+            if hw == "service" and props.get("service") in ("parking_aisle", "driveway", "drive-through"):
+                continue
+            tunnel = props.get("tunnel") == "yes"
+            if hw in ("motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link"):
+                kind, eps = (4 if tunnel else 3), 0.00008
+            elif hw in ("tertiary", "tertiary_link", "unclassified", "road"):
+                kind, eps = 2, 0.00010
+            elif hw in ("residential", "living_street", "service"):
+                kind, eps = 2, 0.00012
+            elif hw == "track":
+                kind, eps = 1, 0.00010
+            elif hw in ("path", "footway", "bridleway", "steps", "pedestrian"):
+                kind, eps = 0, 0.00008
+            else:
+                continue
+        elif aerial in ("cable_car", "gondola", "chair_lift", "drag_lift", "t-bar", "j-bar", "platter", "rope_tow", "mixed_lift", "goods"):
+            kind, eps = 10, 0.00008
+        elif rw in ("rail", "light_rail", "narrow_gauge"):
+            kind, eps = 25, 0.00010
+        elif pwr in ("line", "minor_line"):
+            kind, eps = 26, 0.00015
+        elif nat == "cliff":
+            kind, eps = 23, 0.00004
         else:
             continue
+
         raw_pts = [(c[1], c[0]) for c in coords]
         if not within_region_bbox(raw_pts):
             continue
         simp = rdp_simplify(raw_pts, eps)
         if len(simp) >= 2:
             idx += 1
+            diff, is_private, is_ford = classify_osm_trail_meta(props)
             feats.append(
                 {
                     "id": f"{rid}_hw_{idx}",
                     "name": pick_name(props)[:50],
                     "ref": (props.get("ref") or "")[:15],
                     "is_marked": False,
-                    "difficulty": 0,
+                    "difficulty": diff,
                     "kind": kind,
+                    "is_bridge": props.get("bridge") == "yes",
+                    "is_steps": hw == "steps",
+                    "is_private": is_private,
+                    "is_ford": is_ford,
                     "points": simp,
                 }
             )
@@ -733,8 +1109,10 @@ def build_region_pack(
             kind, eps = 16, 0.00022
         elif nat in ("scrub", "heath"):
             kind, eps = 17, 0.00028
-        elif nat in ("bare_rock", "scree", "shingle", "glacier"):
+        elif nat in ("bare_rock", "scree", "shingle"):
             kind, eps = 18, 0.00028
+        elif nat == "glacier":
+            kind, eps = 24, 0.00028
         elif nat == "grassland" or lu in ("meadow", "grass", "village_green") or lei == "park":
             kind, eps = 19, 0.00028
         elif nat in ("beach", "sand"):
@@ -778,7 +1156,11 @@ def build_region_pack(
             and (min_lo - buf_deg) <= lon <= (max_lo + buf_deg)
         )
         if in_core or in_buf:
-            candidates.append({"id": pid, "name": name, "lat": lat, "lon": lon, "elevation": ele, "type": ptype, "prominence": prom})
+            poi = {"id": pid, "name": name, "lat": lat, "lon": lon, "elevation": ele, "type": ptype, "prominence": prom}
+            curated_loc = CURATED_PEAK_LOCALIZED_NAMES.get(pid)
+            if curated_loc:
+                attach_localized_fields(poi, **curated_loc)
+            candidates.append(poi)
 
     for gcode in reg["geonames"]:
         gtxt = ensure_geonames(gcode, geonames_dir)
@@ -833,10 +1215,15 @@ def build_region_pack(
                         ptype, prom = "RUINS", 0.56
                     elif fcode == "CAVE":
                         ptype, prom = "CAVE", 0.48
-                    elif fcode in ("CMP", "HUT", "SHLT"):
+                    elif fcode in ("HUT", "SHLT"):
+                        ptype, prom = "HUT", 0.48
+                    elif fcode == "CMP":
                         ptype, prom = "CAMP", 0.46
-                elif fclass == "H" and in_core and fcode in ("FLLS", "WTRW", "SPNG", "WLL"):
-                    ptype, prom = "WATERFALL", 0.50 if fcode in ("FLLS", "WTRW") else 0.42
+                elif fclass == "H" and in_core:
+                    if fcode in ("FLLS", "WTRW"):
+                        ptype, prom = "WATERFALL", 0.50
+                    elif fcode in ("SPNG", "WLL"):
+                        ptype, prom = "SPRING", 0.42
                 if ptype:
                     candidates.append(
                         {
@@ -847,16 +1234,41 @@ def build_region_pack(
                             "elevation": float(round(ele)),
                             "type": ptype,
                             "prominence": round(prom, 3),
+                            "_gid": gid,
+                            "_gcode": gcode,
                         }
                     )
 
+    gn_target_gids = {c["_gid"] for c in candidates if c.get("_gid")}
+    gn_alt_map = load_geonames_alt_names(geonames_dir, gn_target_gids) if gn_target_gids else {}
+    for c in candidates:
+        gid = c.pop("_gid", None)
+        gcode = c.pop("_gcode", None)
+        if not gid:
+            continue
+        alt = gn_alt_map.get(gid) or {}
+        name_en = alt.get("name_en")
+        name_ru = alt.get("name_ru")
+        name_tr = alt.get("name_tr")
+        name_local = None
+        g_up = str(gcode or "").upper()
+        if g_up in ("RU", "BY") and name_ru:
+            name_local = name_ru
+        elif g_up == "TR" and name_tr:
+            name_local = name_tr
+        attach_localized_fields(c, name_en=name_en, name_ru=name_ru, name_tr=name_tr, name_local=name_local)
+
     gseq = run_tmp_export(
         [
-            "n/natural=peak,volcano,spring,cave_entrance",
+            "n/natural=peak,volcano,spring,cave_entrance,saddle",
             "n/mountain_pass=yes",
             "n/waterway=waterfall",
-            "nwr/tourism=camp_site,alpine_hut,wilderness_hut,viewpoint",
-            "nwr/historic=ruins,castle,monastery,fort",
+            "nwr/amenity=shelter,drinking_water,parking",
+            "n/man_made=water_well,water_tap",
+            "n/highway=bus_stop",
+            "n/railway=station,halt",
+            "nwr/tourism=camp_site,caravan_site,alpine_hut,wilderness_hut,viewpoint",
+            "nwr/historic=ruins,castle,monastery,fort,archaeological_site",
         ],
         "pois",
     )
@@ -877,11 +1289,9 @@ def build_region_pack(
         if (int(math.floor(lat)), int(math.floor(lon))) not in tile_set:
             continue
         props = feat.get("properties") or {}
-        name = pick_name(props)
+        name, osm_loc = extract_osm_poi_names(props, max_len=60)
         if not name:
             continue
-        nat, tour, hist = props.get("natural"), props.get("tourism"), props.get("historic")
-        mpass, ww = props.get("mountain_pass"), props.get("waterway")
         ele = None
         if props.get("ele"):
             try:
@@ -890,55 +1300,40 @@ def build_region_pack(
                 ele = None
         if ele is None:
             ele = max(2.0, round(sampler.sample_elev(lat, lon)))
-        ptype, prom = None, 0.45
-        if nat in ("peak", "volcano"):
-            ptype, prom = "PEAK", min(0.95, 0.44 + (ele / 8848.0) * 0.48)
-        elif mpass == "yes":
-            ptype, prom = "SADDLE", min(0.75, 0.48 + (ele / 5500.0) * 0.24)
-        elif tour in ("camp_site", "alpine_hut", "wilderness_hut"):
-            ptype, prom = "CAMP", 0.56 if "hut" in tour else 0.48
-        elif tour == "viewpoint":
-            ptype, prom = "PEAK", 0.44
-        elif hist in ("ruins", "castle", "monastery", "fort"):
-            ptype, prom = "RUINS", 0.56
-        elif ww == "waterfall" or nat == "spring":
-            ptype, prom = "WATERFALL", 0.52 if ww == "waterfall" else 0.42
-        elif nat == "cave_entrance":
-            ptype, prom = "CAVE", 0.48
+        ptype, prom = classify_osm_poi_type(props)
         if not ptype:
             continue
+        if ptype == "PEAK":
+            prom = min(0.95, 0.44 + (ele / 8848.0) * 0.48)
+        elif ptype == "SADDLE":
+            prom = min(0.75, 0.48 + (ele / 5500.0) * 0.24)
         osm_idx += 1
-        candidates.append(
-            {
-                "id": f"{rid}_osm_{osm_idx}",
-                "name": name[:60],
-                "lat": round(lat, 5),
-                "lon": round(lon, 5),
-                "elevation": float(round(max(2.0, min(9000.0, ele)))),
-                "type": ptype,
-                "prominence": round(prom, 3),
-            }
-        )
+        poi = {
+            "id": f"{rid}_osm_{osm_idx}",
+            "name": name,
+            "lat": round(lat, 5),
+            "lon": round(lon, 5),
+            "elevation": float(round(max(2.0, min(9000.0, ele)))),
+            "type": ptype,
+            "prominence": round(prom, 3),
+        }
+        attach_localized_fields(poi, **osm_loc)
+        candidates.append(poi)
     os.remove(gseq)
 
-    candidates.sort(key=lambda p: (-p["prominence"], -p["elevation"]))
-    deduped, grid = [], {}
-    for p in candidates:
-        key_cell = (p["type"], round(p["lat"] * 120), round(p["lon"] * 120), p["name"].lower()[:12])
-        if key_cell in grid:
-            continue
-        grid[key_cell] = True
-        deduped.append(p)
-        if len(deduped) >= 8000:
-            break
+    deduped = dedupe_and_merge_pois(candidates, limit=8000)
 
     raw_pois = json.dumps({"pois": deduped}, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     gz_pois = gzip.compress(raw_pois, compresslevel=9)
     p_sz, p_sha = _sha256_and_write(os.path.join(out_assets_dir, f"{rid}__pois.json.gz"), gz_pois)
 
-    raw_trails = encode_ktr1(feats)
-    gz_trails = gzip.compress(raw_trails, compresslevel=9)
-    t_sz, t_sha = _sha256_and_write(os.path.join(out_assets_dir, f"{rid}__trails.bin.gz"), gz_trails)
+    raw_trails_v1 = encode_ktr1(feats)
+    gz_trails_v1 = gzip.compress(raw_trails_v1, compresslevel=9)
+    t1_sz, t1_sha = _sha256_and_write(os.path.join(out_assets_dir, f"{rid}__trails.bin.gz"), gz_trails_v1)
+
+    raw_trails_v2 = encode_ktr2(feats)
+    gz_trails_v2 = gzip.compress(raw_trails_v2, compresslevel=9)
+    t2_sz, t2_sha = _sha256_and_write(os.path.join(out_assets_dir, f"{rid}__trails_v2.bin.gz"), gz_trails_v2)
 
     raw_water = encode_ktr1(wfeats)
     gz_water = gzip.compress(raw_water, compresslevel=9)
@@ -946,7 +1341,7 @@ def build_region_pack(
 
     print(
         f"Region {rid}: {len(deduped)} POIs ({p_sz/1024:.0f} KB), "
-        f"{len(feats)} trails/roads/lc ({t_sz/1024/1024:.2f} MB), "
+        f"{len(feats)} trails/roads/lc (KTR1 {t1_sz/1024/1024:.2f} MB, KTR2 {t2_sz/1024/1024:.2f} MB), "
         f"{len(wfeats)} water ({w_sz/1024:.0f} KB)",
         flush=True,
     )
@@ -959,6 +1354,7 @@ def build_region_pack(
     entry = {
         "id": rid,
         "version": next_ver,
+        "pack_schema": PACK_SCHEMA_VERSION,
         "osm_timestamp": osm_timestamp or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "name_en": reg["name_en"],
         "name_ru": reg["name_ru"],
@@ -967,7 +1363,8 @@ def build_region_pack(
         "tiles": [format_hgt_name(la, lo) for la, lo in sorted(reg["tiles"])],
         "horizon_tiles": [format_hgt_name(la, lo) for la, lo in sorted(reg.get("horizon_tiles", []))],
         "files": {
-            "trails.bin.gz": {"url": f"{rel_base}/{rid}__trails.bin.gz", "size": t_sz, "raw_size": len(raw_trails), "sha256": t_sha},
+            "trails.bin.gz": {"url": f"{rel_base}/{rid}__trails.bin.gz", "size": t1_sz, "raw_size": len(raw_trails_v1), "sha256": t1_sha},
+            "trails_v2.bin.gz": {"url": f"{rel_base}/{rid}__trails_v2.bin.gz", "size": t2_sz, "raw_size": len(raw_trails_v2), "sha256": t2_sha},
             "pois.json.gz": {"url": f"{rel_base}/{rid}__pois.json.gz", "size": p_sz, "raw_size": len(raw_pois), "sha256": p_sha},
             "water.bin.gz": {"url": f"{rel_base}/{rid}__water.bin.gz", "size": w_sz, "raw_size": len(raw_water), "sha256": w_sha},
         },
