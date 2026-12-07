@@ -204,7 +204,7 @@ def main():
     parser.add_argument("--out-dir", default=os.path.join(REPO_ROOT, "build", "assets"))
     parser.add_argument("--meta-out", default=os.path.join(REPO_ROOT, "build", "meta.json"))
     parser.add_argument("--work-dir", default=os.path.join(REPO_ROOT, "build", "work"))
-    parser.add_argument("--release-tag", default="regions-latest")
+    parser.add_argument("--release-tag", default="vectors-latest")
     parser.add_argument("--repo", default="serdispatcher/kairn-regions-data")
 
     args = parser.parse_args()

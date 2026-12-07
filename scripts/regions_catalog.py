@@ -29,7 +29,9 @@ def parse_hgt_coords(tile_names):
 COUNTRIES = [
     "turkey",
     "georgia",
-    "russia",
+    "russia_south",
+    "russia_west",
+    "russia_east",
     "armenia",
     "kyrgyzstan",
     "greece",
@@ -233,7 +235,7 @@ REGIONS = [
     # --- Russia (16) ---
     {
         "id": "ru_sochi_western_caucasus",
-        "country": "russia",
+        "country": "russia_south",
         "name_ru": "Сочи, Красная Поляна и Западный Кавказ",
         "name_en": "Sochi, Krasnaya Polyana & Western Caucasus",
         "name_tr": "Soçi, Krasnaya Polyana ve Batı Kafkasya",
@@ -244,7 +246,7 @@ REGIONS = [
     },
     {
         "id": "ru_elbrus_central_caucasus",
-        "country": "russia",
+        "country": "russia_south",
         "name_ru": "Приэльбрусье, Домбай и Центральный Кавказ",
         "name_en": "Elbrus, Dombay & Central Caucasus",
         "name_tr": "Elbruz, Dombay ve Orta Kafkasya",
@@ -255,7 +257,7 @@ REGIONS = [
     },
     {
         "id": "ru_dagestan_eastern_caucasus",
-        "country": "russia",
+        "country": "russia_south",
         "name_ru": "Дагестан, Чечня и Восточный Кавказ",
         "name_en": "Dagestan, Chechnya & Eastern Caucasus",
         "name_tr": "Dağıstan, Çeçenistan ve Doğu Kafkasya",
@@ -266,7 +268,7 @@ REGIONS = [
     },
     {
         "id": "ru_crimea",
-        "country": "russia",
+        "country": "russia_south",
         "name_ru": "Крым и Крымские горы",
         "name_en": "Crimea & Crimean Mountains",
         "name_tr": "Kırım ve Kırım Dağları",
@@ -277,7 +279,7 @@ REGIONS = [
     },
     {
         "id": "ru_khibiny_kola",
-        "country": "russia",
+        "country": "russia_west",
         "name_ru": "Хибины, Ловозёры и Кольский п-ов",
         "name_en": "Khibiny, Lovozero & Kola Peninsula",
         "name_tr": "Hibini, Lovozero ve Kola Yarımadası",
@@ -288,7 +290,7 @@ REGIONS = [
     },
     {
         "id": "ru_karelia_ladoga",
-        "country": "russia",
+        "country": "russia_west",
         "name_ru": "Карелия, Ладога и Валаам",
         "name_en": "Karelia, Lake Ladoga & Valaam",
         "name_tr": "Karelya, Ladoga Gölü ve Valaam",
@@ -299,7 +301,7 @@ REGIONS = [
     },
     {
         "id": "ru_spb_leningrad",
-        "country": "russia",
+        "country": "russia_west",
         "name_ru": "Санкт-Петербург и Ленобласть",
         "name_en": "Saint Petersburg & Leningrad Region",
         "name_tr": "Sankt-Peterburg ve Leningrad Bölgesi",
@@ -310,7 +312,7 @@ REGIONS = [
     },
     {
         "id": "ru_moscow_central",
-        "country": "russia",
+        "country": "russia_west",
         "name_ru": "Москва, Подмосковье и Золотое кольцо",
         "name_en": "Moscow & Golden Ring",
         "name_tr": "Moskova ve Altın Halka",
@@ -321,7 +323,7 @@ REGIONS = [
     },
     {
         "id": "ru_southern_ural",
-        "country": "russia",
+        "country": "russia_west",
         "name_ru": "Южный Урал, Таганай и Иремель",
         "name_en": "Southern Urals, Taganay & Iremel",
         "name_tr": "Güney Ural, Taganay ve İremel",
@@ -332,7 +334,7 @@ REGIONS = [
     },
     {
         "id": "ru_polar_northern_ural",
-        "country": "russia",
+        "country": "russia_west",
         "name_ru": "Приполярный и Полярный Урал",
         "name_en": "Subpolar & Polar Urals",
         "name_tr": "Kutup Altı ve Kutup Uralları",
@@ -343,7 +345,7 @@ REGIONS = [
     },
     {
         "id": "ru_altai_belukha",
-        "country": "russia",
+        "country": "russia_east",
         "name_ru": "Алтай, Белуха и Телецкое озеро",
         "name_en": "Altai, Mount Belukha & Teletskoye",
         "name_tr": "Altay, Beluha Dağı ve Teletskoye",
@@ -354,7 +356,7 @@ REGIONS = [
     },
     {
         "id": "ru_sayans_ergaki",
-        "country": "russia",
+        "country": "russia_east",
         "name_ru": "Западные Саяны и Ергаки",
         "name_en": "Western Sayan & Ergaki",
         "name_tr": "Batı Sayan ve Ergaki",
@@ -365,7 +367,7 @@ REGIONS = [
     },
     {
         "id": "ru_baikal_khamar_daban",
-        "country": "russia",
+        "country": "russia_east",
         "name_ru": "Байкал, Хамар-Дабан и Ольхон",
         "name_en": "Lake Baikal, Khamar-Daban & Olkhon",
         "name_tr": "Baykal Gölü, Hamar-Daban ve Olhon",
@@ -376,7 +378,7 @@ REGIONS = [
     },
     {
         "id": "ru_kamchatka",
-        "country": "russia",
+        "country": "russia_east",
         "name_ru": "Камчатка и вулканы",
         "name_en": "Kamchatka & Volcanoes",
         "name_tr": "Kamçatka ve Yanardağlar",
@@ -387,7 +389,7 @@ REGIONS = [
     },
     {
         "id": "ru_primorye",
-        "country": "russia",
+        "country": "russia_east",
         "name_ru": "Приморье и Сихотэ-Алинь",
         "name_en": "Primorye & Sikhote-Alin",
         "name_tr": "Primorye ve Sihote-Alin",
@@ -398,7 +400,7 @@ REGIONS = [
     },
     {
         "id": "ru_sakhalin",
-        "country": "russia",
+        "country": "russia_east",
         "name_ru": "Сахалин и южные Курилы",
         "name_en": "Sakhalin",
         "name_tr": "Sahalin",

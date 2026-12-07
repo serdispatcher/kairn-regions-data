@@ -527,7 +527,7 @@ def extract_and_merge_pbfs(regions, work_dir):
             max_lo = max(t[1] for t in reg["tiles"]) + 1.15
             bbox = f"{min_lo},{min_la},{max_lo},{max_la}"
             print(f"  Extracting {reg['id']} from {slug} (bbox={bbox})...", flush=True)
-            subprocess.run(["osmium", "extract", "-O", "--bbox", bbox, src_pbf, "-o", part_pbf], check=True)
+            subprocess.run(["osmium", "extract", "-O", "-s", "simple", "--bbox", bbox, src_pbf, "-o", part_pbf], check=True)
         if os.path.exists(src_pbf):
             os.remove(src_pbf)
             print(f"  Removed {os.path.basename(src_pbf)} to free runner disk space.", flush=True)
