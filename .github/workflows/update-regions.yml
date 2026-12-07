@@ -62,14 +62,14 @@ jobs:
             $EXTRA_ARGS \
             --github-output "$GITHUB_OUTPUT"
 
-      - name: Ensure regions-latest release exists
+      - name: Ensure vectors-latest release exists
         if: steps.freshness.outputs.has_updates == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view regions-latest >/dev/null 2>&1 || \
-            gh release create regions-latest \
-              --title "Kairn Offline Regions (Latest)" \
+          gh release view vectors-latest >/dev/null 2>&1 || \
+            gh release create vectors-latest \
+              --title "Kairn Offline Regions (Vectors Latest)" \
               --notes "Automated monthly OpenStreetMap offline vector packs (trails, roads, water, POIs) for Kairn."
 
   build-and-upload:
@@ -104,7 +104,7 @@ jobs:
             --out-dir build/assets \
             --meta-out "build/meta_${{ matrix.country }}.json" \
             --work-dir build/work \
-            --release-tag regions-latest \
+            --release-tag vectors-latest \
             --repo "${{ github.repository }}"
 
       - name: Upload assets to GitHub Release (with retry)
@@ -118,7 +118,7 @@ jobs:
             exit 1
           fi
           for attempt in 1 2 3 4 5; do
-            if gh release upload regions-latest "${ASSETS[@]}" --clobber; then
+            if gh release upload vectors-latest "${ASSETS[@]}" --clobber; then
               echo "Uploaded ${#ASSETS[@]} assets for ${{ matrix.country }}"
               exit 0
             fi
