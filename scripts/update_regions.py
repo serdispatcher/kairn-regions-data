@@ -12,9 +12,13 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
 sys.path.insert(0, SCRIPT_DIR)
 
+import gzip
+
 from osm_pack_builder import (  # noqa: E402
+    PACK_SCHEMA_VERSION,
     HgtTileSampler,
     build_region_pack,
+    ensure_geonames_alt_names,
     extract_and_merge_pbfs,
     fetch_geofabrik_timestamp,
     parse_iso_utc,
@@ -53,8 +57,11 @@ def cmd_check_only(args):
 
         saved_dts = []
         missing_ts = False
+        needs_schema_upgrade = False
         for r in c_regs:
             m_entry = reg_map.get(r["id"], {})
+            if int(m_entry.get("pack_schema") or 1) < PACK_SCHEMA_VERSION or "trails_v2.bin.gz" not in (m_entry.get("files") or {}):
+                needs_schema_upgrade = True
             dt = parse_iso_utc(m_entry.get("osm_timestamp"))
             if dt is None:
                 missing_ts = True
@@ -71,6 +78,9 @@ def cmd_check_only(args):
         elif missing_ts or saved_min_dt is None:
             needs_update = True
             reason = "missing osm_timestamp"
+        elif needs_schema_upgrade:
+            needs_update = True
+            reason = f"pack_schema < {PACK_SCHEMA_VERSION} or missing trails_v2.bin.gz"
         elif remote_max_dt is not None:
             age = remote_max_dt - saved_min_dt
             if age >= min_age and (min_age > timedelta(0) or age > timedelta(0)):
@@ -112,6 +122,27 @@ def cmd_check_only(args):
             f.write("\n")
 
 
+def cmd_prepare_geonames_alt(args):
+    out_gz = os.path.abspath(args.prepare_geonames_alt)
+    out_dir = os.path.dirname(out_gz)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
+    os.makedirs(args.work_dir, exist_ok=True)
+    geonames_dir = os.path.join(args.work_dir, "geonames")
+    tsv_path = ensure_geonames_alt_names(geonames_dir)
+    if not tsv_path or not os.path.exists(tsv_path):
+        print("Warning: GeoNames alt names unavailable; skipping artifact creation.", flush=True)
+        shutil.rmtree(args.work_dir, ignore_errors=True)
+        return
+    tmp_gz = out_gz + ".tmp"
+    with open(tsv_path, "rb") as src, gzip.open(tmp_gz, "wb", compresslevel=6) as dst:
+        shutil.copyfileobj(src, dst)
+    os.replace(tmp_gz, out_gz)
+    sz_mb = os.path.getsize(out_gz) / (1024 * 1024)
+    print(f"Prepared shared GeoNames alt names archive: {out_gz} ({sz_mb:.2f} MB)", flush=True)
+    shutil.rmtree(args.work_dir, ignore_errors=True)
+
+
 def cmd_build_country(args):
     country = args.country
     if country not in COUNTRIES:
@@ -124,6 +155,20 @@ def cmd_build_country(args):
     os.makedirs(args.out_dir, exist_ok=True)
     os.makedirs(args.work_dir, exist_ok=True)
     geonames_dir = os.path.join(args.work_dir, "geonames")
+    geonames_alt_gz = getattr(args, "geonames_alt_gz", "") or ""
+    if geonames_alt_gz and os.path.exists(geonames_alt_gz):
+        os.makedirs(geonames_dir, exist_ok=True)
+        dst_tsv = os.path.join(geonames_dir, "alternateNames_en_ru_tr.tsv")
+        tmp_tsv = dst_tsv + ".tmp"
+        try:
+            with gzip.open(geonames_alt_gz, "rb") as src, open(tmp_tsv, "wb") as dst:
+                shutil.copyfileobj(src, dst)
+            os.replace(tmp_tsv, dst_tsv)
+            print(f"Seeded GeoNames alt names from {geonames_alt_gz}", flush=True)
+        except Exception as exc:
+            print(f"Warning: failed to unpack --geonames-alt-gz ({exc}); will fetch if needed", flush=True)
+            if os.path.exists(tmp_tsv):
+                os.remove(tmp_tsv)
     tiles_dir = os.path.join(os.path.dirname(os.path.abspath(args.manifest)), "tiles")
 
     sampler = HgtTileSampler(
@@ -195,6 +240,11 @@ def main():
     mode.add_argument("--check-only", action="store_true", help="Check Geofabrik freshness against manifest.json")
     mode.add_argument("--build-country", metavar="COUNTRY", help="Rebuild all regions for a single country")
     mode.add_argument("--merge-meta", metavar="META_DIR", help="Merge per-country meta JSON files into manifest.json")
+    mode.add_argument(
+        "--prepare-geonames-alt",
+        metavar="OUT_GZ",
+        help="Download and filter GeoNames alternateNamesV2 once into a gzipped TSV",
+    )
 
     parser.add_argument("--manifest", default=os.path.join(REPO_ROOT, "manifest.json"))
     parser.add_argument("--country", default="all", help="Country filter for --check-only ('all' or country id)")
@@ -204,6 +254,7 @@ def main():
     parser.add_argument("--out-dir", default=os.path.join(REPO_ROOT, "build", "assets"))
     parser.add_argument("--meta-out", default=os.path.join(REPO_ROOT, "build", "meta.json"))
     parser.add_argument("--work-dir", default=os.path.join(REPO_ROOT, "build", "work"))
+    parser.add_argument("--geonames-alt-gz", default="", help="Pre-fetched gzipped alternateNames_en_ru_tr.tsv archive")
     parser.add_argument("--release-tag", default="vectors-latest")
     parser.add_argument("--repo", default="serdispatcher/kairn-regions-data")
 
@@ -216,6 +267,8 @@ def main():
     elif args.merge_meta:
         args.meta_dir = args.merge_meta
         cmd_merge_meta(args)
+    elif args.prepare_geonames_alt:
+        cmd_prepare_geonames_alt(args)
 
 
 if __name__ == "__main__":

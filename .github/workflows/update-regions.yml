@@ -45,6 +45,9 @@ jobs:
             manifest.json
             .github
 
+      - name: Run builder unit tests
+        run: python3 -B -m unittest discover -s scripts -p "test_*.py" -v
+
       - name: Check Geofabrik extract timestamps
         id: freshness
         run: |
@@ -72,6 +75,22 @@ jobs:
               --title "Kairn Offline Regions (Vectors Latest)" \
               --notes "Automated monthly OpenStreetMap offline vector packs (trails, roads, water, POIs) for Kairn."
 
+      - name: Prepare GeoNames localized names (once)
+        if: steps.freshness.outputs.has_updates == 'true'
+        run: |
+          python3 scripts/update_regions.py \
+            --prepare-geonames-alt build/geonames/alternateNames_en_ru_tr.tsv.gz \
+            --work-dir build/geonames_work
+
+      - name: Upload GeoNames localized names artifact
+        if: steps.freshness.outputs.has_updates == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: geonames-alt-names
+          path: build/geonames/alternateNames_en_ru_tr.tsv.gz
+          if-no-files-found: ignore
+          retention-days: 1
+
   build-and-upload:
     name: Build (${{ matrix.country }})
     needs: check
@@ -96,6 +115,13 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq osmium-tool
 
+      - name: Download shared GeoNames localized names
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: geonames-alt-names
+          path: build/geonames_shared
+
       - name: Build country vector packs
         run: |
           python3 scripts/update_regions.py \
@@ -104,6 +130,7 @@ jobs:
             --out-dir build/assets \
             --meta-out "build/meta_${{ matrix.country }}.json" \
             --work-dir build/work \
+            --geonames-alt-gz build/geonames_shared/alternateNames_en_ru_tr.tsv.gz \
             --release-tag vectors-latest \
             --repo "${{ github.repository }}"
 
