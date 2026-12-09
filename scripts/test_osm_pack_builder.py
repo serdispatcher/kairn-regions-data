@@ -18,6 +18,7 @@ from osm_pack_builder import (  # noqa: E402
     classify_osm_poi_type,
     classify_osm_trail_meta,
     dedupe_and_merge_pois,
+    download_file,
     encode_kbl1,
     encode_ktr1,
     encode_ktr2,
@@ -488,6 +489,37 @@ class TestOsmPackBuilderLocalization(unittest.TestCase):
         self.assertEqual(classify_osm_poi_type({"leisure": "park"})[0], "PARK")
         self.assertEqual(classify_osm_poi_type({"tourism": "museum"})[0], "ATTRACTION")
         self.assertEqual(classify_osm_poi_type({"tourism": "hotel"})[0], "LODGING")
+
+    def test_download_file_clears_tmp_on_range_error_and_uses_backoff(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            dst = os.path.join(tmpdir, "test.osm.pbf")
+            tmp = dst + ".tmp"
+            with open(tmp, "wb") as f:
+                f.write(b"stale-partial")
+
+            cmds = []
+            sleeps = []
+
+            def fake_run(cmd):
+                cmds.append(list(cmd))
+                if len(cmds) == 1:
+                    return type("Res", (), {"returncode": 33})()
+                with open(tmp, "wb") as f:
+                    f.write(b"fresh-complete-data")
+                return type("Res", (), {"returncode": 0})()
+
+            with patch("osm_pack_builder.subprocess.run", side_effect=fake_run), patch(
+                "osm_pack_builder.time.sleep", side_effect=lambda s: sleeps.append(s)
+            ):
+                download_file("https://example.com/test.osm.pbf", dst)
+
+            self.assertEqual(len(cmds), 2)
+            self.assertIn("-C", cmds[0])
+            self.assertNotIn("-C", cmds[1])
+            self.assertEqual(len(sleeps), 1)
+            self.assertGreater(sleeps[0], 2.0)
+            with open(dst, "rb") as f:
+                self.assertEqual(f.read(), b"fresh-complete-data")
 
 
 if __name__ == "__main__":
