@@ -21,7 +21,7 @@ import zipfile
 from regions_catalog import CURATED_PEAKS, CURATED_PEAK_LOCALIZED_NAMES, format_hgt_name
 
 USER_AGENT = "KairnRegionsSync/1.0"
-PACK_SCHEMA_VERSION = 2
+PACK_SCHEMA_VERSION = 3
 
 
 def fetch_geofabrik_timestamp(pbf_url):
@@ -436,7 +436,265 @@ def classify_osm_poi_type(tags):
         return "RUINS", 0.56
     if nat == "cave_entrance":
         return "CAVE", 0.48
+
+    shop = str(tags.get("shop") or "").strip().lower()
+    leisure = str(tags.get("leisure") or "").strip().lower()
+    healthcare = str(tags.get("healthcare") or "").strip().lower()
+    place = str(tags.get("place") or "").strip().lower()
+
+    if amen in ("pharmacy", "hospital", "clinic", "doctors") or healthcare in ("pharmacy", "hospital", "clinic"):
+        return "MEDICAL", 0.42
+    if amen in ("bank", "atm"):
+        return "BANK", 0.36
+    if amen == "place_of_worship":
+        return "WORSHIP", 0.40
+    if amen == "fuel":
+        return "FUEL", 0.40
+    if amen in ("cafe", "restaurant", "fast_food", "bakery"):
+        return "FOOD", 0.34
+    if amen == "toilets":
+        return "TOILETS", 0.28
+    if tour in ("hotel", "hostel", "guest_house", "motel", "chalet", "apartment"):
+        return "LODGING", 0.38
+    if tour in ("museum", "attraction", "gallery", "theme_park", "zoo"):
+        return "ATTRACTION", 0.46
+    if tour == "information":
+        return "INFO", 0.34
+    if shop in ("supermarket", "convenience", "bakery", "mall", "outdoor", "sports"):
+        return "SHOP", 0.34
+    if leisure == "park" or nat == "beach":
+        return "PARK", 0.36
+    if place in ("suburb", "quarter", "neighbourhood", "town", "village"):
+        return "SETTLEMENT", 0.45
     return None, 0.0
+
+
+_SKIP_BUILDING_TYPES = {"no", "roof", "carport", "ruins", "tent", "static_caravan"}
+_TINY_BUILDING_TYPES = {"shed", "greenhouse", "hut", "garage", "garages", "kiosk", "toilets"}
+_FIRM_TRACK_SURFACES = {"asphalt", "paved", "compacted", "gravel", "concrete", "fine_gravel"}
+_ROUGH_TRACK_SURFACES = {"mud", "sand", "grass", "rock", "pebblestone", "ground", "earth"}
+
+
+def _classify_road_lod_tier(hw, props):
+    if hw in ("motorway", "motorway_link", "trunk", "trunk_link"):
+        return 1
+    if hw in ("primary", "primary_link"):
+        return 2
+    if hw in ("secondary", "secondary_link"):
+        return 3
+    if hw in ("tertiary", "tertiary_link"):
+        return 1
+    if hw in ("unclassified", "residential", "living_street"):
+        return 2
+    if hw in ("service", "road", "pedestrian"):
+        return 3
+    if hw == "track":
+        tt = str(props.get("tracktype") or "").strip().lower()
+        surf = str(props.get("surface") or "").strip().lower()
+        if tt in ("grade1", "grade2") or (not tt and surf in _FIRM_TRACK_SURFACES):
+            return 1
+        if tt in ("grade4", "grade5") or (not tt and surf in _ROUGH_TRACK_SURFACES):
+            return 3
+        return 2
+    return 0
+
+
+def _approx_building_area_m2(pts):
+    if len(pts) < 3:
+        return 0.0
+    cos_lat = math.cos(math.radians(pts[0][0]))
+    s = 0.0
+    n = len(pts)
+    for i in range(n):
+        j = (i + 1) % n
+        x1 = pts[i][1] * 111320.0 * cos_lat
+        y1 = pts[i][0] * 111320.0
+        x2 = pts[j][1] * 111320.0 * cos_lat
+        y2 = pts[j][0] * 111320.0
+        s += x1 * y2 - x2 * y1
+    return abs(s) * 0.5
+
+
+def _dp_simplify_closed_building(pts, tol_m=0.6):
+    if len(pts) <= 4:
+        return pts
+    closed = pts + [pts[0]]
+    keep = [False] * len(closed)
+    keep[0] = keep[-1] = True
+    stack = [(0, len(closed) - 1)]
+    cos_lat = math.cos(math.radians(closed[0][0]))
+    while stack:
+        i, j = stack.pop()
+        if j - i <= 1:
+            continue
+        ax, ay = closed[i][1] * 111320.0 * cos_lat, closed[i][0] * 111320.0
+        bx, by = closed[j][1] * 111320.0 * cos_lat, closed[j][0] * 111320.0
+        dx, dy = bx - ax, by - ay
+        l2 = dx * dx + dy * dy
+        best_d, best_k = -1.0, -1
+        for k in range(i + 1, j):
+            px, py = closed[k][1] * 111320.0 * cos_lat, closed[k][0] * 111320.0
+            if l2 <= 1e-6:
+                d = math.hypot(px - ax, py - ay)
+            else:
+                t = max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / l2))
+                d = math.hypot(px - (ax + t * dx), py - (ay + t * dy))
+            if d > best_d:
+                best_d, best_k = d, k
+        if best_d > tol_m and best_k != -1:
+            keep[best_k] = True
+            stack.append((i, best_k))
+            stack.append((best_k, j))
+    out = [p for p, k in zip(closed[:-1], keep[:-1]) if k]
+    return out if len(out) >= 3 else pts
+
+
+def _classify_building(tags):
+    b = (tags.get("building") or "").lower()
+    if b in ("hut", "cabin", "shelter", "alpine_hut"):
+        return 4
+    if b in ("mosque", "church", "chapel", "cathedral", "temple", "synagogue", "shrine", "historic") or tags.get("amenity") == "place_of_worship":
+        return 3
+    if b in ("industrial", "warehouse", "factory", "manufacture", "hangar"):
+        return 2
+    if b in ("commercial", "retail", "hotel", "office", "school", "university", "hospital", "public", "civic", "supermarket", "mall", "train_station"):
+        return 1
+    return 0
+
+
+def _parse_building_height_m(tags):
+    raw_h = tags.get("height")
+    if raw_h:
+        s = str(raw_h).lower().replace("m", "").strip()
+        try:
+            v = float(s.split()[0])
+            if 1.5 <= v <= 250.0:
+                return int(round(v))
+        except Exception:
+            pass
+    raw_lvl = tags.get("building:levels")
+    if raw_lvl:
+        try:
+            lv = float(str(raw_lvl).strip().split(";")[0])
+            if 1.0 <= lv <= 80.0:
+                return min(255, int(round(lv * 3.2)))
+        except Exception:
+            pass
+    return 0
+
+
+def encode_kbl1(buildings, cell_size_e5=2500):
+    cell_deg = cell_size_e5 / 1e5
+    by_cell = collections.defaultdict(list)
+    for ring, cls, h_m, hn in buildings:
+        c_lat = int(math.floor(ring[0][0] / cell_deg))
+        c_lon = int(math.floor(ring[0][1] / cell_deg))
+        by_cell[(c_lat, c_lon)].append((ring, cls, h_m, hn))
+
+    sorted_keys = sorted(by_cell.keys())
+    cell_payloads = []
+    for c_lat, c_lon in sorted_keys:
+        items = by_cell[(c_lat, c_lon)]
+        origin_lat_e5 = c_lat * cell_size_e5
+        origin_lon_e5 = c_lon * cell_size_e5
+        buf = bytearray()
+        buf.extend(struct.pack(">H", len(items)))
+        for ring, cls, h_m, hn in items:
+            prev_lat = int(round(ring[0][0] * 1e5))
+            prev_lon = int(round(ring[0][1] * 1e5))
+            d_lats = []
+            d_lons = []
+            wide = False
+            for lat, lon in ring[1:]:
+                cur_lat = int(round(lat * 1e5))
+                cur_lon = int(round(lon * 1e5))
+                dl = cur_lat - prev_lat
+                dn = cur_lon - prev_lon
+                if dl < -128 or dl > 127 or dn < -128 or dn > 127:
+                    wide = True
+                d_lats.append(dl)
+                d_lons.append(dn)
+                prev_lat, prev_lon = cur_lat, cur_lon
+
+            hn_bytes = hn.encode("utf-8")[:240] if hn else b""
+            has_h = h_m > 0
+            has_hn = len(hn_bytes) > 0
+            flags = (cls & 0x07) | (0x08 if has_h else 0) | (0x10 if has_hn else 0) | (0x20 if wide else 0)
+            buf.append(flags)
+            if has_h:
+                buf.append(min(255, max(1, h_m)))
+            if has_hn:
+                buf.append(len(hn_bytes))
+                buf.extend(hn_bytes)
+            buf.append(len(ring))
+            lat0_off = max(-32768, min(32767, int(round(ring[0][0] * 1e5)) - origin_lat_e5))
+            lon0_off = max(-32768, min(32767, int(round(ring[0][1] * 1e5)) - origin_lon_e5))
+            buf.extend(struct.pack(">hh", lat0_off, lon0_off))
+            for dl, dn in zip(d_lats, d_lons):
+                if wide:
+                    buf.extend(struct.pack(">hh", max(-32768, min(32767, dl)), max(-32768, min(32767, dn))))
+                else:
+                    buf.append(dl & 0xFF)
+                    buf.append(dn & 0xFF)
+        cell_payloads.append(((c_lat, c_lon), bytes(buf)))
+
+    header_size = 10
+    index_size = len(cell_payloads) * 12
+    out = bytearray()
+    out.extend(b"KBL1")
+    out.extend(struct.pack(">HI", cell_size_e5, len(cell_payloads)))
+    offset = header_size + index_size
+    for (c_lat, c_lon), payload in cell_payloads:
+        out.extend(struct.pack(">hhII", c_lat, c_lon, offset, len(payload)))
+        offset += len(payload)
+    for _, payload in cell_payloads:
+        out.extend(payload)
+    return bytes(out)
+
+
+def build_buildings_kbl1_from_pbf(pbf_path, out_gz_path, within_region_bbox, work_dir):
+    fpbf = os.path.join(work_dir, "_tmp_buildings.osm.pbf")
+    gseq = os.path.join(work_dir, "_tmp_buildings.geojsonseq")
+    subprocess.run(["osmium", "tags-filter", "-O", pbf_path, "w/building", "-o", fpbf], check=True)
+    subprocess.run(["osmium", "export", "-O", "-f", "geojsonseq", fpbf, "-o", gseq], check=True)
+    os.remove(fpbf)
+
+    buildings = []
+    for feat in iter_geojsonseq(gseq):
+        geom = feat.get("geometry") or {}
+        gtype = geom.get("type")
+        if gtype == "Polygon":
+            rings = [geom.get("coordinates", [[]])[0]]
+        elif gtype == "MultiPolygon":
+            rings = [poly[0] for poly in geom.get("coordinates", []) if poly]
+        else:
+            continue
+        props = feat.get("properties") or {}
+        btype = (props.get("building") or "").lower()
+        if not btype or btype in _SKIP_BUILDING_TYPES:
+            continue
+        cls = _classify_building(props)
+        h_m = _parse_building_height_m(props)
+        hn = (props.get("addr:housenumber") or "").strip() or None
+        for raw_ring in rings:
+            pts = [(c[1], c[0]) for c in raw_ring if len(c) >= 2]
+            if len(pts) >= 4 and pts[0] == pts[-1]:
+                pts = pts[:-1]
+            if len(pts) < 3 or not within_region_bbox(pts):
+                continue
+            area = _approx_building_area_m2(pts)
+            if area < 20.0 or (btype in _TINY_BUILDING_TYPES and area < 35.0):
+                continue
+            simp = _dp_simplify_closed_building(pts, tol_m=0.6)
+            if len(simp) < 3 or len(simp) > 180:
+                continue
+            buildings.append((simp, cls, h_m, hn))
+    os.remove(gseq)
+
+    raw_blob = encode_kbl1(buildings)
+    gz_blob = gzip.compress(raw_blob, compresslevel=9)
+    b_sz, b_sha = _sha256_and_write(out_gz_path, gz_blob)
+    return b_sz, len(raw_blob), b_sha, len(buildings)
 
 
 def iter_geojsonseq(path):
@@ -1037,6 +1295,7 @@ def build_region_pack(
         if len(simp) >= 2:
             idx += 1
             diff, is_private, is_ford = classify_osm_trail_meta(props)
+            lod_tier = _classify_road_lod_tier(hw, props) if hw else 0
             feats.append(
                 {
                     "id": f"{rid}_hw_{idx}",
@@ -1045,6 +1304,7 @@ def build_region_pack(
                     "is_marked": False,
                     "difficulty": diff,
                     "kind": kind,
+                    "lod_tier": lod_tier,
                     "is_bridge": props.get("bridge") == "yes",
                     "is_steps": hw == "steps",
                     "is_private": is_private,
@@ -1072,7 +1332,8 @@ def build_region_pack(
     gseq = run_tmp_export(
         [
             "nwr/natural=wood,scrub,heath,bare_rock,scree,shingle,grassland,beach,sand,wetland,glacier",
-            "nwr/landuse=forest,residential,commercial,retail,industrial,meadow,grass,village_green,farmland,orchard,vineyard",
+            "nwr/landuse=forest,residential,commercial,retail,industrial,meadow,grass,village_green,farmland,orchard,vineyard,military,cemetery,quarry",
+            "nwr/military",
             "nwr/leisure=park,nature_reserve",
             "nwr/boundary=protected_area,national_park",
             "w/natural=coastline",
@@ -1121,6 +1382,12 @@ def build_region_pack(
             kind, eps = 21, 0.00030
         elif nat == "wetland":
             kind, eps = 22, 0.00030
+        elif lu == "military" or (props.get("military") and props.get("military") != "no"):
+            kind, eps = 27, 0.00022
+        elif lu == "cemetery":
+            kind, eps = 28, 0.00022
+        elif lu == "quarry":
+            kind, eps = 29, 0.00022
         else:
             continue
         for ring in extract_rings(geom):
@@ -1139,7 +1406,7 @@ def build_region_pack(
                     simp.append(simp[0])
                 idx += 1
                 feats.append(
-                    {"id": f"{rid}_lc_{idx}", "name": name if kind == 14 else "", "ref": "", "is_marked": False, "difficulty": 0, "kind": kind, "points": simp}
+                    {"id": f"{rid}_lc_{idx}", "name": name if kind in (14, 27, 28, 29) else "", "ref": "", "is_marked": False, "difficulty": 0, "kind": kind, "points": simp}
                 )
     os.remove(gseq)
 
@@ -1263,11 +1530,13 @@ def build_region_pack(
             "n/natural=peak,volcano,spring,cave_entrance,saddle",
             "n/mountain_pass=yes",
             "n/waterway=waterfall",
-            "nwr/amenity=shelter,drinking_water,parking",
+            "nwr/amenity=shelter,drinking_water,parking,pharmacy,hospital,clinic,doctors,bank,atm,place_of_worship,fuel,cafe,restaurant,fast_food,bakery,toilets",
             "n/man_made=water_well,water_tap",
             "n/highway=bus_stop",
             "n/railway=station,halt",
-            "nwr/tourism=camp_site,caravan_site,alpine_hut,wilderness_hut,viewpoint",
+            "nwr/tourism=camp_site,caravan_site,alpine_hut,wilderness_hut,viewpoint,hotel,hostel,guest_house,motel,museum,attraction,gallery,information",
+            "nwr/shop=supermarket,convenience,bakery,mall,outdoor,sports",
+            "nwr/leisure=park",
             "nwr/historic=ruins,castle,monastery,fort,archaeological_site",
         ],
         "pois",
@@ -1321,7 +1590,7 @@ def build_region_pack(
         candidates.append(poi)
     os.remove(gseq)
 
-    deduped = dedupe_and_merge_pois(candidates, limit=8000)
+    deduped = dedupe_and_merge_pois(candidates, limit=14000)
 
     raw_pois = json.dumps({"pois": deduped}, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     gz_pois = gzip.compress(raw_pois, compresslevel=9)
@@ -1339,10 +1608,18 @@ def build_region_pack(
     gz_water = gzip.compress(raw_water, compresslevel=9)
     w_sz, w_sha = _sha256_and_write(os.path.join(out_assets_dir, f"{rid}__water.bin.gz"), gz_water)
 
+    b_sz, b_raw_sz, b_sha, b_cnt = build_buildings_kbl1_from_pbf(
+        pbf_path,
+        os.path.join(out_assets_dir, f"{rid}__buildings.kbld.gz"),
+        within_region_bbox,
+        work_dir,
+    )
+
     print(
         f"Region {rid}: {len(deduped)} POIs ({p_sz/1024:.0f} KB), "
         f"{len(feats)} trails/roads/lc (KTR1 {t1_sz/1024/1024:.2f} MB, KTR2 {t2_sz/1024/1024:.2f} MB), "
-        f"{len(wfeats)} water ({w_sz/1024:.0f} KB)",
+        f"{len(wfeats)} water ({w_sz/1024:.0f} KB), "
+        f"{b_cnt} buildings ({b_sz/1024:.0f} KB)",
         flush=True,
     )
 
@@ -1367,6 +1644,7 @@ def build_region_pack(
             "trails_v2.bin.gz": {"url": f"{rel_base}/{rid}__trails_v2.bin.gz", "size": t2_sz, "raw_size": len(raw_trails_v2), "sha256": t2_sha},
             "pois.json.gz": {"url": f"{rel_base}/{rid}__pois.json.gz", "size": p_sz, "raw_size": len(raw_pois), "sha256": p_sha},
             "water.bin.gz": {"url": f"{rel_base}/{rid}__water.bin.gz", "size": w_sz, "raw_size": len(raw_water), "sha256": w_sha},
+            "buildings.kbld.gz": {"url": f"{rel_base}/{rid}__buildings.kbld.gz", "size": b_sz, "raw_size": b_raw_sz, "sha256": b_sha},
         },
     }
     return entry

@@ -60,7 +60,8 @@ def cmd_check_only(args):
         needs_schema_upgrade = False
         for r in c_regs:
             m_entry = reg_map.get(r["id"], {})
-            if int(m_entry.get("pack_schema") or 1) < PACK_SCHEMA_VERSION or "trails_v2.bin.gz" not in (m_entry.get("files") or {}):
+            m_files = m_entry.get("files") or {}
+            if int(m_entry.get("pack_schema") or 1) < PACK_SCHEMA_VERSION or "trails_v2.bin.gz" not in m_files or "buildings.kbld.gz" not in m_files:
                 needs_schema_upgrade = True
             dt = parse_iso_utc(m_entry.get("osm_timestamp"))
             if dt is None:
