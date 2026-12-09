@@ -11,6 +11,7 @@ import hashlib
 import json
 import math
 import os
+import random
 import struct
 import subprocess
 import sys
@@ -78,13 +79,13 @@ def download_file(url, dst):
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     tmp = dst + ".tmp"
     print(f"Downloading {url} -> {dst}...", flush=True)
-    for attempt in range(20):
-        res = subprocess.run(
+    max_attempts = 15
+    for attempt in range(max_attempts):
+        cmd = ["curl", "-fL"]
+        if os.path.exists(tmp) and os.path.getsize(tmp) > 0:
+            cmd.extend(["-C", "-"])
+        cmd.extend(
             [
-                "curl",
-                "-fL",
-                "-C",
-                "-",
                 "--connect-timeout",
                 "20",
                 "--speed-time",
@@ -98,13 +99,24 @@ def download_file(url, dst):
                 url,
             ]
         )
+        res = subprocess.run(cmd)
         if res.returncode == 0 and os.path.exists(tmp) and os.path.getsize(tmp) > 0:
             os.replace(tmp, dst)
             print(f"Downloaded {os.path.basename(dst)} ({os.path.getsize(dst) / 1024 / 1024:.1f} MB)", flush=True)
             return
-        print(f"  curl exited {res.returncode}, retrying ({attempt + 2}/20)...", flush=True)
-        time.sleep(2)
-    raise RuntimeError(f"Failed to download {url} after 20 attempts")
+        if res.returncode == 33 or (os.path.exists(tmp) and os.path.getsize(tmp) == 0):
+            try:
+                os.remove(tmp)
+            except OSError:
+                pass
+        if attempt + 1 < max_attempts:
+            delay = min(90.0, 5.0 * (1.6 ** attempt)) + random.uniform(0.5, 4.5)
+            print(
+                f"  curl exited {res.returncode}, retrying ({attempt + 2}/{max_attempts}) in {delay:.1f}s...",
+                flush=True,
+            )
+            time.sleep(delay)
+    raise RuntimeError(f"Failed to download {url} after {max_attempts} attempts")
 
 
 class HgtTileSampler:

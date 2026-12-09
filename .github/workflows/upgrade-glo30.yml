@@ -142,6 +142,8 @@ jobs:
       - name: Checkout manifest
         uses: actions/checkout@v4
         with:
+          ref: main
+          fetch-depth: 0
           sparse-checkout: |
             manifest.json
             scripts
@@ -173,6 +175,8 @@ jobs:
             if git push origin HEAD:main; then
               exit 0
             fi
-            git pull --rebase origin main
+            sleep $((attempt * 3))
+            git fetch origin main
+            git rebase origin/main
           done
           exit 1
