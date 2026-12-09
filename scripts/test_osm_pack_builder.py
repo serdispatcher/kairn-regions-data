@@ -18,6 +18,7 @@ from osm_pack_builder import (  # noqa: E402
     classify_osm_poi_type,
     classify_osm_trail_meta,
     dedupe_and_merge_pois,
+    encode_kbl1,
     encode_ktr1,
     encode_ktr2,
     extract_osm_poi_names,
@@ -448,12 +449,45 @@ class TestOsmPackBuilderLocalization(unittest.TestCase):
                     "files": {
                         "trails.bin.gz": {"url": "x"},
                         "trails_v2.bin.gz": {"url": "x2"},
+                        "buildings.kbld.gz": {"url": "x3"},
                     },
                 },
             },
         })
         self.assertEqual(out3["has_updates"], "false")
         self.assertEqual(json.loads(out3["countries_matrix"]), [])
+
+    def test_encode_kbl1_writes_valid_header_and_cell_index(self):
+        ring = [(36.880, 30.700), (36.880, 30.701), (36.881, 30.701), (36.881, 30.700)]
+        blob = encode_kbl1([(ring, 1, 12, "10A")])
+        self.assertEqual(blob[:4], b"KBL1")
+        cell_size_e5, cell_count = struct.unpack(">HI", blob[4:10])
+        self.assertEqual(cell_size_e5, 2500)
+        self.assertEqual(cell_count, 1)
+
+    def test_encode_ktr2_special_zones_and_road_lod_tier(self):
+        pts = [(36.88, 30.70), (36.89, 30.71), (36.89, 30.70), (36.88, 30.70)]
+        records = [
+            {"id": "mil", "name": "Base", "ref": "", "is_marked": False, "difficulty": 0, "kind": 27, "points": pts},
+            {"id": "cem", "name": "", "ref": "", "is_marked": False, "difficulty": 0, "kind": 28, "points": pts},
+            {"id": "qry", "name": "", "ref": "", "is_marked": False, "difficulty": 0, "kind": 29, "points": pts},
+            {"id": "rd", "name": "D400", "ref": "D400", "is_marked": False, "difficulty": 0, "kind": 3, "lod_tier": 1, "is_bridge": True, "points": pts[:2]},
+        ]
+        blob = encode_ktr2(records)
+        headers = self._unpack_ktr2_headers_list(blob)
+        self.assertEqual([k for _, k, _ in headers], [27, 28, 29, 3])
+        rd_flags2 = headers[3][2]
+        self.assertEqual((rd_flags2 >> 4) & 3, 1)
+        self.assertEqual(rd_flags2 & 1, 1)
+
+    def test_classify_extended_urban_and_travel_pois(self):
+        self.assertEqual(classify_osm_poi_type({"amenity": "pharmacy"})[0], "MEDICAL")
+        self.assertEqual(classify_osm_poi_type({"amenity": "bank"})[0], "BANK")
+        self.assertEqual(classify_osm_poi_type({"amenity": "place_of_worship"})[0], "WORSHIP")
+        self.assertEqual(classify_osm_poi_type({"amenity": "fuel"})[0], "FUEL")
+        self.assertEqual(classify_osm_poi_type({"leisure": "park"})[0], "PARK")
+        self.assertEqual(classify_osm_poi_type({"tourism": "museum"})[0], "ATTRACTION")
+        self.assertEqual(classify_osm_poi_type({"tourism": "hotel"})[0], "LODGING")
 
 
 if __name__ == "__main__":
