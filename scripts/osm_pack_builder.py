@@ -790,8 +790,10 @@ def process_water_feature(rid, feat, within_region_bbox, idx_state):
     new_wfeats = []
 
     if ww in ("river", "stream") and gtype in ("LineString", "MultiLineString"):
+        if props.get("tunnel") in ("culvert", "yes", "covered"):
+            return [], []
         kind = 7 if ww == "river" else 8
-        eps = 0.000045 if ww == "river" else 0.00006
+        eps = 0.00001 if ww == "river" else 0.000012
         for line in extract_rings(geom):
             if len(line) < 2:
                 continue
@@ -1266,15 +1268,15 @@ def build_region_pack(
                 continue
             tunnel = props.get("tunnel") == "yes"
             if hw in ("motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link"):
-                kind, eps = (4 if tunnel else 3), 0.00008
+                kind, eps = (4 if tunnel else 3), 0.000005
             elif hw in ("tertiary", "tertiary_link", "unclassified", "road"):
-                kind, eps = 2, 0.00010
+                kind, eps = 2, 0.000005
             elif hw in ("residential", "living_street", "service"):
-                kind, eps = 2, 0.00012
+                kind, eps = 2, 0.000005
             elif hw == "track":
-                kind, eps = 1, 0.00010
+                kind, eps = 1, 0.00001
             elif hw in ("path", "footway", "bridleway", "steps", "pedestrian"):
-                kind, eps = 0, 0.00008
+                kind, eps = 0, 0.000005
             else:
                 continue
         elif aerial in ("cable_car", "gondola", "chair_lift", "drag_lift", "t-bar", "j-bar", "platter", "rope_tow", "mixed_lift", "goods"):
