@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T09:57:26Z",
+  "updated_at": "2026-12-11T09:57:51Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -3157,7 +3157,7 @@
     },
     "is_iceland_highlands": {
       "id": "is_iceland_highlands",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Iceland — Landmannalaugar & Reykjavik",
       "name_ru": "Исландия — Ландманналойгар и Рейкьявик",
@@ -3212,6 +3212,12 @@
           "size": 1085022,
           "raw_size": 1897614,
           "sha256": "b164d201b25dd43a4941a7bc5f13a18fb3c544444684a07dfb4f1f426a848aa0"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/is_iceland_highlands__buildings.kbld.gz",
+          "size": 1031345,
+          "raw_size": 1470625,
+          "sha256": "cfa01c75b2d89a72180e3ff91ec74a8dcae3d3d232c11fedb8cd86c90d60038f"
         }
       }
     },
