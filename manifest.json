@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T09:06:48Z",
+  "updated_at": "2026-12-11T09:11:45Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -985,7 +985,7 @@
     },
     "jp_northern_alps": {
       "id": "jp_northern_alps",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Japanese Northern Alps (Kamikōchi)",
       "name_ru": "Северные Японские Альпы (Камикоти)",
@@ -1026,6 +1026,12 @@
           "size": 700353,
           "raw_size": 1336989,
           "sha256": "043ec7a91e53762092c8c585bdce40dab2ae48cb494171c6b881576a58eb195a"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/jp_northern_alps__buildings.kbld.gz",
+          "size": 7036991,
+          "raw_size": 10735766,
+          "sha256": "dac3d3ac009b505b81d12b52d48aa3771018beed5c4dff83633a5759906b826b"
         }
       }
     },
