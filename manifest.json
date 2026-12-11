@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T08:35:27Z",
+  "updated_at": "2026-12-11T08:37:07Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -3375,7 +3375,7 @@
     },
     "ma_high_atlas_toubkal": {
       "id": "ma_high_atlas_toubkal",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "High Atlas, Toubkal & Marrakech",
       "name_ru": "Высокий Атлас, Тубкаль и Марракеш",
@@ -3424,6 +3424,12 @@
           "size": 456802,
           "raw_size": 773471,
           "sha256": "76eac2e7a675f2222b933aed31e79b54e994923802aa3f2f89801b910441bdbe"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ma_high_atlas_toubkal__buildings.kbld.gz",
+          "size": 6514686,
+          "raw_size": 9712761,
+          "sha256": "8cfc204f9f5d5dc42d5de53d7c301bca140fc06255d25c5175222610bca83112"
         }
       }
     },
