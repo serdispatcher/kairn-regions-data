@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T09:19:59Z",
+  "updated_at": "2026-12-11T09:21:57Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -3709,7 +3709,7 @@
     },
     "np_annapurna_pokhara": {
       "id": "np_annapurna_pokhara",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Annapurna, Mustang & Pokhara",
       "name_ru": "Аннапурна, Мустанг и Покхара",
@@ -3754,12 +3754,18 @@
           "size": 245801,
           "raw_size": 418851,
           "sha256": "8decd26f2dca0549b666f69ad895bee9bc833385c8b4544100fbb8b441ec8efc"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/np_annapurna_pokhara__buildings.kbld.gz",
+          "size": 4568976,
+          "raw_size": 7624626,
+          "sha256": "e01781cd6901ee448413ad84814851facd38db3b5e4c8ee3a74989e9b1c2f681"
         }
       }
     },
     "np_everest_khumbu": {
       "id": "np_everest_khumbu",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Everest, Khumbu & Makalu",
       "name_ru": "Эверест, Кхумбу и Макалу",
@@ -3804,6 +3810,12 @@
           "size": 197952,
           "raw_size": 336698,
           "sha256": "f3667cf753a5ba6673fd10b6fc4815fe86aad26b685bab35607dfdb298791907"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/np_everest_khumbu__buildings.kbld.gz",
+          "size": 3988384,
+          "raw_size": 6906598,
+          "sha256": "a6887a431b57676ea5fa1136af15c6da07a32f9fd3e0e8537c7e40da70fd094c"
         }
       }
     },
