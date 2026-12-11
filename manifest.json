@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T09:52:10Z",
+  "updated_at": "2026-12-11T09:57:26Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -3033,7 +3033,7 @@
     },
     "gr_crete": {
       "id": "gr_crete",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Crete — Lefka Ori & Samaria",
       "name_ru": "Крит — Лефка-Ори и Самария",
@@ -3082,12 +3082,18 @@
           "size": 23886,
           "raw_size": 39616,
           "sha256": "0bb5dcf80c9ff8062aacf67f57863afb1ef75f13f34a362b191b540f47903345"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/gr_crete__buildings.kbld.gz",
+          "size": 1389904,
+          "raw_size": 1987659,
+          "sha256": "502e528c8fdc675643964d4b9d45f23375e73fb1c82c833a1336eab7d4c2926b"
         }
       }
     },
     "gr_olympus_pindus": {
       "id": "gr_olympus_pindus",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Mount Olympus, Meteora & Pindus",
       "name_ru": "Олимп, Метеоры и горы Пиндос",
@@ -3140,6 +3146,12 @@
           "size": 451101,
           "raw_size": 799792,
           "sha256": "cf54f6912f1f3b175e6274f4b710a126d1a02047d5ae4d6fe4187e3a5ab2e430"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/gr_olympus_pindus__buildings.kbld.gz",
+          "size": 3957590,
+          "raw_size": 5752979,
+          "sha256": "b3606db06669b865daf6688d7306f2d3b382dad5a41af8dced8b0bc7409ec211"
         }
       }
     },
