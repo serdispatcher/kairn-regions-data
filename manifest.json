@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T08:16:51Z",
+  "updated_at": "2026-12-11T08:21:39Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -3731,7 +3731,7 @@
     },
     "ru_altai_belukha": {
       "id": "ru_altai_belukha",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Altai, Mount Belukha & Teletskoye",
       "name_ru": "Алтай, Белуха и Телецкое озеро",
@@ -3798,12 +3798,18 @@
           "size": 2248451,
           "raw_size": 3930030,
           "sha256": "f355229700d76ca158fd4115afe32275a5174047f38bf4fc5175e8b250298ea4"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_altai_belukha__buildings.kbld.gz",
+          "size": 879061,
+          "raw_size": 1367121,
+          "sha256": "b2649aebdb2f7248bca98cb136302f8ebd274be9c8176db4938e2e04c26fc1f2"
         }
       }
     },
     "ru_baikal_khamar_daban": {
       "id": "ru_baikal_khamar_daban",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Lake Baikal, Khamar-Daban & Olkhon",
       "name_ru": "Байкал, Хамар-Дабан и Ольхон",
@@ -3889,6 +3895,12 @@
           "size": 1487524,
           "raw_size": 2487808,
           "sha256": "eb6053f82f46eda5b8212b1f9802a45cf72b1ed5915dd9d76c849ca84446d75f"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_baikal_khamar_daban__buildings.kbld.gz",
+          "size": 3635975,
+          "raw_size": 5547957,
+          "sha256": "be6f0c9e4eab1cf7e36aacbadc235ce77305a0b8b175f45c72c3ea4b72e32f56"
         }
       }
     },
@@ -4638,7 +4650,7 @@
     },
     "ru_sayans_ergaki": {
       "id": "ru_sayans_ergaki",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Western Sayan & Ergaki",
       "name_ru": "Западные Саяны и Ергаки",
@@ -4695,6 +4707,12 @@
           "size": 463934,
           "raw_size": 759636,
           "sha256": "60992d055a1a3a8c75620a03b9a82aac92a92bcccbf8a631000cba5469faed71"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_sayans_ergaki__buildings.kbld.gz",
+          "size": 872502,
+          "raw_size": 1312795,
+          "sha256": "98da27c6b238ca2f574ac7bc9fdf58d76c7aef460d5ce574d2140d6620ab589a"
         }
       }
     },
