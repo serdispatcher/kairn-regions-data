@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T10:08:18Z",
+  "updated_at": "2026-12-11T10:08:56Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -3633,7 +3633,7 @@
     },
     "me_montenegro_durmitor": {
       "id": "me_montenegro_durmitor",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Montenegro — Durmitor & Kotor",
       "name_ru": "Черногория — Дурмитор и Котор",
@@ -3678,6 +3678,12 @@
           "size": 133465,
           "raw_size": 221869,
           "sha256": "82915b471c420a33c12a7bcd769546cea51c0271aec8de968ed4deea27586a05"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/me_montenegro_durmitor__buildings.kbld.gz",
+          "size": 1957852,
+          "raw_size": 2959684,
+          "sha256": "86b2cfed54fedbdfa228ac7f6601e11a646c41af3027efdeed64b7ce4ec91446"
         }
       }
     },
