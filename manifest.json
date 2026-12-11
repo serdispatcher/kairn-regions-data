@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T11:06:13Z",
+  "updated_at": "2026-12-11T11:08:30Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -745,7 +745,7 @@
     },
     "patagonia_fitz_roy": {
       "id": "patagonia_fitz_roy",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Patagonia — El Chaltén & Fitz Roy",
       "name_ru": "Патагония — Эль-Чальтен и Фиц-Рой",
@@ -790,12 +790,18 @@
           "size": 551782,
           "raw_size": 974280,
           "sha256": "b107e23c01149f15d913578a6df5ef38879ef7cdab209ea7062033d8a11eb841"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/patagonia_fitz_roy__buildings.kbld.gz",
+          "size": 21867,
+          "raw_size": 32366,
+          "sha256": "a1ec6ebaa6e80a39b44680c4aa7bdfefa5e8a59a1d7d3930fded76bb2705967c"
         }
       }
     },
     "patagonia_torres_del_paine": {
       "id": "patagonia_torres_del_paine",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Patagonia — Torres del Paine",
       "name_ru": "Патагония — Торрес-дель-Пайне",
@@ -840,6 +846,12 @@
           "size": 334987,
           "raw_size": 592440,
           "sha256": "1f3cbf06ecc11cac8c1d2b91bea8d128209fe485cf48f1249212f8582c37773f"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/patagonia_torres_del_paine__buildings.kbld.gz",
+          "size": 124188,
+          "raw_size": 188230,
+          "sha256": "c9d13f16836ee6a17bfc467ff5aa0542c0c42edd229712ecdc1b848063aebc56"
         }
       }
     },
