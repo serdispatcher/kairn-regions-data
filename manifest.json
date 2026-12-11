@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T09:25:27Z",
+  "updated_at": "2026-12-11T09:27:24Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -1670,7 +1670,7 @@
     },
     "tw_yushan_taroko": {
       "id": "tw_yushan_taroko",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Taiwan — Yushan & Taroko Gorge",
       "name_ru": "Тайвань — Юйшань и ущелье Тароко",
@@ -1715,6 +1715,12 @@
           "size": 1334361,
           "raw_size": 2790120,
           "sha256": "180c0c59add419066997a4fcbb453a8e7dd8cadb5da3eebab30a3a3b7958a867"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/tw_yushan_taroko__buildings.kbld.gz",
+          "size": 3883472,
+          "raw_size": 5668243,
+          "sha256": "d1336421c7f70e6cda9c17374597abe80245bbd81976953c462b9bf0acd7eef4"
         }
       }
     },
