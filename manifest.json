@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T10:15:15Z",
+  "updated_at": "2026-12-11T10:19:49Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -1593,7 +1593,7 @@
     },
     "pt_madeira_peaks": {
       "id": "pt_madeira_peaks",
-      "version": 7,
+      "version": 8,
       "name_en": "Madeira — Pico Ruivo & Levadas",
       "name_ru": "Мадейра — Пику-Руйву и левады",
       "name_tr": "Madeira — Pico Ruivo ve Levadalar",
@@ -1633,12 +1633,18 @@
           "size": 2198,
           "raw_size": 4537,
           "sha256": "2b5b1228b99bf4f52edd29baca413047b84701b8cef01e1bb25ddf61d4a36e6e"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/pt_madeira_peaks__buildings.kbld.gz",
+          "size": 965535,
+          "raw_size": 1450069,
+          "sha256": "0d4c69c7be50d32ff1f3e1f2cc53863c3e0d90ee776355a605122d8ab2e58bbb"
         }
       }
     },
     "pt_serra_da_estrela": {
       "id": "pt_serra_da_estrela",
-      "version": 7,
+      "version": 8,
       "name_en": "Serra da Estrela (Portugal)",
       "name_ru": "Серра-да-Эштрела (Португалия)",
       "name_tr": "Serra da Estrela (Portekiz)",
@@ -1677,6 +1683,12 @@
           "size": 145025,
           "raw_size": 288407,
           "sha256": "1b9c6964ea89bf4e6b6f65fe468b70a77b3b5d9d0bf45a36f173f638fbd9b0e8"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/pt_serra_da_estrela__buildings.kbld.gz",
+          "size": 995022,
+          "raw_size": 1418064,
+          "sha256": "635791af35b01ca180ca0b8fa1f9920d71ee83f3fc7f5df794359dbc2e9c1b9d"
         }
       }
     },
