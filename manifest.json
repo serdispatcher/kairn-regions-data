@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T09:05:51Z",
+  "updated_at": "2026-12-11T09:06:48Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -2152,7 +2152,7 @@
     },
     "ir_alborz_damavand": {
       "id": "ir_alborz_damavand",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Iran — Alborz & Mount Damavand",
       "name_ru": "Иран — Эльбурс и Демавенд",
@@ -2201,6 +2201,12 @@
           "size": 255525,
           "raw_size": 430302,
           "sha256": "e837b62b125fd8aa276feb4f41de58c09e4362e370c722e392a251c626b9b53a"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ir_alborz_damavand__buildings.kbld.gz",
+          "size": 1539353,
+          "raw_size": 2446528,
+          "sha256": "843e814eff52d194425ac987163c0f9e1f14af9842bb305de220424fe527050d"
         }
       }
     },
