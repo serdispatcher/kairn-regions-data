@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T07:52:23Z",
+  "updated_at": "2026-12-11T07:55:55Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -4075,7 +4075,7 @@
     },
     "ru_kamchatka": {
       "id": "ru_kamchatka",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Kamchatka & Volcanoes",
       "name_ru": "Камчатка и вулканы",
@@ -4157,6 +4157,12 @@
           "size": 1455265,
           "raw_size": 2392310,
           "sha256": "01fdb7cf1e6ed9d97ea8dd549e61b8ca06b0aafe9ca3a854284db824884a22fe"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_kamchatka__buildings.kbld.gz",
+          "size": 312215,
+          "raw_size": 436533,
+          "sha256": "20752b3aefdb0d8ba236c1dc4c75991d01fbdc3d1f4f7667e646930962a3424c"
         }
       }
     },
@@ -4476,7 +4482,7 @@
     },
     "ru_primorye": {
       "id": "ru_primorye",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Primorye & Sikhote-Alin",
       "name_ru": "Приморье и Сихотэ-Алинь",
@@ -4538,12 +4544,18 @@
           "size": 533975,
           "raw_size": 869506,
           "sha256": "820819431890adf001e3d8cb4f53f1f1d316dcebe412ba5c2300ee70474effb2"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_primorye__buildings.kbld.gz",
+          "size": 3379316,
+          "raw_size": 5094157,
+          "sha256": "806f5e796b0579ef78a2851e796deb7fcf5701938c74d7d8fd0e8264bcaaacf3"
         }
       }
     },
     "ru_sakhalin": {
       "id": "ru_sakhalin",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Sakhalin",
       "name_ru": "Сахалин и южные Курилы",
@@ -4597,6 +4609,12 @@
           "size": 466103,
           "raw_size": 759807,
           "sha256": "c82597bad59ba7de2629261ff6fe6da0a39a22e43304026273b7db1a0d5e0d43"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_sakhalin__buildings.kbld.gz",
+          "size": 559469,
+          "raw_size": 848906,
+          "sha256": "17490ec6868cf3284e7a60f56fba9c2fe2fd70d424fd3a3ee13d1cb237dfc744"
         }
       }
     },
