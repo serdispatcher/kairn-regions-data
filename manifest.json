@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T10:54:56Z",
+  "updated_at": "2026-12-11T10:59:37Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -5609,7 +5609,7 @@
     },
     "us_sierra_nevada_yosemite": {
       "id": "us_sierra_nevada_yosemite",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Sierra Nevada, Yosemite & Whitney",
       "name_ru": "Сьерра-Невада, Йосемити и Уитни",
@@ -5663,6 +5663,12 @@
           "size": 744785,
           "raw_size": 1529271,
           "sha256": "6ad5fff05cd8974a236c856565063d95a3997d66d426b9ce3dcf4868d875b79e"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/us_sierra_nevada_yosemite__buildings.kbld.gz",
+          "size": 2512612,
+          "raw_size": 3990796,
+          "sha256": "236a7a3a3540e4b25427556149394e95b2b72e48afda1aa03e3f553963ce4727"
         }
       }
     }
