@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T11:08:30Z",
+  "updated_at": "2026-12-11T11:10:34Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -2096,7 +2096,7 @@
     },
     "co_santa_marta_lost_city": {
       "id": "co_santa_marta_lost_city",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Colombia — Sierra Nevada de Santa Marta",
       "name_ru": "Колумбия — Сьерра-Невада-де-Санта-Марта",
@@ -2137,6 +2137,12 @@
           "size": 113439,
           "raw_size": 193203,
           "sha256": "6145b46a8fa9d89d1914935ddee6360ac46d81f664e4d16ace786b973fb6799f"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/co_santa_marta_lost_city__buildings.kbld.gz",
+          "size": 376690,
+          "raw_size": 645360,
+          "sha256": "96aa188007f1d37bf4d0501aedd9dff176af56cee6e6de6be39a45e0d38327bf"
         }
       }
     },
