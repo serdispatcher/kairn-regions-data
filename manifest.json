@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T09:18:51Z",
+  "updated_at": "2026-12-11T09:19:59Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -3200,7 +3200,7 @@
     },
     "kg_bishkek_ala_archa_pamir_alai": {
       "id": "kg_bishkek_ala_archa_pamir_alai",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Ala-Archa, Suusamyr & Pamir-Alay",
       "name_ru": "Ала-Арча, Суусамыр и Памиро-Алай",
@@ -3270,12 +3270,18 @@
           "size": 740768,
           "raw_size": 1312872,
           "sha256": "869ad1c6d6f9c42c108e4fc45aafcf17a90c46c8b607da14203048a2281b7401"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/kg_bishkek_ala_archa_pamir_alai__buildings.kbld.gz",
+          "size": 4559770,
+          "raw_size": 7002714,
+          "sha256": "b3e892b083ccbfca6a07ec35513018a8c88909d2ba168070e3da5edbb5e127ea"
         }
       }
     },
     "kg_issyk_kul_tian_shan": {
       "id": "kg_issyk_kul_tian_shan",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Issyk-Kul, Terskey & Khan Tengri",
       "name_ru": "Иссык-Куль, Терскей и Хан-Тенгри",
@@ -3332,6 +3338,12 @@
           "size": 429118,
           "raw_size": 737715,
           "sha256": "306377707890def0a1032bfb77769bf1fdc7431c77ad7bda1036001b7b86430a"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/kg_issyk_kul_tian_shan__buildings.kbld.gz",
+          "size": 1172859,
+          "raw_size": 1797567,
+          "sha256": "5ab61f427ee96cc15e5169188292c58452e39e859f9dac03930905525f26c9d5"
         }
       }
     },
