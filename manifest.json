@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T08:46:18Z",
+  "updated_at": "2026-12-11T08:46:35Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -2706,7 +2706,7 @@
     },
     "az_baku_caucasus_shahdag": {
       "id": "az_baku_caucasus_shahdag",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Baku, Shahdag & Greater Caucasus",
       "name_ru": "Баку, Шахдаг и Большой Кавказ",
@@ -2755,6 +2755,12 @@
           "size": 267694,
           "raw_size": 471428,
           "sha256": "7a99c06f60eff2a9d25ab98567f30f8d0036f3cc3818b128681a6f4edd219876"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/az_baku_caucasus_shahdag__buildings.kbld.gz",
+          "size": 833538,
+          "raw_size": 1158459,
+          "sha256": "9b29e287ff7c50d05435205756dc81e9268214824863a7964535f76fc39a7306"
         }
       }
     },
