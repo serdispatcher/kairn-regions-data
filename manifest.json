@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T10:51:15Z",
+  "updated_at": "2026-12-11T10:54:56Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -1972,7 +1972,7 @@
     },
     "mx_volcanoes_orizaba": {
       "id": "mx_volcanoes_orizaba",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Mexico — Pico de Orizaba & Popocatépetl",
       "name_ru": "Мексика — Пик Орисаба и Попокатепетль",
@@ -2017,6 +2017,12 @@
           "size": 226295,
           "raw_size": 412755,
           "sha256": "802d14727d61da5d6b17f7637af3cfbfcc0f5fa4203a5a566069613c12226c81"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/mx_volcanoes_orizaba__buildings.kbld.gz",
+          "size": 2630609,
+          "raw_size": 4121921,
+          "sha256": "e4cf550d525dfedc937b7eb5c32680f6fb893dabe0c3e497f15af7df7450b73d"
         }
       }
     },
