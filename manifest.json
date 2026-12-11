@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T11:11:26Z",
+  "updated_at": "2026-12-11T11:13:16Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -857,7 +857,7 @@
     },
     "pe_cordillera_blanca": {
       "id": "pe_cordillera_blanca",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Cordillera Blanca — Huascarán & Huaraz",
       "name_ru": "Кордильера-Бланка — Уаскаран и Уарас",
@@ -902,12 +902,18 @@
           "size": 322417,
           "raw_size": 582435,
           "sha256": "123da939406b52397baf2f7a3fe36586b06729e49a0197b9654c902840aac756"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/pe_cordillera_blanca__buildings.kbld.gz",
+          "size": 830320,
+          "raw_size": 1314389,
+          "sha256": "1d3535b634e60f99afe32a7e08ff2cbf19e7fd67682ca0bd6ae0d171a397886b"
         }
       }
     },
     "pe_cusco_machu_picchu": {
       "id": "pe_cusco_machu_picchu",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Cusco, Salkantay & Machu Picchu",
       "name_ru": "Куско, Салкантай и Мачу-Пикчу",
@@ -952,6 +958,12 @@
           "size": 389866,
           "raw_size": 686384,
           "sha256": "3fed809b27ad8dd86371f85fc83135c6a8850e22c9be8deb16500e41441a628d"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/pe_cusco_machu_picchu__buildings.kbld.gz",
+          "size": 3177017,
+          "raw_size": 5251759,
+          "sha256": "ab318a61bbbc8ef5312a042b58708fdbf043704de07a7c11732dcc2e6c34300d"
         }
       }
     },
