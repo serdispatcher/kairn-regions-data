@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T08:53:09Z",
+  "updated_at": "2026-12-11T08:53:53Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -1227,7 +1227,7 @@
     },
     "in_ladakh_leh": {
       "id": "in_ladakh_leh",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Ladakh — Leh, Markha Valley & Zanskar",
       "name_ru": "Ладакх — Лех, долина Маркха и Занскар",
@@ -1272,6 +1272,12 @@
           "size": 113025,
           "raw_size": 183708,
           "sha256": "2c0df75831e901e4f206c8bfd8b477ef793e4e44c2c4bbc8a198b786c589b659"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/in_ladakh_leh__buildings.kbld.gz",
+          "size": 111516,
+          "raw_size": 162317,
+          "sha256": "bb390640b4fcb4b49ea165c9fa7b922801d24bef0924709dc9963ae0b62a250e"
         }
       }
     },
