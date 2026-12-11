@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T08:45:43Z",
+  "updated_at": "2026-12-11T08:46:18Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -2532,7 +2532,7 @@
     },
     "am_syunik_zangezur": {
       "id": "am_syunik_zangezur",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Syunik, Tatev & Zangezur",
       "name_ru": "Сюник, Татев и Зангезур",
@@ -2577,12 +2577,18 @@
           "size": 66257,
           "raw_size": 110058,
           "sha256": "661a2749b80b56de01c237a3f81333a27d2fd80b78d4f5dbc05165c104f4135a"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/am_syunik_zangezur__buildings.kbld.gz",
+          "size": 294907,
+          "raw_size": 433848,
+          "sha256": "e99cc822ea62e401a4ad06b64a39af9077905b13fb2d3ec51e56a88390aabe0d"
         }
       }
     },
     "am_yerevan_aragats_sevan": {
       "id": "am_yerevan_aragats_sevan",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Yerevan, Mount Aragats & Lake Sevan",
       "name_ru": "Ереван, Арагац и озеро Севан",
@@ -2631,6 +2637,12 @@
           "size": 239692,
           "raw_size": 432318,
           "sha256": "bed7d346a7cef0e2804cff5e23db24eaff6011343a5c5cc14eba34c0d71ec011"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/am_yerevan_aragats_sevan__buildings.kbld.gz",
+          "size": 3828755,
+          "raw_size": 5662949,
+          "sha256": "ed3731a001a97c5ae9ded72075972350cb62f3266a0c69885ee570760f610054"
         }
       }
     },
