@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T10:21:17Z",
+  "updated_at": "2026-12-11T10:23:09Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -5206,7 +5206,7 @@
     },
     "sk_pl_high_tatras": {
       "id": "sk_pl_high_tatras",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "High & Low Tatras",
       "name_ru": "Высокие и Низкие Татры",
@@ -5250,6 +5250,12 @@
           "size": 518018,
           "raw_size": 915883,
           "sha256": "1d2df991083fc940630823eba30c72be66b17f38bbdb9e073c6cd26b6f2f8913"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/sk_pl_high_tatras__buildings.kbld.gz",
+          "size": 13909518,
+          "raw_size": 20343662,
+          "sha256": "d90c1b03dd320a2e73051f05868dff8a8ad5776d99fcf7a5cb6f5e55e518fa8b"
         }
       }
     },
