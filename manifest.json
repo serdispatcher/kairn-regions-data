@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T11:02:35Z",
+  "updated_at": "2026-12-11T11:06:13Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -1922,7 +1922,7 @@
     },
     "bo_cordillera_real": {
       "id": "bo_cordillera_real",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Bolivia — Cordillera Real & Huayna Potosí",
       "name_ru": "Боливия — Кордильера-Реаль и Уайна-Потоси",
@@ -1967,6 +1967,12 @@
           "size": 328288,
           "raw_size": 566320,
           "sha256": "e75dcd77237ce028477539fb4cd2ba81d1def049f8bd84aade0cd9988f87a7cc"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/bo_cordillera_real__buildings.kbld.gz",
+          "size": 553135,
+          "raw_size": 847956,
+          "sha256": "bbfb79292b2f31a5409c7523597255d4e180c27be29174b962dfc288a36c1c22"
         }
       }
     },
