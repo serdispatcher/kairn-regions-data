@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T09:27:24Z",
+  "updated_at": "2026-12-11T09:27:47Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -5269,7 +5269,7 @@
     },
     "tj_pamir_highway": {
       "id": "tj_pamir_highway",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Pamir Mountains & Pamir Highway",
       "name_ru": "Памир, пик Исмоила Сомони и Хорог",
@@ -5323,6 +5323,12 @@
           "size": 470476,
           "raw_size": 778777,
           "sha256": "dbd9c65a40959c55f45355162e4f640bd2270b121f230fe2d953294d703c1e95"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/tj_pamir_highway__buildings.kbld.gz",
+          "size": 362871,
+          "raw_size": 528965,
+          "sha256": "a39411fc7d09b3d983299850682445b67e352bcaa386a2cc07a711a8751421f2"
         }
       }
     },
