@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T07:57:51Z",
+  "updated_at": "2026-12-11T08:16:51Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -4174,7 +4174,7 @@
     },
     "ru_karelia_ladoga": {
       "id": "ru_karelia_ladoga",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Karelia, Lake Ladoga & Valaam",
       "name_ru": "Карелия, Ладога и Валаам",
@@ -4250,12 +4250,18 @@
           "size": 5533410,
           "raw_size": 9688233,
           "sha256": "494c303fbeea81edd6928a7216ae52194cf0ff1fed24dd6f049eb6954e241e80"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_karelia_ladoga__buildings.kbld.gz",
+          "size": 3273991,
+          "raw_size": 4723575,
+          "sha256": "a5a736a2e79577cfd699b7c79527b4627605a6186baa11ffad30b24850c1bc50"
         }
       }
     },
     "ru_khibiny_kola": {
       "id": "ru_khibiny_kola",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Khibiny, Lovozero & Kola Peninsula",
       "name_ru": "Хибины, Ловозёры и Кольский п-ов",
@@ -4316,6 +4322,12 @@
           "size": 3226901,
           "raw_size": 5692396,
           "sha256": "0f3115982439cb6a72b02f840361ca17e60d8ea156f87ce55489c110fc0062d4"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_khibiny_kola__buildings.kbld.gz",
+          "size": 485576,
+          "raw_size": 640593,
+          "sha256": "47dd4e4dd7d853b0f0ed1bfc9ac928f1c389334f82c8e8a789fad9dea5e51578"
         }
       }
     },
@@ -4806,7 +4818,7 @@
     },
     "ru_spb_leningrad": {
       "id": "ru_spb_leningrad",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Saint Petersburg & Leningrad Region",
       "name_ru": "Санкт-Петербург и Ленобласть",
@@ -4865,6 +4877,12 @@
           "size": 1774512,
           "raw_size": 3071148,
           "sha256": "4af2d72894dc18bb14cdb43cfe053da89ef673d002662359e6a33770173d1ff6"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_spb_leningrad__buildings.kbld.gz",
+          "size": 9468686,
+          "raw_size": 13976270,
+          "sha256": "28fe3bd02d71beef3662697b9b0ce61efbe4b451f3db147aead18ff89f17cf48"
         }
       }
     },
