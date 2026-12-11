@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T10:23:09Z",
+  "updated_at": "2026-12-11T10:29:11Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -3005,7 +3005,7 @@
     },
     "es_pyrenees": {
       "id": "es_pyrenees",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Pyrenees, Andorra & Aneto",
       "name_ru": "Пиренеи, Андорра и Ането",
@@ -3052,6 +3052,12 @@
           "size": 506879,
           "raw_size": 858916,
           "sha256": "34e649e26d62c71673b56ae5652412a5258d017f529f717fd55b089c06132292"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/es_pyrenees__buildings.kbld.gz",
+          "size": 1768113,
+          "raw_size": 2495855,
+          "sha256": "af403a9c5d8fac9877854eb10504a8b7184f740c722b8e017b8d82a7708602ca"
         }
       }
     },
