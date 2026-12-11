@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T08:46:35Z",
+  "updated_at": "2026-12-11T08:53:09Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -1277,7 +1277,7 @@
     },
     "cn_siguniang_gongga": {
       "id": "cn_siguniang_gongga",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Sichuan — Minya Konka & Siguniang",
       "name_ru": "Сычуань — Гунгашань и Сыгунян",
@@ -1322,12 +1322,18 @@
           "size": 195320,
           "raw_size": 324995,
           "sha256": "7f72a944fae9a3d8157826750744fdae47e12ea36acf529ca2fea44988155e71"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/cn_siguniang_gongga__buildings.kbld.gz",
+          "size": 90829,
+          "raw_size": 126829,
+          "sha256": "d5055318eb191db5f309a1aef8b1220fdfc9b33071844f905ea7b07b6e5b4e43"
         }
       }
     },
     "cn_yunnan_tiger_leaping": {
       "id": "cn_yunnan_tiger_leaping",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Yunnan — Tiger Leaping Gorge & Yulong",
       "name_ru": "Юньнань — Ущелье Прыгающего Тигра",
@@ -1372,6 +1378,12 @@
           "size": 241263,
           "raw_size": 411437,
           "sha256": "69e4f99c77c41a575a04a2d35be40136d8181abff716053489814b070cfa7b3f"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/cn_yunnan_tiger_leaping__buildings.kbld.gz",
+          "size": 236384,
+          "raw_size": 375902,
+          "sha256": "f8a82c401d6661c0f220db1d88712522eb5901170d1be1d22444ed3a1839f4dd"
         }
       }
     },
