@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T07:55:55Z",
+  "updated_at": "2026-12-11T07:57:51Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -3957,7 +3957,7 @@
     },
     "ru_dagestan_eastern_caucasus": {
       "id": "ru_dagestan_eastern_caucasus",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Dagestan, Chechnya & Eastern Caucasus",
       "name_ru": "Дагестан, Чечня и Восточный Кавказ",
@@ -4012,6 +4012,12 @@
           "size": 357254,
           "raw_size": 605866,
           "sha256": "34bf3533b5b560ab54730e4ce322b3b093650b77cbf995a0d843df67fc0b588e"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_dagestan_eastern_caucasus__buildings.kbld.gz",
+          "size": 6282434,
+          "raw_size": 9406033,
+          "sha256": "e64e7a5c6af765f5950eb1d04c8fbaa25ca852a6729b9cd6715d434631aefb13"
         }
       }
     },
