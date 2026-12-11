@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T09:33:37Z",
+  "updated_at": "2026-12-11T09:41:01Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -2738,7 +2738,7 @@
     },
     "at_tyrol_grossglockner": {
       "id": "at_tyrol_grossglockner",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Tyrol, Großglockner & Innsbruck",
       "name_ru": "Тироль, Гросглокнер и Инсбрук",
@@ -2791,6 +2791,12 @@
           "size": 511144,
           "raw_size": 929011,
           "sha256": "4d02fe395bb0b5fde16c652072308189d8fc5e4485b3f93314df936d7494316e"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/at_tyrol_grossglockner__buildings.kbld.gz",
+          "size": 9881027,
+          "raw_size": 13986452,
+          "sha256": "e6890b3d2ca3a4875430969aecbf50bd26ff789a38386850afd043d82c10db94"
         }
       }
     },
