@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T08:37:07Z",
+  "updated_at": "2026-12-11T08:41:57Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -1483,7 +1483,7 @@
     },
     "za_drakensberg": {
       "id": "za_drakensberg",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Drakensberg Mountains (uKhahlamba)",
       "name_ru": "Драконовы горы (Дракенсберг)",
@@ -1528,6 +1528,12 @@
           "size": 755296,
           "raw_size": 1290709,
           "sha256": "1c4b4496830b05dc4e833b4c4152f62cdafabaa6c20ac1147642fd3b8da38c76"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/za_drakensberg__buildings.kbld.gz",
+          "size": 2533394,
+          "raw_size": 4679132,
+          "sha256": "fc4485785546e295385dfa5f240a56779a3c65a7a52bae48589d6430cf190d82"
         }
       }
     },
