@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T09:43:13Z",
+  "updated_at": "2026-12-11T09:52:10Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -2094,7 +2094,7 @@
     },
     "fi_lapland_pallas_yllas": {
       "id": "fi_lapland_pallas_yllas",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Finland — Lapland (Pallas-Yllästunturi)",
       "name_ru": "Финляндия — Лапландия (Паллас-Юллястунтури)",
@@ -2139,6 +2139,12 @@
           "size": 782667,
           "raw_size": 1411420,
           "sha256": "07440d9462a59e9d3a125f709d6e55637d9193cffd2094eef9960066f28e211e"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/fi_lapland_pallas_yllas__buildings.kbld.gz",
+          "size": 417474,
+          "raw_size": 601455,
+          "sha256": "8d46b4e1b73412cb5e8b44b7a532dab2b5f742ad524a4d6521039597044dc4a4"
         }
       }
     },
