@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-07T09:15:21Z",
+  "updated_at": "2026-12-11T07:43:05Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
-      "version": 7,
+      "version": 8,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Antalya & Western Taurus",
       "name_ru": "Анталья и Западный Тавр",
@@ -49,12 +49,18 @@
           "size": 133545,
           "raw_size": 220855,
           "sha256": "3764c24463b3a9f51bd91d9a521a0dbc50f5a355405afcc6a107cfe6f24046fa"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/antalya_taurus__buildings.kbld.gz",
+          "size": 1970431,
+          "raw_size": 2780198,
+          "sha256": "7c3f6025929b96de012a388585ba87b849607314b39ced301483e26e7676861f"
         }
       }
     },
     "lycia_mugla": {
       "id": "lycia_mugla",
-      "version": 7,
+      "version": 8,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Lycia, Fethiye & Muğla",
       "name_ru": "Ликия, Фетхие и Мугла",
@@ -104,12 +110,18 @@
           "size": 138088,
           "raw_size": 226259,
           "sha256": "4e933a8da92dcfedc69ae354da5e8a6d10165d53c61f1143773385673fe16d43"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/lycia_mugla__buildings.kbld.gz",
+          "size": 1809418,
+          "raw_size": 2673337,
+          "sha256": "2bb396349b5963ce1ce0e10715fdb6ac308eb98529873e321df31c95359083b2"
         }
       }
     },
     "aegean_izmir": {
       "id": "aegean_izmir",
-      "version": 7,
+      "version": 8,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Aegean Coast & İzmir",
       "name_ru": "Эгейское побережье и Измир",
@@ -163,12 +175,18 @@
           "size": 288568,
           "raw_size": 476876,
           "sha256": "6b7695812303206a7ed8fbd6c975649f92cc9dcb7b51b16e5b285a5e60e65285"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/aegean_izmir__buildings.kbld.gz",
+          "size": 7300082,
+          "raw_size": 11277001,
+          "sha256": "b278118b78092c8246b3aa6f1e1622027ccc2fedd4f78ae18482a0a39a1ebbc9"
         }
       }
     },
     "marmara_uludag": {
       "id": "marmara_uludag",
-      "version": 7,
+      "version": 8,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Istanbul, Marmara & Uludağ",
       "name_ru": "Стамбул, Мраморное море и Улудаг",
@@ -224,12 +242,18 @@
           "size": 454882,
           "raw_size": 771566,
           "sha256": "9785ae46d5027fdcc6a972b364e924a0af3f9411b1f4d61c0f888306010d6a0d"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/marmara_uludag__buildings.kbld.gz",
+          "size": 13534662,
+          "raw_size": 20200656,
+          "sha256": "1066a6d9f3b751ecdaaae2b895f2ce439a9385562043ce5939e8978e671353a8"
         }
       }
     },
     "phrygia_ankara": {
       "id": "phrygia_ankara",
-      "version": 7,
+      "version": 8,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Ankara, Phrygia & Eskişehir",
       "name_ru": "Анкара, Фригия и Эскишехир",
@@ -278,12 +302,18 @@
           "size": 128315,
           "raw_size": 213910,
           "sha256": "efb417834bf8de8b2bc20a51f18735c00ee288ec737e4a37362651d26049c3bb"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/phrygia_ankara__buildings.kbld.gz",
+          "size": 1603273,
+          "raw_size": 2426468,
+          "sha256": "c0779cd47a2f06f1b2ccb23e2e0fa5ecc86ccdee0fdb78a64f37a69d25857efb"
         }
       }
     },
     "cilicia_central_taurus": {
       "id": "cilicia_central_taurus",
-      "version": 7,
+      "version": 8,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Konya, Cilician Taurus & Mersin",
       "name_ru": "Конья, Киликийский Тавр и Мерсин",
@@ -337,12 +367,18 @@
           "size": 236603,
           "raw_size": 412981,
           "sha256": "314196693ba390107b127c59de40e57beefda271409f797fa0449be1fcbd0109"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/cilicia_central_taurus__buildings.kbld.gz",
+          "size": 3292008,
+          "raw_size": 4866296,
+          "sha256": "56d7f591dbe198f6d15c277d7414b9d1032e262f0d6f0859fee820ff8ff2cf07"
         }
       }
     },
     "cappadocia_aladaglar": {
       "id": "cappadocia_aladaglar",
-      "version": 7,
+      "version": 8,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Cappadocia, Erciyes & Aladağlar",
       "name_ru": "Каппадокия, Эрджиес и Аладаглар",
@@ -403,12 +439,18 @@
           "size": 422910,
           "raw_size": 704399,
           "sha256": "f703fb873ef585cc0ddcc05d1c6c5404baced26656be0ce830ff8993822049db"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/cappadocia_aladaglar__buildings.kbld.gz",
+          "size": 8434692,
+          "raw_size": 12715763,
+          "sha256": "a0ef3f5a73155728366f9157f93a1d22606f3665ff0f0defe86714dc36863fb0"
         }
       }
     },
     "western_black_sea": {
       "id": "western_black_sea",
-      "version": 7,
+      "version": 8,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Western Black Sea & Ilgaz",
       "name_ru": "Западное Причерноморье и Илгаз",
@@ -465,12 +507,18 @@
           "size": 447410,
           "raw_size": 748023,
           "sha256": "bde899c72c7f8bf619c8400b3b74d19784334e2af38da7c003a9bbd673caf12d"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/western_black_sea__buildings.kbld.gz",
+          "size": 2688615,
+          "raw_size": 3973178,
+          "sha256": "9f71375b95d2f8ce4c8ab00d84e6290839f940242ae69ac55d41d3364adeb115"
         }
       }
     },
     "kackar_black_sea": {
       "id": "kackar_black_sea",
-      "version": 7,
+      "version": 8,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Kaçkar, Pontic Alps & Kars",
       "name_ru": "Качкар, Понтийские горы и Карс",
@@ -532,12 +580,18 @@
           "size": 412227,
           "raw_size": 680133,
           "sha256": "d3bd6b8a880b638394d5d8a4c732c870ae771c0ce34eb05cf5b9ac8c23df98c4"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/kackar_black_sea__buildings.kbld.gz",
+          "size": 1458491,
+          "raw_size": 2186987,
+          "sha256": "4fccb9b4b2d0ff31c42d948da8a46e000033a48f6bae8af401407d8d6531de91"
         }
       }
     },
     "eastern_anatolia_ararat": {
       "id": "eastern_anatolia_ararat",
-      "version": 7,
+      "version": 8,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Eastern Anatolia, Van, Ararat & Cilo",
       "name_ru": "Восточная Анатолия, Ван, Арарат и Джило",
@@ -620,6 +674,12 @@
           "size": 1153260,
           "raw_size": 1935365,
           "sha256": "2d1c4935f9fa9925bf8566946a47195a0daa41bf29e1977b549655e71604e0ce"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/eastern_anatolia_ararat__buildings.kbld.gz",
+          "size": 10373308,
+          "raw_size": 15590010,
+          "sha256": "a5e7515daca92a80d878e721cbb1421dedf478e8b7b1d17c18f7704c0e0d5cd9"
         }
       }
     },
