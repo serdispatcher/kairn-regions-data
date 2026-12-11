@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T10:33:45Z",
+  "updated_at": "2026-12-11T10:40:14Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -2501,7 +2501,7 @@
     },
     "alps_bernese_oberland": {
       "id": "alps_bernese_oberland",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Bernese Alps — Jungfrau & Eiger",
       "name_ru": "Бернские Альпы — Юнгфрау и Эйгер",
@@ -2545,6 +2545,12 @@
           "size": 373553,
           "raw_size": 671630,
           "sha256": "a29176a7b5dc5baf53f3f4535ba534dc6ba933d936f858f55afd5b4facc7c0dc"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_bernese_oberland__buildings.kbld.gz",
+          "size": 7501044,
+          "raw_size": 10894977,
+          "sha256": "e1c91be7e1b4c5f0c08662f3b385b2a7e27353e933c18d1a5849c59b87b1ca35"
         }
       }
     },
@@ -2604,7 +2610,7 @@
     },
     "alps_mont_blanc_chamonix": {
       "id": "alps_mont_blanc_chamonix",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Mont Blanc, Chamonix & Zermatt",
       "name_ru": "Монблан, Шамони и Церматт",
@@ -2653,6 +2659,12 @@
           "size": 705261,
           "raw_size": 1306522,
           "sha256": "9468d6d8f13e1ab45d093339c61c500df2a99c53d90201b39036138b48662ba1"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_mont_blanc_chamonix__buildings.kbld.gz",
+          "size": 17449607,
+          "raw_size": 25207168,
+          "sha256": "8e0c797118fd6ab29f89854049389379704e7ac8ce80bb994c30cdf7edaf6422"
         }
       }
     },
