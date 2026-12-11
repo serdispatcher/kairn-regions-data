@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T10:08:56Z",
+  "updated_at": "2026-12-11T10:15:15Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -3689,7 +3689,7 @@
     },
     "no_lofoten": {
       "id": "no_lofoten",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Lofoten Islands & Senja",
       "name_ru": "Лофотенские острова и Сенья",
@@ -3748,12 +3748,18 @@
           "size": 2236013,
           "raw_size": 3964624,
           "sha256": "cb8d79b1bc356f6bff499ae1dd8c2bbf9e9b3f4ef7ef3e1c269f898118a1226c"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/no_lofoten__buildings.kbld.gz",
+          "size": 2158392,
+          "raw_size": 3010577,
+          "sha256": "8712aadf76c64997f490152f9412222a05ac12f999598dc64096466f2b919ba3"
         }
       }
     },
     "no_western_fjords_jotunheimen": {
       "id": "no_western_fjords_jotunheimen",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Western Fjords, Jotunheimen & Trolltunga",
       "name_ru": "Фьорды, Ютунхеймен и Язык Тролля",
@@ -3806,6 +3812,12 @@
           "size": 5320269,
           "raw_size": 11101905,
           "sha256": "be145f863f5633c70b24ccc3b3ef8d5af4a6f12a465ad41777a429879c72ef88"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/no_western_fjords_jotunheimen__buildings.kbld.gz",
+          "size": 5195082,
+          "raw_size": 7425614,
+          "sha256": "f7e0c8379097960e1d1f27f09934fb15828fd90037387e0c0c77b9e266b41921"
         }
       }
     },
