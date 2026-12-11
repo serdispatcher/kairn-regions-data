@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T10:01:49Z",
+  "updated_at": "2026-12-11T10:08:18Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -2532,7 +2532,7 @@
     },
     "alps_dolomites": {
       "id": "alps_dolomites",
-      "version": 8,
+      "version": 9,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Dolomites",
       "name_ru": "Доломитовые Альпы",
@@ -2575,6 +2575,12 @@
           "size": 245256,
           "raw_size": 428035,
           "sha256": "d1379f6161f77a4734e3e87ea15728bcbcd020eb46f12424e92f25916ab96d69"
+        },
+        "buildings.kbld.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_dolomites__buildings.kbld.gz",
+          "size": 4663156,
+          "raw_size": 6508405,
+          "sha256": "7cbed9d5d273e976f3243c6ceb1365addaae48fb400a22ed387265c1f7c4d6e6"
         }
       }
     },
