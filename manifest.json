@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-16T20:39:59Z",
+  "updated_at": "2026-12-16T20:46:48Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -4905,7 +4905,7 @@
     },
     "ru_polar_northern_ural": {
       "id": "ru_polar_northern_ural",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Subpolar & Polar Urals",
       "name_ru": "Приполярный и Полярный Урал",
@@ -4987,6 +4987,12 @@
           "size": 101187,
           "raw_size": 143002,
           "sha256": "3c4d60b83f3b729c84e1c433f5bc8f5d15f4248a96a683cf958fce83cab7bd32"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_polar_northern_ural__micro_details.kmd.gz",
+          "size": 462792,
+          "raw_size": 626947,
+          "sha256": "fd9d0137bdc6dd77730dfe4c7a3a6126834b9a3d41e389ae6c9f2cc02af9fb10"
         }
       }
     },
