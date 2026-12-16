@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-16T20:46:48Z",
+  "updated_at": "2026-12-16T20:57:16Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -5288,7 +5288,7 @@
     },
     "ru_southern_ural": {
       "id": "ru_southern_ural",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Southern Urals, Taganay & Iremel",
       "name_ru": "Южный Урал, Таганай и Иремель",
@@ -5353,6 +5353,12 @@
           "size": 4263505,
           "raw_size": 6525632,
           "sha256": "455a51f005815193f90073055e3966c6a767e6fe33cae63a881791c45ccb1170"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_southern_ural__micro_details.kmd.gz",
+          "size": 1064823,
+          "raw_size": 1425034,
+          "sha256": "14cfeb1953bb05b0a45cbc99c773041b7ca9ba0d882ebbb8d75277a523be90d0"
         }
       }
     },
