@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-16T20:57:16Z",
+  "updated_at": "2026-12-16T20:58:52Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -2558,7 +2558,7 @@
     },
     "adjara_batumi_borjomi": {
       "id": "adjara_batumi_borjomi",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Adjara, Batumi & Borjomi",
       "name_ru": "Аджария, Батуми и Боржоми",
@@ -2610,6 +2610,12 @@
           "size": 1197066,
           "raw_size": 1773228,
           "sha256": "219753b000e43cc541d589b5de003312c6014fc2831ffa127b49deeb46c9e045"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/adjara_batumi_borjomi__micro_details.kmd.gz",
+          "size": 424368,
+          "raw_size": 566883,
+          "sha256": "616633065ca58bff93de501d16eeff22e8a3574a5e0f75d77508837a6eb80df5"
         }
       }
     },
@@ -3385,7 +3391,7 @@
     },
     "kazbegi_tbilisi_kakheti": {
       "id": "kazbegi_tbilisi_kakheti",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Kazbegi, Tbilisi & Kakheti",
       "name_ru": "Казбеги, Тбилиси и Кахетия",
@@ -3441,6 +3447,12 @@
           "size": 2788917,
           "raw_size": 4072035,
           "sha256": "ea6db4ba6a31beb825a9a02f22a9bef9f9bafb14c754fae6db451efc2218c5c3"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/kazbegi_tbilisi_kakheti__micro_details.kmd.gz",
+          "size": 1308400,
+          "raw_size": 1750271,
+          "sha256": "667a82afa04ede33f23d505ec6f179f3fa752ad299da599e09fcda7a3c3ab0bf"
         }
       }
     },
@@ -5495,7 +5507,7 @@
     },
     "svaneti_racha_abkhazia": {
       "id": "svaneti_racha_abkhazia",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Svaneti, Racha & Western Caucasus",
       "name_ru": "Сванетия, Рача и Западный Кавказ",
@@ -5554,6 +5566,12 @@
           "size": 2229398,
           "raw_size": 3369609,
           "sha256": "3e8ee5c58de448e968eda362962095e06bb67540e0d505f6c37e630e3aa1ef89"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/svaneti_racha_abkhazia__micro_details.kmd.gz",
+          "size": 1145260,
+          "raw_size": 1471192,
+          "sha256": "9b084270ec38ed210a7048f075c54942535e0f2cead6806195091d106d0ddd2d"
         }
       }
     },
