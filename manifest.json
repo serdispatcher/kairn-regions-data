@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-16T15:16:09Z",
+  "updated_at": "2026-12-16T19:34:08Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -4765,7 +4765,7 @@
     },
     "ru_moscow_central": {
       "id": "ru_moscow_central",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Moscow & Golden Ring",
       "name_ru": "Москва, Подмосковье и Золотое кольцо",
@@ -4846,6 +4846,12 @@
           "size": 31638582,
           "raw_size": 45706086,
           "sha256": "a4c357119f23d3b6e3cab66d2fd5d558f59e8f74506fb0fb4aa09d988b6a0a02"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_moscow_central__micro_details.kmd.gz",
+          "size": 16523101,
+          "raw_size": 21164116,
+          "sha256": "a7c60f7437e753073e20c473c815093802c816ce5adb9f50e8f0a6dcbc6dd17c"
         }
       }
     },
