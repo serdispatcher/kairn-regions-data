@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-16T20:58:52Z",
+  "updated_at": "2026-12-16T21:00:52Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -2398,7 +2398,7 @@
     },
     "et_simien_mountains": {
       "id": "et_simien_mountains",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Ethiopia — Simien Mountains (Ras Dashen)",
       "name_ru": "Эфиопия — горы Сымен (Рас-Дашэн)",
@@ -2445,6 +2445,12 @@
           "size": 125080,
           "raw_size": 204077,
           "sha256": "1f129c412735d802c84b7b253d1eded143be4508c1da8ffe31371b4716128fd6"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/et_simien_mountains__micro_details.kmd.gz",
+          "size": 261984,
+          "raw_size": 380367,
+          "sha256": "3583d2bec1f3e3613e40e715adbe6ac29421f10753368c912fcd457682aa9f76"
         }
       }
     },
