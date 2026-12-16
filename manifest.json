@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-16T19:34:08Z",
+  "updated_at": "2026-12-16T19:36:40Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -4320,7 +4320,7 @@
     },
     "ru_crimea": {
       "id": "ru_crimea",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Crimea & Crimean Mountains",
       "name_ru": "Крым и Крымские горы",
@@ -4378,6 +4378,12 @@
           "size": 3471482,
           "raw_size": 5207097,
           "sha256": "5c8d0612bad57fca4b79cca3facd95ab57aee72551b220b6a64630d30c0b9608"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_crimea__micro_details.kmd.gz",
+          "size": 941376,
+          "raw_size": 1291779,
+          "sha256": "aad2dda206bfd71b04d1dcec64c655e85d693e8431f309ca0ee8ab350da536cd"
         }
       }
     },
