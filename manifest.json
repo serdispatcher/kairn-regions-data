@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-16T20:31:39Z",
+  "updated_at": "2026-12-16T20:39:59Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -4473,7 +4473,7 @@
     },
     "ru_elbrus_central_caucasus": {
       "id": "ru_elbrus_central_caucasus",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Elbrus, Dombay & Central Caucasus",
       "name_ru": "Приэльбрусье, Домбай и Центральный Кавказ",
@@ -4532,6 +4532,12 @@
           "size": 8623809,
           "raw_size": 13207669,
           "sha256": "5b4d94d467eaeb33cbd7ba9c0ded0f2184d7cbd142f6b88e46f2f77f4de1ca51"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_elbrus_central_caucasus__micro_details.kmd.gz",
+          "size": 1332312,
+          "raw_size": 1753710,
+          "sha256": "6f9a03779575728f3d5646107e9ea9d0bdddb3d329eb52d052825998db3cf665"
         }
       }
     },
@@ -5210,7 +5216,7 @@
     },
     "ru_sochi_western_caucasus": {
       "id": "ru_sochi_western_caucasus",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Sochi, Krasnaya Polyana & Western Caucasus",
       "name_ru": "Сочи, Красная Поляна и Западный Кавказ",
@@ -5265,6 +5271,12 @@
           "size": 6262240,
           "raw_size": 9699876,
           "sha256": "e36b75fd13934dcc69ea8d9a1682a6f3ce454f7d08a119ae4736b847e7785093"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_sochi_western_caucasus__micro_details.kmd.gz",
+          "size": 1504072,
+          "raw_size": 2015915,
+          "sha256": "39323736517b1f3992363e61dbc5612a7dd9ea97257805b3d2a476587c6d38f4"
         }
       }
     },
