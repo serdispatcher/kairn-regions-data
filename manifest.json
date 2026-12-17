@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-17T08:23:55Z",
+  "updated_at": "2026-12-17T08:47:58Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -1029,7 +1029,7 @@
     },
     "jp_fuji_hakone": {
       "id": "jp_fuji_hakone",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Mount Fuji, Hakone & Izu",
       "name_ru": "Фудзияма, Хаконе и Идзу",
@@ -1076,6 +1076,12 @@
           "size": 60687908,
           "raw_size": 96292117,
           "sha256": "118b38a5a8eb29be4a5cd84f96a6bd46da187757e230151aec9750326a2d572a"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/jp_fuji_hakone__micro_details.kmd.gz",
+          "size": 8949509,
+          "raw_size": 12933320,
+          "sha256": "89fd46dca851188c906f7d047a62c9977ae7ea74da57187702394da21c9a43ea"
         }
       }
     },
