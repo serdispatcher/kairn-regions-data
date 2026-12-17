@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-17T14:13:55Z",
+  "updated_at": "2026-12-17T14:18:57Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Antalya & Western Taurus",
       "name_ru": "Анталья и Западный Тавр",
@@ -40,9 +40,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/antalya_taurus__pois.json.gz",
-          "size": 90869,
-          "raw_size": 577904,
-          "sha256": "d58e79e912e821a366d29a13527dc9b30f94a19a0083bb61aafd9415cfaf4d07"
+          "size": 291500,
+          "raw_size": 1978795,
+          "sha256": "c7e6860d508a3ac8e7c3cda8c1e930ccf1e1f0d6b575834662bb9219a14e9813"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/antalya_taurus__water.bin.gz",
@@ -133,7 +133,7 @@
     },
     "aegean_izmir": {
       "id": "aegean_izmir",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Aegean Coast & İzmir",
       "name_ru": "Эгейское побережье и Измир",
@@ -178,9 +178,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/aegean_izmir__pois.json.gz",
-          "size": 129413,
-          "raw_size": 849624,
-          "sha256": "eba38c041f99b4ba79f3422390fc8bac373bbf4ee8652c41e05b9ee903317c86"
+          "size": 282581,
+          "raw_size": 1948037,
+          "sha256": "742c337f37364ad80aea33f5c472396926772e2b1c43add7de602687219ab0db"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/aegean_izmir__water.bin.gz",
@@ -343,7 +343,7 @@
     },
     "cilicia_central_taurus": {
       "id": "cilicia_central_taurus",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Konya, Cilician Taurus & Mersin",
       "name_ru": "Конья, Киликийский Тавр и Мерсин",
@@ -388,9 +388,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/cilicia_central_taurus__pois.json.gz",
-          "size": 164238,
-          "raw_size": 1120515,
-          "sha256": "4a40aa9e231e8881372f7b5d89c6c4933941d2a2f2cb384521f7840cc6b6fdb4"
+          "size": 293105,
+          "raw_size": 2114501,
+          "sha256": "a57d65679828200608921f1be9780d79115e478fe0c34e60c5d26282df739c9c"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/cilicia_central_taurus__water.bin.gz",
@@ -414,7 +414,7 @@
     },
     "cappadocia_aladaglar": {
       "id": "cappadocia_aladaglar",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Cappadocia, Erciyes & Aladağlar",
       "name_ru": "Каппадокия, Эрджиес и Аладаглар",
@@ -466,9 +466,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/cappadocia_aladaglar__pois.json.gz",
-          "size": 171776,
-          "raw_size": 1143397,
-          "sha256": "c3f30c4fe01e64d135b28620ac91fd039378563d106f833a90894cf4acd6d592"
+          "size": 291294,
+          "raw_size": 2054093,
+          "sha256": "740a3db2ce2dd24a20bc4d45d7264f61b9cc7f4ddb7ff9d38bcb4a41198c4b60"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/cappadocia_aladaglar__water.bin.gz",
@@ -745,7 +745,7 @@
     },
     "ca_banff_jasper": {
       "id": "ca_banff_jasper",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Canadian Rockies — Banff & Jasper",
       "name_ru": "Канадские Скалистые горы — Банф и Джаспер",
@@ -785,9 +785,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ca_banff_jasper__pois.json.gz",
-          "size": 87083,
-          "raw_size": 556617,
-          "sha256": "a4a4946d02eb96aaa52ae577384318544a4c5cec206d3fcd071b959ece75054d"
+          "size": 87420,
+          "raw_size": 556961,
+          "sha256": "f8148bd9e3a9c982e1e766ab6af2e97598c58026ee34d9d129b4833e4ed7dbce"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ca_banff_jasper__water.bin.gz",
@@ -2120,7 +2120,7 @@
     },
     "bo_cordillera_real": {
       "id": "bo_cordillera_real",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Bolivia — Cordillera Real & Huayna Potosí",
       "name_ru": "Боливия — Кордильера-Реаль и Уайна-Потоси",
@@ -2156,9 +2156,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/bo_cordillera_real__pois.json.gz",
-          "size": 111004,
-          "raw_size": 794032,
-          "sha256": "f27cb05fa19d368836d5b3ca6e1cdecd669193d33522b35f8d8f5a92a351818d"
+          "size": 262883,
+          "raw_size": 1818542,
+          "sha256": "c41124b3557ba649459377ea5d2c37972f0151dfaec1dfdd7c0903c546f734c5"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/bo_cordillera_real__water.bin.gz",
@@ -2714,7 +2714,7 @@
     },
     "adjara_batumi_borjomi": {
       "id": "adjara_batumi_borjomi",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Adjara, Batumi & Borjomi",
       "name_ru": "Аджария, Батуми и Боржоми",
@@ -2751,9 +2751,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/adjara_batumi_borjomi__pois.json.gz",
-          "size": 47775,
-          "raw_size": 308123,
-          "sha256": "d0e881fe69ec4f7084908ccfe32523a87c3059f2c2f6d8415ef3824502cbaf0a"
+          "size": 186625,
+          "raw_size": 1177638,
+          "sha256": "f4b6957d0c5ac4303c4e7cc3d1cbac10576693e2c6a6ed85addb7c456f406eb4"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/adjara_batumi_borjomi__water.bin.gz",
@@ -2777,7 +2777,7 @@
     },
     "alps_bernese_oberland": {
       "id": "alps_bernese_oberland",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Bernese Alps — Jungfrau & Eiger",
       "name_ru": "Бернские Альпы — Юнгфрау и Эйгер",
@@ -2812,9 +2812,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_bernese_oberland__pois.json.gz",
-          "size": 182215,
-          "raw_size": 1155539,
-          "sha256": "d7b3246cc5fbe176a79dee79bae19dabf32d2de6780fdad65c9dc7e58fde2e46"
+          "size": 326034,
+          "raw_size": 2043737,
+          "sha256": "ce157302533387caac55734cf2c4dba59a60a90f68791bb559c2c2660ccbf7b4"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_bernese_oberland__water.bin.gz",
@@ -2838,7 +2838,7 @@
     },
     "alps_dolomites": {
       "id": "alps_dolomites",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Dolomites",
       "name_ru": "Доломитовые Альпы",
@@ -2872,9 +2872,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_dolomites__pois.json.gz",
-          "size": 189495,
-          "raw_size": 1134301,
-          "sha256": "0bafe081557a563b10214394ad8fa77bd1091a814c620cf6f9c5bee3810ad1f3"
+          "size": 330955,
+          "raw_size": 1986753,
+          "sha256": "36952b91f888c9d682a5bbe6cdb30d0c73a21c38510c2ecc5c664a2632edf965"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_dolomites__water.bin.gz",
@@ -2898,7 +2898,7 @@
     },
     "alps_mont_blanc_chamonix": {
       "id": "alps_mont_blanc_chamonix",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Mont Blanc, Chamonix & Zermatt",
       "name_ru": "Монблан, Шамони и Церматт",
@@ -2938,9 +2938,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_mont_blanc_chamonix__pois.json.gz",
-          "size": 189301,
-          "raw_size": 1193073,
-          "sha256": "bc5656ea8a213bfcc3cdc46a3eb14175309fab5c7d95c282b98a9a3e48b77f75"
+          "size": 335215,
+          "raw_size": 2097705,
+          "sha256": "0426e3814acc50dbe5331825f03eaa6691ab6c106dda1323027ec73a9b12a570"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_mont_blanc_chamonix__water.bin.gz",
@@ -2964,7 +2964,7 @@
     },
     "am_syunik_zangezur": {
       "id": "am_syunik_zangezur",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Syunik, Tatev & Zangezur",
       "name_ru": "Сюник, Татев и Зангезур",
@@ -3000,9 +3000,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/am_syunik_zangezur__pois.json.gz",
-          "size": 80130,
-          "raw_size": 542702,
-          "sha256": "7cae6aea3b1b7d1f63aca5abcc5482eb452fa183527f1370f6b6dedfbf9e0399"
+          "size": 107913,
+          "raw_size": 668891,
+          "sha256": "d70262ca8dc0060378fdc5e58ad84fb423a4fe2b2e2c6374dc9b3b79c4684caf"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/am_syunik_zangezur__water.bin.gz",
@@ -3026,7 +3026,7 @@
     },
     "am_yerevan_aragats_sevan": {
       "id": "am_yerevan_aragats_sevan",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Yerevan, Mount Aragats & Lake Sevan",
       "name_ru": "Ереван, Арагац и озеро Севан",
@@ -3066,9 +3066,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/am_yerevan_aragats_sevan__pois.json.gz",
-          "size": 153397,
-          "raw_size": 1101785,
-          "sha256": "c655cafc2b2a7e1e6e3b4a5086165f56ed36c04e6dd341ad8a21644675bfa85c"
+          "size": 361047,
+          "raw_size": 2358971,
+          "sha256": "f5d65b92ac61052a51d756568058de558454a17206ed9193c4c018298e60e3c6"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/am_yerevan_aragats_sevan__water.bin.gz",
@@ -3092,7 +3092,7 @@
     },
     "at_tyrol_grossglockner": {
       "id": "at_tyrol_grossglockner",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Tyrol, Großglockner & Innsbruck",
       "name_ru": "Тироль, Гросглокнер и Инсбрук",
@@ -3136,9 +3136,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/at_tyrol_grossglockner__pois.json.gz",
-          "size": 175616,
-          "raw_size": 1176359,
-          "sha256": "6006d20d1110ce39b834ae21297887924afdafeb3406c3e3fd4ad92a95120700"
+          "size": 311690,
+          "raw_size": 2063776,
+          "sha256": "8ebd8bed59726673667d46bd9c182a3fecf8eb00d09122ef2f28621a1e64f83f"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/at_tyrol_grossglockner__water.bin.gz",
@@ -3162,7 +3162,7 @@
     },
     "az_baku_caucasus_shahdag": {
       "id": "az_baku_caucasus_shahdag",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Baku, Shahdag & Greater Caucasus",
       "name_ru": "Баку, Шахдаг и Большой Кавказ",
@@ -3202,9 +3202,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/az_baku_caucasus_shahdag__pois.json.gz",
-          "size": 73363,
-          "raw_size": 482057,
-          "sha256": "0c26e21d6a3c52501acf12617273292b4addb9706158f5ace5c1df524083855e"
+          "size": 334036,
+          "raw_size": 2226056,
+          "sha256": "29fd21f60c026febaa4c094fdb38705f19041e293df14dd644e3bfcaf54a11ed"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/az_baku_caucasus_shahdag__water.bin.gz",
@@ -3228,7 +3228,7 @@
     },
     "bg_bulgaria_rila_pirin": {
       "id": "bg_bulgaria_rila_pirin",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Bulgaria — Rila, Pirin & Vitosha",
       "name_ru": "Болгария — Рила, Пирин и Витоша",
@@ -3264,9 +3264,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/bg_bulgaria_rila_pirin__pois.json.gz",
-          "size": 132272,
-          "raw_size": 880759,
-          "sha256": "1884278dd324105f81e35dcfb83493bfac0e94133b958e8d5f326dad2fc9ce21"
+          "size": 330264,
+          "raw_size": 2233911,
+          "sha256": "cdfae233a2a25fe8ce5d4f8f235162de8d4c881349655e680cabd417fca61a90"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/bg_bulgaria_rila_pirin__water.bin.gz",
