@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-17T13:32:59Z",
+  "updated_at": "2026-12-17T14:05:26Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -745,7 +745,7 @@
     },
     "ca_banff_jasper": {
       "id": "ca_banff_jasper",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Canadian Rockies — Banff & Jasper",
       "name_ru": "Канадские Скалистые горы — Банф и Джаспер",
@@ -800,6 +800,12 @@
           "size": 171964,
           "raw_size": 252245,
           "sha256": "28ad3b9b6545d241a3438887ab19762140fceb26e5ca29f43846af3b5b06582e"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ca_banff_jasper__micro_details.kmd.gz",
+          "size": 3837456,
+          "raw_size": 5619195,
+          "sha256": "d3caf95deb44501757b80326de6f744b19eca044489a95b432d05863b8ffdb08"
         }
       }
     },
