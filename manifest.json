@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-16T21:00:52Z",
+  "updated_at": "2026-12-17T06:42:31Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -1577,7 +1577,7 @@
     },
     "ke_mount_kenya": {
       "id": "ke_mount_kenya",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Mount Kenya & Aberdare Range",
       "name_ru": "Гора Кения и хребет Абердэр",
@@ -1628,6 +1628,12 @@
           "size": 8784902,
           "raw_size": 14248707,
           "sha256": "a9244d951fbe29ea4f74e2a9e1210886dac737d168f1c2535495eb324954060b"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ke_mount_kenya__micro_details.kmd.gz",
+          "size": 589877,
+          "raw_size": 751625,
+          "sha256": "6b308bc1b2953d82efbbbcc68ba5e68a1ee25a821e6a1643cbc2dc1fd6e05e03"
         }
       }
     },
