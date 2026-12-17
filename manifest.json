@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-17T11:49:48Z",
+  "updated_at": "2026-12-17T11:53:02Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -4355,7 +4355,7 @@
     },
     "ro_carpathians_fagaras": {
       "id": "ro_carpathians_fagaras",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Carpathians — Făgăraș, Brașov & Sibiu",
       "name_ru": "Карпаты — Фэгэраш, Брашов и Сибиу",
@@ -4410,6 +4410,12 @@
           "size": 8294328,
           "raw_size": 12039967,
           "sha256": "ea79704f4343e71b9a69757549dac87c6089b0b5b5ed5da7dc944639dfa24613"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ro_carpathians_fagaras__micro_details.kmd.gz",
+          "size": 2879617,
+          "raw_size": 3755008,
+          "sha256": "d7cb1ff005068788d8cb7960a46765f5bff3c7a994bb4b4b400b48c733a833d0"
         }
       }
     },
