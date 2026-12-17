@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-17T09:59:09Z",
+  "updated_at": "2026-12-17T09:59:42Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -3230,7 +3230,7 @@
     },
     "cy_cyprus_troodos": {
       "id": "cy_cyprus_troodos",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Cyprus — Troodos & Akamas",
       "name_ru": "Кипр — Троодос и Акамас",
@@ -3282,6 +3282,12 @@
           "size": 2600649,
           "raw_size": 3796272,
           "sha256": "b5d907e37e532f5f95375b896c84410fc1663ad6cc0d0976078c39ed83f1106f"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/cy_cyprus_troodos__micro_details.kmd.gz",
+          "size": 1373125,
+          "raw_size": 1764234,
+          "sha256": "fbd2e5d8e8e362e5fb2fbc4aed8a52be1e85fa76d2b1a9da127e46148beea88c"
         }
       }
     },
