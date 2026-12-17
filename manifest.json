@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-17T08:47:58Z",
+  "updated_at": "2026-12-17T08:52:27Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -3697,7 +3697,7 @@
     },
     "kz_almaty_ile_alatau": {
       "id": "kz_almaty_ile_alatau",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Almaty, Ile-Alatau & Charyn",
       "name_ru": "Алматы, Заилийский Алатау и Чарын",
@@ -3756,12 +3756,18 @@
           "size": 6724297,
           "raw_size": 10292145,
           "sha256": "55b66eee542020a2fe63bafa75ae1015545342f7f9314befecd61fe1dd08d151"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/kz_almaty_ile_alatau__micro_details.kmd.gz",
+          "size": 875244,
+          "raw_size": 1119952,
+          "sha256": "0cd19d94669a15a74e1f37b88d62f05e940fd3028cb8b689af84b728443d0712"
         }
       }
     },
     "kz_east_altai_kaltai": {
       "id": "kz_east_altai_kaltai",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "East Kazakhstan & Katon-Karagay",
       "name_ru": "Восточный Казахстан и Катон-Карагай",
@@ -3820,6 +3826,12 @@
           "size": 360067,
           "raw_size": 558621,
           "sha256": "0e2b5ebb7ed6e34293a88a044e3848d363b7c6fe66996c3dbfaf26566d6634ef"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/kz_east_altai_kaltai__micro_details.kmd.gz",
+          "size": 332955,
+          "raw_size": 467874,
+          "sha256": "ec754fe2ae5c30b909725d26fc1ef3cea6b71408535c6c0561b64c50bd7e0d9e"
         }
       }
     },
