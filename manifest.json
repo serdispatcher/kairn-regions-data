@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-17T14:22:37Z",
+  "updated_at": "2026-12-17T14:23:25Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -492,7 +492,7 @@
     },
     "western_black_sea": {
       "id": "western_black_sea",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Western Black Sea & Ilgaz",
       "name_ru": "Западное Причерноморье и Илгаз",
@@ -540,9 +540,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/western_black_sea__pois.json.gz",
-          "size": 168517,
-          "raw_size": 1140229,
-          "sha256": "28f8641f8af41cb16c9a4f4edb6282d8c7f03b84430a21a497e334a8a11750d3"
+          "size": 290471,
+          "raw_size": 2013453,
+          "sha256": "e4e23211a26e629cfd216cf77f300573f54f32a2ec243798b0f415f55cf3084a"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/western_black_sea__water.bin.gz",
@@ -1880,7 +1880,7 @@
     },
     "tw_yushan_taroko": {
       "id": "tw_yushan_taroko",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Taiwan — Yushan & Taroko Gorge",
       "name_ru": "Тайвань — Юйшань и ущелье Тароко",
@@ -1916,9 +1916,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/tw_yushan_taroko__pois.json.gz",
-          "size": 180389,
-          "raw_size": 1125780,
-          "sha256": "5418ed5460060ff8c17364b0897fb87888582b51f566a366ef455b4165a6241b"
+          "size": 355815,
+          "raw_size": 2107103,
+          "sha256": "478a6aa015db014bb256fbc64da5a16bf9fa6e85dc49d01d0ed0f9040ddc6768"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/tw_yushan_taroko__water.bin.gz",
@@ -5460,7 +5460,7 @@
     },
     "ru_sayans_ergaki": {
       "id": "ru_sayans_ergaki",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Western Sayan & Ergaki",
       "name_ru": "Западные Саяны и Ергаки",
@@ -5508,9 +5508,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_sayans_ergaki__pois.json.gz",
-          "size": 17301,
-          "raw_size": 107727,
-          "sha256": "b1d00e33069dcf5d01321842efacd35d7df31e93a761e6ac045c08d0a60c1761"
+          "size": 61227,
+          "raw_size": 413303,
+          "sha256": "ed444f78772f59ab934dadf8b18feeb039e8e670212406d31b87469676f7b15e"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_sayans_ergaki__water.bin.gz",
@@ -5534,7 +5534,7 @@
     },
     "ru_sochi_western_caucasus": {
       "id": "ru_sochi_western_caucasus",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Sochi, Krasnaya Polyana & Western Caucasus",
       "name_ru": "Сочи, Красная Поляна и Западный Кавказ",
@@ -5574,9 +5574,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_sochi_western_caucasus__pois.json.gz",
-          "size": 109732,
-          "raw_size": 750776,
-          "sha256": "c7fbc82e5b02155ff4d74322a3d506ee4ec49574fb8eb5a79dd712b6b817f46e"
+          "size": 331190,
+          "raw_size": 2336215,
+          "sha256": "20d45bc54741cb6bbf83adecf70772a0842e3f8868e75b192b5540606493e87e"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_sochi_western_caucasus__water.bin.gz",
@@ -5600,7 +5600,7 @@
     },
     "ru_southern_ural": {
       "id": "ru_southern_ural",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Southern Urals, Taganay & Iremel",
       "name_ru": "Южный Урал, Таганай и Иремель",
@@ -5650,9 +5650,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_southern_ural__pois.json.gz",
-          "size": 108237,
-          "raw_size": 703213,
-          "sha256": "572014b1c6065cb3634fd63613c62030494a9fe05712ab47aa0d504d830424cc"
+          "size": 272170,
+          "raw_size": 1809479,
+          "sha256": "e17b7b6ba4b1515d82c74a2a24ebea2e2041d2a87a0387f9862fa4cccc52f97c"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_southern_ural__water.bin.gz",
@@ -5676,7 +5676,7 @@
     },
     "ru_spb_leningrad": {
       "id": "ru_spb_leningrad",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Saint Petersburg & Leningrad Region",
       "name_ru": "Санкт-Петербург и Ленобласть",
@@ -5726,9 +5726,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_spb_leningrad__pois.json.gz",
-          "size": 135935,
-          "raw_size": 955460,
-          "sha256": "3efc54a99a5a9648e8227b67b633250a8addd173d440bdf61fbc32f05a7754bf"
+          "size": 325918,
+          "raw_size": 2340454,
+          "sha256": "35697a3dfcd0f808a2a7f6bdeb506f2f1487321873c2de575a7bcf68529b6511"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_spb_leningrad__water.bin.gz",
@@ -5752,7 +5752,7 @@
     },
     "sk_pl_high_tatras": {
       "id": "sk_pl_high_tatras",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "High & Low Tatras",
       "name_ru": "Высокие и Низкие Татры",
@@ -5787,9 +5787,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/sk_pl_high_tatras__pois.json.gz",
-          "size": 170676,
-          "raw_size": 1113446,
-          "sha256": "64a99bd5d62a982a230b41ffe1989f7dfabc7184b0c0a6d88146054233950be8"
+          "size": 307170,
+          "raw_size": 2028035,
+          "sha256": "b7ab578003fbc1fccb4317e1da1df8768fa9714b5a154f589f186f5f6cfc1a79"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/sk_pl_high_tatras__water.bin.gz",
@@ -5813,7 +5813,7 @@
     },
     "svaneti_racha_abkhazia": {
       "id": "svaneti_racha_abkhazia",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Svaneti, Racha & Western Caucasus",
       "name_ru": "Сванетия, Рача и Западный Кавказ",
@@ -5857,9 +5857,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/svaneti_racha_abkhazia__pois.json.gz",
-          "size": 121355,
-          "raw_size": 781834,
-          "sha256": "c10c3b764e6a6d9ee1c18bb15ea4650a1c9024f601f6573dfb55c58ddba96eb5"
+          "size": 320684,
+          "raw_size": 1979414,
+          "sha256": "3a85d9302a4aed3f31810ea22913ed0e4016bd2b81a5c9134bfe3a110d6a80e5"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/svaneti_racha_abkhazia__water.bin.gz",
@@ -5883,7 +5883,7 @@
     },
     "tj_fann_mountains_samarkand": {
       "id": "tj_fann_mountains_samarkand",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Fann Mountains, Iskanderkul & Samarkand",
       "name_ru": "Фанские горы, Искандеркуль и Самарканд",
@@ -5927,9 +5927,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/tj_fann_mountains_samarkand__pois.json.gz",
-          "size": 102852,
-          "raw_size": 711801,
-          "sha256": "e67ad75cae6a3204bbbfa8e83b7447ac60875d910f88a7852e386b767bb03275"
+          "size": 270700,
+          "raw_size": 1772004,
+          "sha256": "4ba7ad33773c95603a5bfb90fa300a41c52c091f809e372fce939c68cf075e5e"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/tj_fann_mountains_samarkand__water.bin.gz",
@@ -6024,7 +6024,7 @@
     },
     "uk_scottish_highlands": {
       "id": "uk_scottish_highlands",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Scottish Highlands & Ben Nevis",
       "name_ru": "Шотландское нагорье и Бен-Невис",
@@ -6064,9 +6064,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/uk_scottish_highlands__pois.json.gz",
-          "size": 173543,
-          "raw_size": 1171688,
-          "sha256": "035caac8e212fdeb20c54b5f6482dff7ffee7f71ce19fd7a57aab3d2c83214dc"
+          "size": 299394,
+          "raw_size": 2066423,
+          "sha256": "0a5dbc81f998fa3c728906ac076d76703b8a78e8156feee88390f1766e12f4ea"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/uk_scottish_highlands__water.bin.gz",
@@ -6090,7 +6090,7 @@
     },
     "us_colorado_rockies": {
       "id": "us_colorado_rockies",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Colorado Rockies & Mount Elbert",
       "name_ru": "Скалистые горы — Колорадо и Элберт",
@@ -6135,9 +6135,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/us_colorado_rockies__pois.json.gz",
-          "size": 131598,
-          "raw_size": 872764,
-          "sha256": "112c37db74efeeb87a5d0cc32f3aa8bd46bda35f9be61d4b06bb6b103539750d"
+          "size": 300865,
+          "raw_size": 2105610,
+          "sha256": "bf8003670f6672049cc70e3c9b619ee6485ba8a455eaa992791cbf7be7fd1a6a"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/us_colorado_rockies__water.bin.gz",
@@ -6155,7 +6155,7 @@
     },
     "us_sierra_nevada_yosemite": {
       "id": "us_sierra_nevada_yosemite",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Sierra Nevada, Yosemite & Whitney",
       "name_ru": "Сьерра-Невада, Йосемити и Уитни",
@@ -6200,9 +6200,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/us_sierra_nevada_yosemite__pois.json.gz",
-          "size": 117153,
-          "raw_size": 789636,
-          "sha256": "83f31362a459ce7a33e990d792fda0382663ba43b1b0101b411be7d63863e39c"
+          "size": 250388,
+          "raw_size": 1774608,
+          "sha256": "567d14ad140a095e14d3fe620c21330bec772b55cf0b5ba692ab1046f5371583"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/us_sierra_nevada_yosemite__water.bin.gz",
