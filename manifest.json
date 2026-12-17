@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-17T09:26:59Z",
+  "updated_at": "2026-12-17T09:32:36Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -2602,7 +2602,7 @@
     },
     "vn_sapa_fansipan": {
       "id": "vn_sapa_fansipan",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Vietnam — Sapa & Fansipan",
       "name_ru": "Вьетнам — Сапа и Фансипан",
@@ -2649,6 +2649,12 @@
           "size": 279221,
           "raw_size": 438565,
           "sha256": "e344ad004ae3a2276c8dc576d8a220f70b00f06711174eb987936e49e7a5b9aa"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/vn_sapa_fansipan__micro_details.kmd.gz",
+          "size": 93523,
+          "raw_size": 126381,
+          "sha256": "e571bd667717eec33dd6c2bb1d255d7e28a33673b588691723a130854e087347"
         }
       }
     },
