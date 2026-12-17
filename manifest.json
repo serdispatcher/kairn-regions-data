@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-17T14:20:47Z",
+  "updated_at": "2026-12-17T14:22:37Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -277,7 +277,7 @@
     },
     "phrygia_ankara": {
       "id": "phrygia_ankara",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Ankara, Phrygia & Eskişehir",
       "name_ru": "Анкара, Фригия и Эскишехир",
@@ -317,9 +317,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/phrygia_ankara__pois.json.gz",
-          "size": 53290,
-          "raw_size": 343730,
-          "sha256": "89a6ec9803ceca7ac2f7aa0e89087faefa34e9e66adc4c10e661b3edfec97d6a"
+          "size": 115372,
+          "raw_size": 785938,
+          "sha256": "5af5fcfbeba78d81ac1f90ec142e02fb2e1c494d6f89990f79db29ff0f0436c1"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/phrygia_ankara__water.bin.gz",
@@ -923,7 +923,7 @@
     },
     "pe_cordillera_blanca": {
       "id": "pe_cordillera_blanca",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Cordillera Blanca — Huascarán & Huaraz",
       "name_ru": "Кордильера-Бланка — Уаскаран и Уарас",
@@ -959,9 +959,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/pe_cordillera_blanca__pois.json.gz",
-          "size": 152398,
-          "raw_size": 1070193,
-          "sha256": "5e56f461d7da8156b4ad1aba662a3ae369a5951d7996a6aaf01e7b93e6d9e62e"
+          "size": 229587,
+          "raw_size": 1582010,
+          "sha256": "4adf9ff119588058fc2e69dd25ed94610a0c752616764a4001eb695a6a210e4b"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/pe_cordillera_blanca__water.bin.gz",
@@ -979,7 +979,7 @@
     },
     "pe_cusco_machu_picchu": {
       "id": "pe_cusco_machu_picchu",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Cusco, Salkantay & Machu Picchu",
       "name_ru": "Куско, Салкантай и Мачу-Пикчу",
@@ -1015,9 +1015,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/pe_cusco_machu_picchu__pois.json.gz",
-          "size": 99673,
-          "raw_size": 713221,
-          "sha256": "70343449e51cb3014504996fcb37d7a02e97eeab2d60f8b0840fd94f6058ff71"
+          "size": 206662,
+          "raw_size": 1425486,
+          "sha256": "c20505f2377fce463634973963566653bad99e018245467a06f47d07aedba1fe"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/pe_cusco_machu_picchu__water.bin.gz",
@@ -1337,7 +1337,7 @@
     },
     "pk_karakoram_baltoro": {
       "id": "pk_karakoram_baltoro",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Karakoram — K2, Baltoro & Concordia",
       "name_ru": "Каракорум — К2, Балторо и Конкордия",
@@ -1369,9 +1369,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/pk_karakoram_baltoro__pois.json.gz",
-          "size": 36693,
-          "raw_size": 238891,
-          "sha256": "56a8fe0c3c1c62e67f1c7b332b65484f3a5cd62a1588897b93173670900108f2"
+          "size": 45394,
+          "raw_size": 281059,
+          "sha256": "ec117d548522a8e91c7fb0a11762397afdefdea1a8c839db2a33595d9b1e7d9a"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/pk_karakoram_baltoro__water.bin.gz",
@@ -1767,7 +1767,7 @@
     },
     "pt_madeira_peaks": {
       "id": "pt_madeira_peaks",
-      "version": 9,
+      "version": 10,
       "name_en": "Madeira — Pico Ruivo & Levadas",
       "name_ru": "Мадейра — Пику-Руйву и левады",
       "name_tr": "Madeira — Pico Ruivo ve Levadalar",
@@ -1797,10 +1797,10 @@
           "sha256": "e1526e30d11a82c4e2596899466c4f59ef83ae387be1472569e395a6d716c108"
         },
         "pois.json.gz": {
-          "url": "regions/pt_madeira_peaks/pois.json.gz",
-          "size": 14678,
-          "raw_size": 96745,
-          "sha256": "e0ef5bd67ed55c7e318a31abc1a41af4b9738b30f10fac9eac4b90aa976e0965"
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/pt_madeira_peaks__pois.json.gz",
+          "size": 15162,
+          "raw_size": 97580,
+          "sha256": "873bd70a05c5ad6f9c3cab4cccb7e1862d930b6cb659f5da2ffe8f8d40c32a2f"
         },
         "water.bin.gz": {
           "url": "regions/pt_madeira_peaks/water.bin.gz",
@@ -1824,7 +1824,7 @@
     },
     "pt_serra_da_estrela": {
       "id": "pt_serra_da_estrela",
-      "version": 9,
+      "version": 10,
       "name_en": "Serra da Estrela (Portugal)",
       "name_ru": "Серра-да-Эштрела (Португалия)",
       "name_tr": "Serra da Estrela (Portekiz)",
@@ -1853,10 +1853,10 @@
           "sha256": "8e72c361fc56029c229926eca56868da41fc59c10b6a5a3b7a2cd411f33eb3c3"
         },
         "pois.json.gz": {
-          "url": "regions/pt_serra_da_estrela/pois.json.gz",
-          "size": 43207,
-          "raw_size": 295467,
-          "sha256": "c692f93bb9dfb6e74bcbeb335c28a665d441307b44d7bfc6c51d121267c3ab09"
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/pt_serra_da_estrela__pois.json.gz",
+          "size": 43561,
+          "raw_size": 295869,
+          "sha256": "52ffe571b119eef863c1f3505ae1211045087c7f4f25ac7182554810ca1faa1a"
         },
         "water.bin.gz": {
           "url": "regions/pt_serra_da_estrela/water.bin.gz",
@@ -4391,7 +4391,7 @@
     },
     "ro_carpathians_fagaras": {
       "id": "ro_carpathians_fagaras",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Carpathians — Făgăraș, Brașov & Sibiu",
       "name_ru": "Карпаты — Фэгэраш, Брашов и Сибиу",
@@ -4431,9 +4431,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ro_carpathians_fagaras__pois.json.gz",
-          "size": 173477,
-          "raw_size": 1164959,
-          "sha256": "c15f4f7d9f556fa8d203480fa33b42b56f4a7f14163351afa1fe1d8b008a5cbb"
+          "size": 305779,
+          "raw_size": 2124034,
+          "sha256": "35c3aacd034da991bd74c211712084dc2ceea4683e1fdc781f021bfb85cd51ee"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ro_carpathians_fagaras__water.bin.gz",
@@ -4457,7 +4457,7 @@
     },
     "ru_altai_belukha": {
       "id": "ru_altai_belukha",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Altai, Mount Belukha & Teletskoye",
       "name_ru": "Алтай, Белуха и Телецкое озеро",
@@ -4515,9 +4515,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_altai_belukha__pois.json.gz",
-          "size": 79155,
-          "raw_size": 490928,
-          "sha256": "4c6261e2b0fef248fc2f43f198a65b170628e111cf0e3aded90f88a609436185"
+          "size": 140683,
+          "raw_size": 874230,
+          "sha256": "587bce8ec11c25c25b1ef0eee2302763b18508d05552309aed542852089c30d8"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_altai_belukha__water.bin.gz",
@@ -4541,7 +4541,7 @@
     },
     "ru_baikal_khamar_daban": {
       "id": "ru_baikal_khamar_daban",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Lake Baikal, Khamar-Daban & Olkhon",
       "name_ru": "Байкал, Хамар-Дабан и Ольхон",
@@ -4618,9 +4618,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_baikal_khamar_daban__pois.json.gz",
-          "size": 72906,
-          "raw_size": 487946,
-          "sha256": "004ba1585c87b289bf9f1e7fe3a723025cb944834035068eeda053598fd9197f"
+          "size": 290770,
+          "raw_size": 2030851,
+          "sha256": "fa9ebf9aad590edb42fbf43caa527a3ce0647d5b79576411670af2bd8a3e6cf1"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_baikal_khamar_daban__water.bin.gz",
@@ -4713,7 +4713,7 @@
     },
     "ru_dagestan_eastern_caucasus": {
       "id": "ru_dagestan_eastern_caucasus",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Dagestan, Chechnya & Eastern Caucasus",
       "name_ru": "Дагестан, Чечня и Восточный Кавказ",
@@ -4759,9 +4759,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_dagestan_eastern_caucasus__pois.json.gz",
-          "size": 128255,
-          "raw_size": 864691,
-          "sha256": "9de999eb22018606df2a03888592f1557b57e95747ce62dbc76cfda2049d0f4a"
+          "size": 285823,
+          "raw_size": 1908503,
+          "sha256": "54a976d6dc3410101c4150a01058087af5f6a7b3cf207c1a6becd737bf83a84c"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_dagestan_eastern_caucasus__water.bin.gz",
@@ -4785,7 +4785,7 @@
     },
     "ru_elbrus_central_caucasus": {
       "id": "ru_elbrus_central_caucasus",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Elbrus, Dombay & Central Caucasus",
       "name_ru": "Приэльбрусье, Домбай и Центральный Кавказ",
@@ -4829,9 +4829,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_elbrus_central_caucasus__pois.json.gz",
-          "size": 135943,
-          "raw_size": 893754,
-          "sha256": "246b7b008175fa1215573b2103d46943f24e44a12aa44685e00d47c4b133c36f"
+          "size": 350442,
+          "raw_size": 2425477,
+          "sha256": "f9e79481175ede234f5d3aefa4430d5f723c3a9c7ff7708d3f14d1357a03bc9d"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_elbrus_central_caucasus__water.bin.gz",
@@ -4855,7 +4855,7 @@
     },
     "ru_kamchatka": {
       "id": "ru_kamchatka",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Kamchatka & Volcanoes",
       "name_ru": "Камчатка и вулканы",
@@ -4928,9 +4928,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_kamchatka__pois.json.gz",
-          "size": 35572,
-          "raw_size": 206197,
-          "sha256": "7ac1fb92b9371d64fb32ca93572a1585f79b12a26dc107a054f8c6b5a5ce6970"
+          "size": 76709,
+          "raw_size": 478449,
+          "sha256": "30799412be33be3a1a8d7a191279b7a2bb4938d651a74c3bef0eb20c7f4c51b2"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_kamchatka__water.bin.gz",
@@ -4954,7 +4954,7 @@
     },
     "ru_karelia_ladoga": {
       "id": "ru_karelia_ladoga",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Karelia, Lake Ladoga & Valaam",
       "name_ru": "Карелия, Ладога и Валаам",
@@ -5021,9 +5021,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_karelia_ladoga__pois.json.gz",
-          "size": 73020,
-          "raw_size": 493649,
-          "sha256": "8ef78bb3d5d66fff3ed0383f7c0a5bf1df2a2678b42145bc91e67119b5f4d5c3"
+          "size": 334857,
+          "raw_size": 2342643,
+          "sha256": "49e85a143d100ed71478c50140b02faf82ac95b5e1672aecae299eb787929254"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_karelia_ladoga__water.bin.gz",
@@ -5047,7 +5047,7 @@
     },
     "ru_khibiny_kola": {
       "id": "ru_khibiny_kola",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Khibiny, Lovozero & Kola Peninsula",
       "name_ru": "Хибины, Ловозёры и Кольский п-ов",
@@ -5099,9 +5099,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_khibiny_kola__pois.json.gz",
-          "size": 34340,
-          "raw_size": 204233,
-          "sha256": "95077a63dc62f4f6964afb3a828d98d90c64a85b8ddeb8b053c7ce8c9bc760b4"
+          "size": 108098,
+          "raw_size": 718906,
+          "sha256": "5178383ce7a4a973bfad02dff21335a7cfc1b8113247316664823bace22588fc"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_khibiny_kola__water.bin.gz",
@@ -5125,7 +5125,7 @@
     },
     "ru_moscow_central": {
       "id": "ru_moscow_central",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Moscow & Golden Ring",
       "name_ru": "Москва, Подмосковье и Золотое кольцо",
@@ -5191,9 +5191,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_moscow_central__pois.json.gz",
-          "size": 165354,
-          "raw_size": 1161586,
-          "sha256": "ef65eaf266832b077163302fc2b5d6c2b4b3f3ba6f98ecacdea6e5cd2192cf24"
+          "size": 326961,
+          "raw_size": 2301213,
+          "sha256": "3e98ec1af8b174f3182b2d3df0b2a3457b678e1134178adceba20b2301216e43"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_moscow_central__water.bin.gz",
