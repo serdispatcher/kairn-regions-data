@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-17T18:52:47Z",
+  "updated_at": "2026-12-17T18:54:51Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -2256,7 +2256,7 @@
     },
     "ec_avenue_of_volcanoes": {
       "id": "ec_avenue_of_volcanoes",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Ecuador — Avenue of the Volcanoes",
       "name_ru": "Эквадор — Аллея вулканов (Котопахи и Чимборасо)",
@@ -2307,6 +2307,12 @@
           "size": 2927483,
           "raw_size": 4507917,
           "sha256": "4624d745e6326d46404fc511bc9d015cb67811436baada3287f22333b94aa53d"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ec_avenue_of_volcanoes__micro_details.kmd.gz",
+          "size": 1205924,
+          "raw_size": 1623641,
+          "sha256": "78c5a5d2e49e00d415c16c0a635ca60be6ea7b96af04aa9793deace892f09964"
         }
       }
     },
