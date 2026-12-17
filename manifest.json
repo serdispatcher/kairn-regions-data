@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-17T15:02:33Z",
+  "updated_at": "2026-12-17T15:18:19Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -6090,7 +6090,7 @@
     },
     "us_colorado_rockies": {
       "id": "us_colorado_rockies",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Colorado Rockies & Mount Elbert",
       "name_ru": "Скалистые горы — Колорадо и Элберт",
@@ -6150,6 +6150,12 @@
           "size": 18112788,
           "raw_size": 28628175,
           "sha256": "73fe1b5d7a2d501d90407910a6022819b48f9ed6166d0db6d86f2cbe991b10cc"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/us_colorado_rockies__micro_details.kmd.gz",
+          "size": 12732035,
+          "raw_size": 17349045,
+          "sha256": "83de7cc77ceb43356a51a2d2829c3b99e0dcd6573322171a3adace5bcde650ee"
         }
       }
     },
