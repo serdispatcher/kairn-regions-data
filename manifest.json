@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-17T09:55:50Z",
+  "updated_at": "2026-12-17T09:59:09Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -3168,7 +3168,7 @@
     },
     "bg_bulgaria_rila_pirin": {
       "id": "bg_bulgaria_rila_pirin",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Bulgaria — Rila, Pirin & Vitosha",
       "name_ru": "Болгария — Рила, Пирин и Витоша",
@@ -3219,6 +3219,12 @@
           "size": 3938621,
           "raw_size": 5778812,
           "sha256": "a787881742be90f5a7cf6103306b3d12873fed4ba9ecd4606d71f27a0e10ea5f"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/bg_bulgaria_rila_pirin__micro_details.kmd.gz",
+          "size": 1860647,
+          "raw_size": 2425041,
+          "sha256": "6ed03a72e5c4ba7d5414632a144577ba3142430669ace64b57be4b228b80e67a"
         }
       }
     },
