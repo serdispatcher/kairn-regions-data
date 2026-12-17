@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-17T13:27:38Z",
+  "updated_at": "2026-12-17T13:32:59Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -6012,7 +6012,7 @@
     },
     "uk_scottish_highlands": {
       "id": "uk_scottish_highlands",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Scottish Highlands & Ben Nevis",
       "name_ru": "Шотландское нагорье и Бен-Невис",
@@ -6067,6 +6067,12 @@
           "size": 4674916,
           "raw_size": 6910671,
           "sha256": "6b51374df0af7750b50d6b42828fa95c2e4e3296cbb78bf1a8344402b662ccd7"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/uk_scottish_highlands__micro_details.kmd.gz",
+          "size": 5154321,
+          "raw_size": 6641346,
+          "sha256": "4916bd9021dc987a5221e58f07a5ce37a6a6828ea2f1bc9081020a4edd0359eb"
         }
       }
     },
