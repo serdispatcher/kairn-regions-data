@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-17T10:35:25Z",
+  "updated_at": "2026-12-17T10:44:19Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -2378,7 +2378,7 @@
     },
     "ie_kerry_carrauntoohil": {
       "id": "ie_kerry_carrauntoohil",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Ireland — Kerry & Carrauntoohil",
       "name_ru": "Ирландия — Керри и Каррантуил",
@@ -2429,6 +2429,12 @@
           "size": 1820158,
           "raw_size": 2639599,
           "sha256": "ba05beb2aa971c57baa91d11d6c7b83e92c6776c54a0a05935b43cff637c1c81"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ie_kerry_carrauntoohil__micro_details.kmd.gz",
+          "size": 862242,
+          "raw_size": 1098277,
+          "sha256": "3e39c7d9b73eff8517a8aa3342a6fb3181d2ddb065174306ce7788e428680053"
         }
       }
     },
