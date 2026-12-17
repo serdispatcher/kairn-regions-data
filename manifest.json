@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-17T13:01:05Z",
+  "updated_at": "2026-12-17T13:17:17Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -1269,7 +1269,7 @@
     },
     "se_kungsleden_abisko": {
       "id": "se_kungsleden_abisko",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Kungsleden, Abisko & Kebnekaise",
       "name_ru": "Кунгследен, Абиску и Кебнекайсе",
@@ -1320,6 +1320,12 @@
           "size": 11505,
           "raw_size": 16020,
           "sha256": "65419593ddf8707ba8efebd06f6870f22449f64512cc97709d8f2a89d14c6f07"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/se_kungsleden_abisko__micro_details.kmd.gz",
+          "size": 278040,
+          "raw_size": 367413,
+          "sha256": "127cb78edbf7069853754943daef87a17365b4e1fc9a96bf6c27e79383c3f2ec"
         }
       }
     },
