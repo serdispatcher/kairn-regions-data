@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-17T07:38:34Z",
+  "updated_at": "2026-12-17T08:11:34Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -1934,7 +1934,7 @@
     },
     "id_java_bromo_semeru": {
       "id": "id_java_bromo_semeru",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Java — Bromo, Semeru & Ijen",
       "name_ru": "Ява — Бромо, Семеру и Иджен",
@@ -1985,12 +1985,18 @@
           "size": 31224034,
           "raw_size": 54652751,
           "sha256": "34f275aa8e722f4606d1d7bc8e1187defe58eca78c3607198e610ceaec7f00f5"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/id_java_bromo_semeru__micro_details.kmd.gz",
+          "size": 1355155,
+          "raw_size": 1762892,
+          "sha256": "865047bf20aebe518e7cbf8a5411907ea94f45c48a2db7ac09b2d2791655e923"
         }
       }
     },
     "id_bali_lombok_rinjani": {
       "id": "id_bali_lombok_rinjani",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Bali & Lombok — Agung & Rinjani",
       "name_ru": "Бали и Ломбок — Агунг и Ринджани",
@@ -2037,6 +2043,12 @@
           "size": 17699671,
           "raw_size": 31441759,
           "sha256": "78d3af15642da3761ecaf859a68e21f78e1879fb7f02d2325304b45b9712b9cf"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/id_bali_lombok_rinjani__micro_details.kmd.gz",
+          "size": 830212,
+          "raw_size": 1206505,
+          "sha256": "44f559e5a8c76cfa3eeb80550cd315f32239c30abf366269e78d552242d3596f"
         }
       }
     },
