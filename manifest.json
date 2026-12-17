@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-17T09:24:28Z",
+  "updated_at": "2026-12-17T09:26:59Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -5733,7 +5733,7 @@
     },
     "tj_fann_mountains_samarkand": {
       "id": "tj_fann_mountains_samarkand",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Fann Mountains, Iskanderkul & Samarkand",
       "name_ru": "Фанские горы, Искандеркуль и Самарканд",
@@ -5792,6 +5792,12 @@
           "size": 3234641,
           "raw_size": 4733153,
           "sha256": "db2b25ac5fd6bef610492a99ac89550815644a789464c278706e4f1a39f953a5"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/tj_fann_mountains_samarkand__micro_details.kmd.gz",
+          "size": 922549,
+          "raw_size": 1216327,
+          "sha256": "5380f8dcecd791e3d094a56afc391159e1a4c8113086c672cc42f5bb8b5da534"
         }
       }
     },
