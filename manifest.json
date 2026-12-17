@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-17T14:18:57Z",
+  "updated_at": "2026-12-17T14:19:57Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -566,7 +566,7 @@
     },
     "kackar_black_sea": {
       "id": "kackar_black_sea",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Kaçkar, Pontic Alps & Kars",
       "name_ru": "Качкар, Понтийские горы и Карс",
@@ -619,9 +619,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/kackar_black_sea__pois.json.gz",
-          "size": 171603,
-          "raw_size": 1133449,
-          "sha256": "c33041094ffbb8f759ae123b3c38dcd066ba103e4fe7d0b3d00824d7b5063883"
+          "size": 296876,
+          "raw_size": 1939339,
+          "sha256": "75031bb23d29e9fee0b461d664f7d9429c6d7bf9daf369b072b6f37d7264f80a"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/kackar_black_sea__water.bin.gz",
@@ -645,7 +645,7 @@
     },
     "eastern_anatolia_ararat": {
       "id": "eastern_anatolia_ararat",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Eastern Anatolia, Van, Ararat & Cilo",
       "name_ru": "Восточная Анатолия, Ван, Арарат и Джило",
@@ -719,9 +719,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/eastern_anatolia_ararat__pois.json.gz",
-          "size": 180804,
-          "raw_size": 1189859,
-          "sha256": "2938b35af6901205c448f00c66a82bab9eae9eccd8c03e10cfbf0255f9703701"
+          "size": 300412,
+          "raw_size": 2120066,
+          "sha256": "8f4595fcd2226d2900a3bcaee9d804516abbc7d320d0c32c28ac89aecf381ce4"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/eastern_anatolia_ararat__water.bin.gz",
@@ -1035,7 +1035,7 @@
     },
     "jp_fuji_hakone": {
       "id": "jp_fuji_hakone",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Mount Fuji, Hakone & Izu",
       "name_ru": "Фудзияма, Хаконе и Идзу",
@@ -1067,9 +1067,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/jp_fuji_hakone__pois.json.gz",
-          "size": 168901,
-          "raw_size": 1125018,
-          "sha256": "d0082d7d7b6a5287948cb1522ca969d688d4b4ca2a83241c905e5811e6b9ccc1"
+          "size": 380236,
+          "raw_size": 2215172,
+          "sha256": "d886b214a6e2b6ae6b318ca01e69b561a0e7c85740fcd26238dd8fd3900bdb35"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/jp_fuji_hakone__water.bin.gz",
@@ -1643,7 +1643,7 @@
     },
     "ke_mount_kenya": {
       "id": "ke_mount_kenya",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Mount Kenya & Aberdare Range",
       "name_ru": "Гора Кения и хребет Абердэр",
@@ -1679,9 +1679,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ke_mount_kenya__pois.json.gz",
-          "size": 70001,
-          "raw_size": 456699,
-          "sha256": "4aff0e0f43ed9494fc123200d50e58f23f38bef8175892a2163a93a66f360ccd"
+          "size": 125103,
+          "raw_size": 780706,
+          "sha256": "0934bb7b81f1d0bf87124a939e9836821618641df60be85e6664f546c2ef80f6"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ke_mount_kenya__water.bin.gz",
@@ -2238,7 +2238,7 @@
     },
     "ec_avenue_of_volcanoes": {
       "id": "ec_avenue_of_volcanoes",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Ecuador — Avenue of the Volcanoes",
       "name_ru": "Эквадор — Аллея вулканов (Котопахи и Чимборасо)",
@@ -2274,9 +2274,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ec_avenue_of_volcanoes__pois.json.gz",
-          "size": 63139,
-          "raw_size": 449664,
-          "sha256": "8337718178b7afa5d6eda21fb552e0c8ea3679cd877778dbcd63b060173972ca"
+          "size": 322816,
+          "raw_size": 2168395,
+          "sha256": "aea01b754b104370a9833021eb040377d427fc3317c0212ad21347fe29567440"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ec_avenue_of_volcanoes__water.bin.gz",
@@ -2294,7 +2294,7 @@
     },
     "co_santa_marta_lost_city": {
       "id": "co_santa_marta_lost_city",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Colombia — Sierra Nevada de Santa Marta",
       "name_ru": "Колумбия — Сьерра-Невада-де-Санта-Марта",
@@ -2326,9 +2326,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/co_santa_marta_lost_city__pois.json.gz",
-          "size": 22812,
-          "raw_size": 157718,
-          "sha256": "31d6e681fcd11a2b58660c91beb92e50d86c5dff75a443e5bbe11e93243c45a0"
+          "size": 22948,
+          "raw_size": 157848,
+          "sha256": "b8681c2c31457d1abe71efbdc8479f9c54bbbbf7d3ddf5b6ca0fa1026ef86497"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/co_santa_marta_lost_city__water.bin.gz",
@@ -2346,7 +2346,7 @@
     },
     "fi_lapland_pallas_yllas": {
       "id": "fi_lapland_pallas_yllas",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Finland — Lapland (Pallas-Yllästunturi)",
       "name_ru": "Финляндия — Лапландия (Паллас-Юллястунтури)",
@@ -2382,9 +2382,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/fi_lapland_pallas_yllas__pois.json.gz",
-          "size": 22124,
-          "raw_size": 147244,
-          "sha256": "cbd991bc4d2d581d99c3a7992f4a36c0fdb504dd7f7c61ba5370b2dca7d71e15"
+          "size": 53245,
+          "raw_size": 340922,
+          "sha256": "8764dde504c4194ea640830cfafe15bd178aafcf975ff889f5a84aef1f06bedb"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/fi_lapland_pallas_yllas__water.bin.gz",
@@ -2408,7 +2408,7 @@
     },
     "ie_kerry_carrauntoohil": {
       "id": "ie_kerry_carrauntoohil",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Ireland — Kerry & Carrauntoohil",
       "name_ru": "Ирландия — Керри и Каррантуил",
@@ -2444,9 +2444,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ie_kerry_carrauntoohil__pois.json.gz",
-          "size": 49376,
-          "raw_size": 342660,
-          "sha256": "bdad1b182b804c9efc15605b713efb9b4f6d8481b6a26808c29d7a437d9934ef"
+          "size": 120899,
+          "raw_size": 799438,
+          "sha256": "cbc25a344667043450c1bb1f629dbe0c59ca8cb896e1c72a1ddb69092a8eaaf7"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ie_kerry_carrauntoohil__water.bin.gz",
@@ -2470,7 +2470,7 @@
     },
     "ir_alborz_damavand": {
       "id": "ir_alborz_damavand",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Iran — Alborz & Mount Damavand",
       "name_ru": "Иран — Эльбурс и Демавенд",
@@ -2510,9 +2510,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ir_alborz_damavand__pois.json.gz",
-          "size": 189097,
-          "raw_size": 1175240,
-          "sha256": "454463977217699a24b9077e01b14be235c353626f6c36fda5752f528dd1ba7c"
+          "size": 362564,
+          "raw_size": 2251041,
+          "sha256": "cb333675896d60dac26ec327d0e46c9f39aa07eb5e7da940bf4529780887b2ec"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ir_alborz_damavand__water.bin.gz",
@@ -3290,7 +3290,7 @@
     },
     "cy_cyprus_troodos": {
       "id": "cy_cyprus_troodos",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Cyprus — Troodos & Akamas",
       "name_ru": "Кипр — Троодос и Акамас",
@@ -3327,9 +3327,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/cy_cyprus_troodos__pois.json.gz",
-          "size": 50804,
-          "raw_size": 335437,
-          "sha256": "fd92770b6ea71b564dd9e0d4700b096c64be652da0d194635020e16165df7a34"
+          "size": 333579,
+          "raw_size": 2114954,
+          "sha256": "6cea409977acf6a75a93f9be74e825671fb38bc7a14c423be150301a87748f5e"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/cy_cyprus_troodos__water.bin.gz",
@@ -3417,7 +3417,7 @@
     },
     "gr_crete": {
       "id": "gr_crete",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Crete — Lefka Ori & Samaria",
       "name_ru": "Крит — Лефка-Ори и Самария",
@@ -3457,9 +3457,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/gr_crete__pois.json.gz",
-          "size": 69039,
-          "raw_size": 414213,
-          "sha256": "d890a8c43a30a6497c501cc34ae155f3ca78f000e30a14e4331764353a58b58d"
+          "size": 302847,
+          "raw_size": 1824682,
+          "sha256": "e8d55057b3b79e129f66739aa823b05a43c1db8d08cff418a977f52002f085a2"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/gr_crete__water.bin.gz",
@@ -3483,7 +3483,7 @@
     },
     "gr_olympus_pindus": {
       "id": "gr_olympus_pindus",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Mount Olympus, Meteora & Pindus",
       "name_ru": "Олимп, Метеоры и горы Пиндос",
@@ -3527,9 +3527,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/gr_olympus_pindus__pois.json.gz",
-          "size": 154152,
-          "raw_size": 957024,
-          "sha256": "7f111b2239d77804cf25698f76286bc0daf5a68fe5f18ed6aab1c88f8078136c"
+          "size": 334080,
+          "raw_size": 2194381,
+          "sha256": "cc3e05148a641b3d31185d72900995ff012bb1582a5b212be9ffb27ff612575c"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/gr_olympus_pindus__water.bin.gz",
@@ -3553,7 +3553,7 @@
     },
     "is_iceland_highlands": {
       "id": "is_iceland_highlands",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Iceland — Landmannalaugar & Reykjavik",
       "name_ru": "Исландия — Ландманналойгар и Рейкьявик",
@@ -3599,9 +3599,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/is_iceland_highlands__pois.json.gz",
-          "size": 46485,
-          "raw_size": 308961,
-          "sha256": "90c60ed886725383154cbee061928669f125beb646d75f64095ea26377c8cf9c"
+          "size": 109770,
+          "raw_size": 751519,
+          "sha256": "952ebfc53671fba5ab026843e634e13af6f411712a5c59fe8c50a1d057441269"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/is_iceland_highlands__water.bin.gz",
@@ -3625,7 +3625,7 @@
     },
     "kazbegi_tbilisi_kakheti": {
       "id": "kazbegi_tbilisi_kakheti",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Kazbegi, Tbilisi & Kakheti",
       "name_ru": "Казбеги, Тбилиси и Кахетия",
@@ -3666,9 +3666,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/kazbegi_tbilisi_kakheti__pois.json.gz",
-          "size": 90881,
-          "raw_size": 599922,
-          "sha256": "6c8150416f5675a7aed2f89a57ba0ddb41a037eee220f410b1e6f189770ade63"
+          "size": 407899,
+          "raw_size": 2729203,
+          "sha256": "010a7c800f264288b0a4acd35b2eb2b0da6332843b2e5a92526fb2f3923d1e53"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/kazbegi_tbilisi_kakheti__water.bin.gz",
@@ -3692,7 +3692,7 @@
     },
     "kg_bishkek_ala_archa_pamir_alai": {
       "id": "kg_bishkek_ala_archa_pamir_alai",
-      "version": 10,
+      "version": 11,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Ala-Archa, Suusamyr & Pamir-Alay",
       "name_ru": "Ала-Арча, Суусамыр и Памиро-Алай",
@@ -3753,9 +3753,9 @@
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/kg_bishkek_ala_archa_pamir_alai__pois.json.gz",
-          "size": 136257,
-          "raw_size": 912937,
-          "sha256": "3b175340b183dce1a74aac54ca766a219bd7a8c71645c48847cf24b01ed2721f"
+          "size": 342876,
+          "raw_size": 2314303,
+          "sha256": "64f0b60327db51235ca28dc88fd682cc738c186136c90658a684ba6de9622a58"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/kg_bishkek_ala_archa_pamir_alai__water.bin.gz",
