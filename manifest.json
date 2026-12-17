@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-17T09:15:40Z",
+  "updated_at": "2026-12-17T09:17:47Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -2534,7 +2534,7 @@
     },
     "lk_knuckles_adams_peak": {
       "id": "lk_knuckles_adams_peak",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Sri Lanka — Adam's Peak & Knuckles Range",
       "name_ru": "Шри-Ланка — Пик Адама и Наклс",
@@ -2585,6 +2585,12 @@
           "size": 14449601,
           "raw_size": 22688316,
           "sha256": "fc9974b78a01e85dc7b76f0d82fabac640c13073a8975ff4013acb769bb676ec"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/lk_knuckles_adams_peak__micro_details.kmd.gz",
+          "size": 900827,
+          "raw_size": 1212406,
+          "sha256": "4d931ac56f5a46c704d6708d39ca98a8781b8c855f4c25cc580ceb4524deafd5"
         }
       }
     },
