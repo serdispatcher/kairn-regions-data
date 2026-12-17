@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-17T06:55:40Z",
+  "updated_at": "2026-12-17T07:11:49Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -1521,7 +1521,7 @@
     },
     "tz_kilimanjaro_meru": {
       "id": "tz_kilimanjaro_meru",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Kilimanjaro & Mount Meru",
       "name_ru": "Килиманджаро и гора Меру",
@@ -1572,6 +1572,12 @@
           "size": 7064018,
           "raw_size": 11767026,
           "sha256": "f8af7511d7e51f4c85269f32f1dddfbcc8c0edc81c1f251db6d8c0ef6e6c03ab"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/tz_kilimanjaro_meru__micro_details.kmd.gz",
+          "size": 363719,
+          "raw_size": 471862,
+          "sha256": "53c69b56b12273f79f8b3b36d0454ee4be1e78d6d64b6a635ab9c14fee3e1e06"
         }
       }
     },
