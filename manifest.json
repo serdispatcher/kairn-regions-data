@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-17T09:02:47Z",
+  "updated_at": "2026-12-17T09:05:32Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -1313,7 +1313,7 @@
     },
     "pk_karakoram_baltoro": {
       "id": "pk_karakoram_baltoro",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Karakoram — K2, Baltoro & Concordia",
       "name_ru": "Каракорум — К2, Балторо и Конкордия",
@@ -1360,6 +1360,12 @@
           "size": 152459,
           "raw_size": 233028,
           "sha256": "ac48e7ef33ec18a28d1d3edc667b82a0e567d0e5cdb5db0e0542c6ae517316cd"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/pk_karakoram_baltoro__micro_details.kmd.gz",
+          "size": 49474,
+          "raw_size": 66600,
+          "sha256": "0bd74e14341c06624fda1a0e1d682f3e867e56054402b05f5be9b6b2882dc610"
         }
       }
     },
