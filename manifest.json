@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-17T09:05:32Z",
+  "updated_at": "2026-12-17T09:15:40Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -1900,7 +1900,7 @@
     },
     "kr_seoraksan_taebaek": {
       "id": "kr_seoraksan_taebaek",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "South Korea — Seoraksan & Taebaek",
       "name_ru": "Южная Корея — Сораксан и Тхэбэк",
@@ -1947,6 +1947,12 @@
           "size": 228449,
           "raw_size": 326109,
           "sha256": "00b17d299ce3a28aa03609b8e80b2650110c7a725f0194cff32e0a714e1c5b08"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/kr_seoraksan_taebaek__micro_details.kmd.gz",
+          "size": 440449,
+          "raw_size": 570261,
+          "sha256": "017fe13ba33041567c8040d48717a45594cbc04fcc4b454de44f667cca17c0f5"
         }
       }
     },
