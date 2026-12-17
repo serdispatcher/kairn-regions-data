@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-17T09:32:36Z",
+  "updated_at": "2026-12-17T09:40:25Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -1145,7 +1145,7 @@
     },
     "nz_aoraki_southern_alps": {
       "id": "nz_aoraki_southern_alps",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Southern Alps — Aoraki / Mount Cook",
       "name_ru": "Южные Альпы — Аораки (Маунт-Кук)",
@@ -1196,12 +1196,18 @@
           "size": 246970,
           "raw_size": 363508,
           "sha256": "909fb5daddde5a4512f76b63c6eb78d9763f0450d1e28efa3d5effa7c0bec30f"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/nz_aoraki_southern_alps__micro_details.kmd.gz",
+          "size": 571975,
+          "raw_size": 740339,
+          "sha256": "06a190d0f1f5dcdc138641128aba0e0060340ab6aacf3761fe8bbf8613b28e85"
         }
       }
     },
     "nz_fiordland_milford": {
       "id": "nz_fiordland_milford",
-      "version": 9,
+      "version": 10,
       "osm_timestamp": "2026-12-06T21:21:20Z",
       "name_en": "Fiordland — Milford Track & Queenstown",
       "name_ru": "Фьордленд — Милфорд-Трек и Куинстаун",
@@ -1252,6 +1258,12 @@
           "size": 287913,
           "raw_size": 415769,
           "sha256": "62958a6a409cc2435790f29f20b36491c80ee1114e33bb03939b59c3b3802214"
+        },
+        "micro_details.kmd.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/nz_fiordland_milford__micro_details.kmd.gz",
+          "size": 426017,
+          "raw_size": 535981,
+          "sha256": "f7c1dafd066ddf6ae7497e2abbe63dcc5b924c960a9b08ebe167b413c033a9b0"
         }
       }
     },
