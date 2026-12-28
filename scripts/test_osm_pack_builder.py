@@ -14,12 +14,17 @@ from unittest.mock import patch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from osm_pack_builder import (  # noqa: E402
     PACK_SCHEMA_VERSION,
+    POLY_BRIDGE,
+    PT_SPORT_SKATEBOARD,
+    PT_SPORT_VOLLEYBALL,
     attach_localized_fields,
+    classify_osm_micro_feature,
     classify_osm_poi_type,
     classify_osm_trail_meta,
     dedupe_and_merge_pois,
     download_file,
     encode_kbl1,
+    encode_kmd1,
     encode_ktr1,
     encode_ktr2,
     extract_osm_poi_names,
@@ -441,7 +446,23 @@ class TestOsmPackBuilderLocalization(unittest.TestCase):
         })
         self.assertEqual(out2["has_updates"], "true")
 
-        # pack_schema == 2 with trails_v2.bin.gz and fresh timestamp -> skip
+        # pack_schema == PACK_SCHEMA_VERSION without micro_details.kmd.gz -> must rebuild
+        out2b, _ = run_check({
+            "regions": {
+                "tl_north": {
+                    "pack_schema": PACK_SCHEMA_VERSION,
+                    "osm_timestamp": "2026-12-01T00:00:00Z",
+                    "files": {
+                        "trails.bin.gz": {"url": "x"},
+                        "trails_v2.bin.gz": {"url": "x2"},
+                        "buildings.kbld.gz": {"url": "x3"},
+                    },
+                },
+            },
+        })
+        self.assertEqual(out2b["has_updates"], "true")
+
+        # pack_schema == PACK_SCHEMA_VERSION with all required files and fresh timestamp -> skip
         out3, _ = run_check({
             "regions": {
                 "tl_north": {
@@ -451,6 +472,7 @@ class TestOsmPackBuilderLocalization(unittest.TestCase):
                         "trails.bin.gz": {"url": "x"},
                         "trails_v2.bin.gz": {"url": "x2"},
                         "buildings.kbld.gz": {"url": "x3"},
+                        "micro_details.kmd.gz": {"url": "x4"},
                     },
                 },
             },
@@ -465,6 +487,71 @@ class TestOsmPackBuilderLocalization(unittest.TestCase):
         cell_size_e5, cell_count = struct.unpack(">HI", blob[4:10])
         self.assertEqual(cell_size_e5, 2500)
         self.assertEqual(cell_count, 1)
+
+    def test_encode_kbl1_supports_holes_and_building_name_flags(self):
+        outer = [(36.8800, 30.7000), (36.8800, 30.7010), (36.8810, 30.7010), (36.8810, 30.7000)]
+        hole = [(36.8803, 30.7003), (36.8803, 30.7007), (36.8807, 30.7007), (36.8807, 30.7003)]
+        blob = encode_kbl1([(outer, 1, 18, "42", [hole], "Museum")])
+        self.assertEqual(blob[:4], b"KBL1")
+        _, cell_count = struct.unpack(">HI", blob[4:10])
+        self.assertEqual(cell_count, 1)
+        data_off, data_len = struct.unpack(">II", blob[14:22])
+        payload = blob[data_off:data_off + data_len]
+        count = struct.unpack(">H", payload[:2])[0]
+        self.assertEqual(count, 1)
+        flags = payload[2]
+        self.assertEqual(flags & 0x07, 1)
+        self.assertTrue(flags & 0x08)   # height
+        self.assertTrue(flags & 0x10)   # housenumber
+        self.assertTrue(flags & 0x40)   # holes
+        self.assertTrue(flags & 0x80)   # name
+        # Parse past height(1), hn(1+2), name(1+6) -> vertex count 4
+        pos = 3 + 1 + (1 + 2)
+        name_len = payload[pos]
+        self.assertEqual(payload[pos + 1:pos + 1 + name_len], b"Museum")
+        pos += 1 + name_len
+        v_count = payload[pos]
+        self.assertEqual(v_count, 4)
+        # Skip v_count(1) + lat0/lon0(4) + 3 deltas(6) -> hole_count == 1
+        hole_pos = pos + 1 + 4 + 6
+        self.assertEqual(payload[hole_pos], 1)
+
+    def test_encode_kmd1_and_classify_micro_details(self):
+        ring = [(36.8800, 30.7000), (36.8800, 30.7005), (36.8805, 30.7005), (36.8805, 30.7000)]
+        polys, lines, pts = classify_osm_micro_feature({"man_made": "bridge", "name": "Old Bridge"}, "Polygon", [ring])
+        self.assertEqual(len(polys), 1)
+        self.assertEqual(polys[0][1], POLY_BRIDGE)
+
+        _, _, v_pts = classify_osm_micro_feature({"leisure": "pitch", "sport": "volleyball"}, "Point", [[(36.8802, 30.7002)]])
+        self.assertEqual(v_pts[0][2], PT_SPORT_VOLLEYBALL)
+
+        _, _, s_pts = classify_osm_micro_feature({"leisure": "pitch", "sport": "skateboard"}, "Point", [[(36.8803, 30.7003)]])
+        self.assertEqual(s_pts[0][2], PT_SPORT_SKATEBOARD)
+
+        blob = encode_kmd1(polys, lines, v_pts + s_pts)
+        self.assertEqual(blob[:4], b"KMD1")
+        cell_size_e5, cell_count = struct.unpack(">HI", blob[4:10])
+        self.assertEqual(cell_size_e5, 2500)
+        self.assertEqual(cell_count, 1)
+
+    def test_encode_ktr1_fallback_and_ktr2_urban_and_aeroway_ordinals(self):
+        pts = [(36.88, 30.70), (36.89, 30.71), (36.89, 30.70), (36.88, 30.70)]
+        records = [
+            {"id": "pk", "name": "Park", "ref": "", "is_marked": False, "difficulty": 0, "kind": 31, "points": pts},
+            {"id": "ind", "name": "", "ref": "", "is_marked": False, "difficulty": 0, "kind": 32, "points": pts},
+            {"id": "com", "name": "", "ref": "", "is_marked": False, "difficulty": 0, "kind": 33, "points": pts},
+            {"id": "inst", "name": "Campus", "ref": "", "is_marked": False, "difficulty": 0, "kind": 34, "points": pts},
+            {"id": "spt", "name": "Stadium", "ref": "", "is_marked": False, "difficulty": 0, "kind": 35, "points": pts},
+            {"id": "ap", "name": "", "ref": "", "is_marked": False, "difficulty": 0, "kind": 36, "points": pts},
+            {"id": "rw", "name": "RWY 18", "ref": "", "is_marked": False, "difficulty": 0, "kind": 37, "lod_tier": 1, "points": pts[:2]},
+        ]
+        ktr1_flags = self._unpack_ktr1_flags_list(encode_ktr1(records))
+        # PARK(31)->19, INDUSTRIAL(32)->16, COMMERCIAL(33)->16, INSTITUTIONAL(34)->16, SPORTS(35)->19; AEROWAY_*(36,37) skipped
+        self.assertEqual([(f >> 3) & 31 for f in ktr1_flags], [19, 16, 16, 16, 19])
+
+        ktr2_headers = self._unpack_ktr2_headers_list(encode_ktr2(records))
+        self.assertEqual([k for _, k, _ in ktr2_headers], [31, 32, 33, 34, 35, 36, 37])
+        self.assertEqual((ktr2_headers[6][2] >> 4) & 3, 1)
 
     def test_encode_ktr2_special_zones_and_road_lod_tier(self):
         pts = [(36.88, 30.70), (36.89, 30.71), (36.89, 30.70), (36.88, 30.70)]
@@ -489,6 +576,11 @@ class TestOsmPackBuilderLocalization(unittest.TestCase):
         self.assertEqual(classify_osm_poi_type({"leisure": "park"})[0], "PARK")
         self.assertEqual(classify_osm_poi_type({"tourism": "museum"})[0], "ATTRACTION")
         self.assertEqual(classify_osm_poi_type({"tourism": "hotel"})[0], "LODGING")
+        self.assertEqual(classify_osm_poi_type({"public_transport": "station"})[0], "PARKING")
+        self.assertEqual(classify_osm_poi_type({"leisure": "water_park"})[0], "ATTRACTION")
+        self.assertEqual(classify_osm_poi_type({"emergency": "fire_lookout"})[0], "INFO")
+        self.assertEqual(classify_osm_poi_type({"sport": "climbing"})[0], "SPORT")
+        self.assertEqual(classify_osm_poi_type({"historic": "caravanserai"})[0], "RUINS")
 
     def test_download_file_clears_tmp_on_range_error_and_uses_backoff(self):
         with tempfile.TemporaryDirectory() as tmpdir:

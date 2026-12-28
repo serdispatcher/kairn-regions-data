@@ -22,7 +22,7 @@ import zipfile
 from regions_catalog import CURATED_PEAKS, CURATED_PEAK_LOCALIZED_NAMES, format_hgt_name
 
 USER_AGENT = "KairnRegionsSync/1.0"
-PACK_SCHEMA_VERSION = 3
+PACK_SCHEMA_VERSION = 4
 
 
 def fetch_geofabrik_timestamp(pbf_url):
@@ -254,8 +254,16 @@ def encode_ktr1(trails):
                 out_pts.append((la0 + (la1 - la0) * f, lo0 + (lo1 - lo0) * f))
         return out_pts
 
+    def _ktr1_kind_ord(raw_kind):
+        k = int(raw_kind or 0)
+        if k in (31, 35):  # PARK, SPORTS -> MEADOW
+            return 19
+        if k in (32, 33, 34):  # INDUSTRIAL, COMMERCIAL, INSTITUTIONAL -> RESIDENTIAL_AREA
+            return 16
+        return k
+
     for t in trails:
-        kind_ord = int(t.get("kind") or 0)
+        kind_ord = _ktr1_kind_ord(t.get("kind"))
         if kind_ord >= 24:
             continue
         if len(t["points"]) < 2:
@@ -275,7 +283,7 @@ def encode_ktr1(trails):
 
     buf.extend(struct.pack(">I", len(valid_records)))
     for t, rec_id, pts in valid_records:
-        kind_ord = int(t.get("kind") or 0)
+        kind_ord = _ktr1_kind_ord(t.get("kind"))
         if kind_ord == 0:
             if t.get("is_paved_urban"):
                 is_b = bool(t.get("is_bridge"))
@@ -440,11 +448,11 @@ def classify_osm_poi_type(tags):
         return "WATERFALL", 0.52
     if nat == "spring" or amen == "drinking_water" or man_made in ("water_well", "water_tap"):
         return "SPRING", 0.42
-    if amen == "parking" or hw == "bus_stop" or rw in ("station", "halt"):
+    if amen == "parking" or hw == "bus_stop" or rw in ("station", "halt") or str(tags.get("public_transport") or "").strip().lower() == "station":
         return "PARKING", 0.36
     if tour == "viewpoint":
         return "VIEWPOINT", 0.44
-    if hist in ("ruins", "castle", "monastery", "fort", "archaeological_site"):
+    if hist in ("ruins", "castle", "monastery", "fort", "archaeological_site", "monument", "memorial", "caravanserai"):
         return "RUINS", 0.56
     if nat == "cave_entrance":
         return "CAVE", 0.48
@@ -453,6 +461,8 @@ def classify_osm_poi_type(tags):
     leisure = str(tags.get("leisure") or "").strip().lower()
     healthcare = str(tags.get("healthcare") or "").strip().lower()
     place = str(tags.get("place") or "").strip().lower()
+    emergency = str(tags.get("emergency") or "").strip().lower()
+    sport = str(tags.get("sport") or "").strip().lower()
 
     if amen in ("pharmacy", "hospital", "clinic", "doctors") or healthcare in ("pharmacy", "hospital", "clinic"):
         return "MEDICAL", 0.42
@@ -468,14 +478,16 @@ def classify_osm_poi_type(tags):
         return "TOILETS", 0.28
     if tour in ("hotel", "hostel", "guest_house", "motel", "chalet", "apartment"):
         return "LODGING", 0.38
-    if tour in ("museum", "attraction", "gallery", "theme_park", "zoo"):
+    if tour in ("museum", "attraction", "gallery", "theme_park", "zoo") or leisure == "water_park":
         return "ATTRACTION", 0.46
-    if tour == "information":
+    if tour == "information" or emergency == "fire_lookout":
         return "INFO", 0.34
     if shop in ("supermarket", "convenience", "bakery", "mall", "outdoor", "sports"):
         return "SHOP", 0.34
     if leisure == "park" or nat == "beach":
         return "PARK", 0.36
+    if sport == "climbing":
+        return "SPORT", 0.36
     if place in ("suburb", "quarter", "neighbourhood", "town", "village"):
         return "SETTLEMENT", 0.45
     return None, 0.0
@@ -595,13 +607,28 @@ def _parse_building_height_m(tags):
     return 0
 
 
+def _clean_building_name(raw):
+    if not raw:
+        return None
+    s = " ".join(str(raw).split()).strip()
+    if not s or not any(ch.isalpha() for ch in s):
+        return None
+    encoded = s.encode("utf-8")
+    if len(encoded) > 96:
+        s = encoded[:96].decode("utf-8", errors="ignore").strip()
+    return s or None
+
+
 def encode_kbl1(buildings, cell_size_e5=2500):
     cell_deg = cell_size_e5 / 1e5
     by_cell = collections.defaultdict(list)
-    for ring, cls, h_m, hn in buildings:
+    for b_item in buildings:
+        ring, cls, h_m, hn = b_item[:4]
+        holes = b_item[4] if len(b_item) > 4 else []
+        bname = b_item[5] if len(b_item) > 5 else None
         c_lat = int(math.floor(ring[0][0] / cell_deg))
         c_lon = int(math.floor(ring[0][1] / cell_deg))
-        by_cell[(c_lat, c_lon)].append((ring, cls, h_m, hn))
+        by_cell[(c_lat, c_lon)].append((ring, cls, h_m, hn, holes, bname))
 
     sorted_keys = sorted(by_cell.keys())
     cell_payloads = []
@@ -611,7 +638,7 @@ def encode_kbl1(buildings, cell_size_e5=2500):
         origin_lon_e5 = c_lon * cell_size_e5
         buf = bytearray()
         buf.extend(struct.pack(">H", len(items)))
-        for ring, cls, h_m, hn in items:
+        for ring, cls, h_m, hn, holes, bname in items:
             prev_lat = int(round(ring[0][0] * 1e5))
             prev_lon = int(round(ring[0][1] * 1e5))
             d_lats = []
@@ -629,15 +656,29 @@ def encode_kbl1(buildings, cell_size_e5=2500):
                 prev_lat, prev_lon = cur_lat, cur_lon
 
             hn_bytes = hn.encode("utf-8")[:240] if hn else b""
+            name_bytes = bname.encode("utf-8")[:96].decode("utf-8", errors="ignore").encode("utf-8") if bname else b""
+            valid_holes = [h for h in (holes or []) if 3 <= len(h) <= 255][:255]
             has_h = h_m > 0
             has_hn = len(hn_bytes) > 0
-            flags = (cls & 0x07) | (0x08 if has_h else 0) | (0x10 if has_hn else 0) | (0x20 if wide else 0)
+            has_holes = len(valid_holes) > 0
+            has_name = len(name_bytes) > 0
+            flags = (
+                (cls & 0x07)
+                | (0x08 if has_h else 0)
+                | (0x10 if has_hn else 0)
+                | (0x20 if wide else 0)
+                | (0x40 if has_holes else 0)
+                | (0x80 if has_name else 0)
+            )
             buf.append(flags)
             if has_h:
                 buf.append(min(255, max(1, h_m)))
             if has_hn:
                 buf.append(len(hn_bytes))
                 buf.extend(hn_bytes)
+            if has_name:
+                buf.append(len(name_bytes))
+                buf.extend(name_bytes)
             buf.append(len(ring))
             lat0_off = max(-32768, min(32767, int(round(ring[0][0] * 1e5)) - origin_lat_e5))
             lon0_off = max(-32768, min(32767, int(round(ring[0][1] * 1e5)) - origin_lon_e5))
@@ -648,6 +689,38 @@ def encode_kbl1(buildings, cell_size_e5=2500):
                 else:
                     buf.append(dl & 0xFF)
                     buf.append(dn & 0xFF)
+            if has_holes:
+                buf.append(len(valid_holes))
+                for hole in valid_holes:
+                    hp_lat = int(round(hole[0][0] * 1e5))
+                    hp_lon = int(round(hole[0][1] * 1e5))
+                    hdl, hdn = [], []
+                    h_wide = False
+                    for hlat, hlon in hole[1:]:
+                        cl = int(round(hlat * 1e5))
+                        cn = int(round(hlon * 1e5))
+                        dl = cl - hp_lat
+                        dn = cn - hp_lon
+                        if dl < -128 or dl > 127 or dn < -128 or dn > 127:
+                            h_wide = True
+                        hdl.append(dl)
+                        hdn.append(dn)
+                        hp_lat, hp_lon = cl, cn
+                    buf.append(1 if h_wide else 0)
+                    buf.append(len(hole))
+                    buf.extend(
+                        struct.pack(
+                            ">hh",
+                            max(-32768, min(32767, int(round(hole[0][0] * 1e5)) - origin_lat_e5)),
+                            max(-32768, min(32767, int(round(hole[0][1] * 1e5)) - origin_lon_e5)),
+                        )
+                    )
+                    for dl, dn in zip(hdl, hdn):
+                        if h_wide:
+                            buf.extend(struct.pack(">hh", max(-32768, min(32767, dl)), max(-32768, min(32767, dn))))
+                        else:
+                            buf.append(dl & 0xFF)
+                            buf.append(dn & 0xFF)
         cell_payloads.append(((c_lat, c_lon), bytes(buf)))
 
     header_size = 10
@@ -667,7 +740,7 @@ def encode_kbl1(buildings, cell_size_e5=2500):
 def build_buildings_kbl1_from_pbf(pbf_path, out_gz_path, within_region_bbox, work_dir):
     fpbf = os.path.join(work_dir, "_tmp_buildings.osm.pbf")
     gseq = os.path.join(work_dir, "_tmp_buildings.geojsonseq")
-    subprocess.run(["osmium", "tags-filter", "-O", pbf_path, "w/building", "-o", fpbf], check=True)
+    subprocess.run(["osmium", "tags-filter", "-O", pbf_path, "w/building", "r/building", "-o", fpbf], check=True)
     subprocess.run(["osmium", "export", "-O", "-f", "geojsonseq", fpbf, "-o", gseq], check=True)
     os.remove(fpbf)
 
@@ -676,9 +749,9 @@ def build_buildings_kbl1_from_pbf(pbf_path, out_gz_path, within_region_bbox, wor
         geom = feat.get("geometry") or {}
         gtype = geom.get("type")
         if gtype == "Polygon":
-            rings = [geom.get("coordinates", [[]])[0]]
+            polys = [geom.get("coordinates", [])]
         elif gtype == "MultiPolygon":
-            rings = [poly[0] for poly in geom.get("coordinates", []) if poly]
+            polys = [poly for poly in geom.get("coordinates", []) if poly]
         else:
             continue
         props = feat.get("properties") or {}
@@ -688,7 +761,11 @@ def build_buildings_kbl1_from_pbf(pbf_path, out_gz_path, within_region_bbox, wor
         cls = _classify_building(props)
         h_m = _parse_building_height_m(props)
         hn = (props.get("addr:housenumber") or "").strip() or None
-        for raw_ring in rings:
+        bname = _clean_building_name(props.get("name"))
+        for poly_rings in polys:
+            if not poly_rings:
+                continue
+            raw_ring = poly_rings[0]
             pts = [(c[1], c[0]) for c in raw_ring if len(c) >= 2]
             if len(pts) >= 4 and pts[0] == pts[-1]:
                 pts = pts[:-1]
@@ -700,13 +777,477 @@ def build_buildings_kbl1_from_pbf(pbf_path, out_gz_path, within_region_bbox, wor
             simp = _dp_simplify_closed_building(pts, tol_m=0.6)
             if len(simp) < 3 or len(simp) > 180:
                 continue
-            buildings.append((simp, cls, h_m, hn))
+            hole_rings = []
+            for raw_hole in poly_rings[1:]:
+                hpts = [(c[1], c[0]) for c in raw_hole if len(c) >= 2]
+                if len(hpts) >= 4 and hpts[0] == hpts[-1]:
+                    hpts = hpts[:-1]
+                if len(hpts) < 3 or _approx_building_area_m2(hpts) < 12.0:
+                    continue
+                hsimp = _dp_simplify_closed_building(hpts, tol_m=0.6)
+                if 3 <= len(hsimp) <= 180:
+                    hole_rings.append(hsimp)
+            buildings.append((simp, cls, h_m, hn, hole_rings, bname))
     os.remove(gseq)
 
     raw_blob = encode_kbl1(buildings)
     gz_blob = gzip.compress(raw_blob, compresslevel=9)
     b_sz, b_sha = _sha256_and_write(out_gz_path, gz_blob)
     return b_sz, len(raw_blob), b_sha, len(buildings)
+
+
+# --- KMD1 Micro-Details ---
+POLY_PLAYGROUND = 0
+POLY_PITCH = 1
+POLY_SWIMMING_POOL = 2
+POLY_PEDESTRIAN_PLAZA = 3
+POLY_PARKING = 4
+POLY_GARDEN = 5
+POLY_GRASS = 6
+POLY_BRIDGE = 7
+
+SUBTYPE_GENERIC = 0
+SUBTYPE_BASKETBALL = 1
+SUBTYPE_SOCCER = 2
+SUBTYPE_TENNIS = 3
+SUBTYPE_VOLLEYBALL = 4
+SUBTYPE_FITNESS = 5
+SUBTYPE_SKATEBOARD = 6
+
+LINE_FENCE = 0
+LINE_WALL = 1
+LINE_HEDGE = 2
+LINE_URBAN_STREAM = 3
+LINE_ONEWAY_ARROW = 4
+LINE_CYCLEWAY = 5
+
+PT_PLAYGROUND = 0
+PT_PITCH_GENERIC = 1
+PT_SPORT_BASKETBALL = 2
+PT_SPORT_SOCCER = 3
+PT_SPORT_TENNIS = 4
+PT_SPORT_FITNESS = 5
+PT_SWIMMING_POOL = 6
+PT_FOUNTAIN = 7
+PT_BENCH = 8
+PT_WASTE_BASKET = 9
+PT_RECYCLING = 10
+PT_TREE = 11
+PT_PICNIC_TABLE = 12
+PT_TOILETS = 13
+PT_PARKING = 14
+PT_DRINKING_WATER = 15
+PT_TRAFFIC_SIGNALS = 16
+PT_CROSSING = 17
+PT_CAFE = 18
+PT_RESTAURANT = 19
+PT_SHOP_MARKET = 20
+PT_HOTEL = 21
+PT_BBQ = 22
+PT_SHELTER_GAZEBO = 23
+PT_RESIDENTIAL_LABEL = 24
+PT_SPORT_VOLLEYBALL = 25
+PT_SPORT_SKATEBOARD = 26
+
+
+def _micro_simplify(pts, max_pts=240, min_step_e5=1):
+    if len(pts) <= 2:
+        return pts
+    out = [pts[0]]
+    prev_lat_e5 = round(pts[0][0] * 1e5)
+    prev_lon_e5 = round(pts[0][1] * 1e5)
+    for lat, lon in pts[1:-1]:
+        la = round(lat * 1e5)
+        lo = round(lon * 1e5)
+        if abs(la - prev_lat_e5) >= min_step_e5 or abs(lo - prev_lon_e5) >= min_step_e5:
+            out.append((lat, lon))
+            prev_lat_e5, prev_lon_e5 = la, lo
+    out.append(pts[-1])
+    if len(out) > max_pts:
+        step = max(2, math.ceil(len(out) / max_pts))
+        sampled = out[::step]
+        if sampled[-1] != out[-1]:
+            sampled.append(out[-1])
+        out = sampled[:max_pts]
+    return out
+
+
+def _micro_centroid(pts):
+    n = len(pts)
+    return (sum(p[0] for p in pts) / n, sum(p[1] for p in pts) / n)
+
+
+def _micro_sport_subtype_and_point_kind(sport_val):
+    s = (sport_val or "").strip().lower()
+    if "basketball" in s:
+        return SUBTYPE_BASKETBALL, PT_SPORT_BASKETBALL
+    if "soccer" in s or "football" in s:
+        return SUBTYPE_SOCCER, PT_SPORT_SOCCER
+    if "tennis" in s or "padel" in s:
+        return SUBTYPE_TENNIS, PT_SPORT_TENNIS
+    if "volleyball" in s or "beachvolleyball" in s:
+        return SUBTYPE_VOLLEYBALL, PT_SPORT_VOLLEYBALL
+    if "fitness" in s or "exercise" in s or "gymnastics" in s:
+        return SUBTYPE_FITNESS, PT_SPORT_FITNESS
+    if "skateboard" in s:
+        return SUBTYPE_SKATEBOARD, PT_SPORT_SKATEBOARD
+    return SUBTYPE_GENERIC, PT_PITCH_GENERIC
+
+
+def classify_osm_micro_feature(tags, geom_type, coords_list):
+    """Classifies an OSM feature into `(polygons, lines, points)` for `KMD1`."""
+    polys, lines, points = [], [], []
+    leisure = (tags.get("leisure") or "").strip().lower()
+    amenity = (tags.get("amenity") or "").strip().lower()
+    barrier = (tags.get("barrier") or "").strip().lower()
+    waterway = (tags.get("waterway") or "").strip().lower()
+    highway = (tags.get("highway") or "").strip().lower()
+    oneway = (tags.get("oneway") or "").strip().lower()
+    natural = (tags.get("natural") or "").strip().lower()
+    landuse = (tags.get("landuse") or "").strip().lower()
+    man_made = (tags.get("man_made") or "").strip().lower()
+    tourism = (tags.get("tourism") or "").strip().lower()
+    shop = (tags.get("shop") or "").strip().lower()
+    area_tag = (tags.get("area") or "").strip().lower()
+    indoor = (tags.get("indoor") or "").strip().lower()
+    location = (tags.get("location") or "").strip().lower()
+    water = (tags.get("water") or "").strip().lower()
+    is_indoor_pool = indoor in ("yes", "true", "1") or location == "indoor"
+    is_pool = (
+        leisure == "swimming_pool"
+        or amenity == "swimming_pool"
+        or (natural == "water" and water in ("pool", "swimming_pool"))
+    )
+    name = (tags.get("name") or tags.get("name:en") or "").strip()
+
+    if geom_type == "Polygon" and coords_list and len(coords_list[0]) >= 3:
+        ring = coords_list[0]
+        if ring[0] == ring[-1] and len(ring) > 3:
+            ring = ring[:-1]
+        ring = _micro_simplify(ring, max_pts=200)
+        if len(ring) >= 3:
+            c_lat, c_lon = _micro_centroid(ring)
+            if leisure == "playground":
+                polys.append((ring, POLY_PLAYGROUND, 0, name or None))
+                points.append((c_lat, c_lon, PT_PLAYGROUND, name or None))
+                return polys, lines, points
+            if leisure == "pitch":
+                sub, pt_k = _micro_sport_subtype_and_point_kind(tags.get("sport") or "")
+                polys.append((ring, POLY_PITCH, sub, name or None))
+                points.append((c_lat, c_lon, pt_k, name or None))
+                return polys, lines, points
+            if leisure == "fitness_station":
+                polys.append((ring, POLY_PITCH, SUBTYPE_FITNESS, name or None))
+                points.append((c_lat, c_lon, PT_SPORT_FITNESS, name or None))
+                return polys, lines, points
+            if is_pool:
+                if not is_indoor_pool:
+                    polys.append((ring, POLY_SWIMMING_POOL, 0, None))
+                    points.append((c_lat, c_lon, PT_SWIMMING_POOL, None))
+                return polys, lines, points
+            if (highway == "pedestrian" and area_tag in ("yes", "true", "1")) or (tags.get("place") or "").strip().lower() == "square":
+                polys.append((ring, POLY_PEDESTRIAN_PLAZA, 0, name or None))
+                return polys, lines, points
+            if amenity == "parking":
+                polys.append((ring, POLY_PARKING, 0, name or None))
+                points.append((c_lat, c_lon, PT_PARKING, name or None))
+                return polys, lines, points
+            if leisure == "garden":
+                polys.append((ring, POLY_GARDEN, 0, name or None))
+                return polys, lines, points
+            if landuse in ("grass", "flowerbed"):
+                polys.append((ring, POLY_GRASS, 0, None))
+                return polys, lines, points
+            if man_made == "bridge":
+                polys.append((ring, POLY_BRIDGE, 0, name or None))
+                return polys, lines, points
+            if landuse == "residential" and name:
+                points.append((c_lat, c_lon, PT_RESIDENTIAL_LABEL, name))
+                return polys, lines, points
+
+    if geom_type == "LineString" and coords_list and len(coords_list[0]) >= 2:
+        pts = _micro_simplify(coords_list[0], max_pts=200)
+        if len(pts) >= 2:
+            if barrier == "fence":
+                lines.append((pts, LINE_FENCE))
+            elif barrier in ("wall", "retaining_wall"):
+                lines.append((pts, LINE_WALL))
+            elif barrier == "hedge":
+                lines.append((pts, LINE_HEDGE))
+            elif waterway in ("stream", "drain", "ditch", "canal"):
+                lines.append((pts, LINE_URBAN_STREAM))
+            elif highway == "cycleway" or (highway in ("path", "footway") and (tags.get("bicycle") or "").strip().lower() == "designated"):
+                lines.append((pts, LINE_CYCLEWAY))
+            elif highway in (
+                "motorway", "motorway_link", "trunk", "trunk_link",
+                "primary", "primary_link", "secondary", "secondary_link",
+                "tertiary", "tertiary_link", "residential", "unclassified",
+                "living_street", "service",
+            ):
+                if oneway in ("yes", "1", "true"):
+                    lines.append((pts, LINE_ONEWAY_ARROW))
+                elif oneway == "-1":
+                    lines.append((list(reversed(pts)), LINE_ONEWAY_ARROW))
+            if lines:
+                return polys, lines, points
+
+    pt_lat, pt_lon = None, None
+    if geom_type == "Point" and coords_list and coords_list[0]:
+        pt_lat, pt_lon = coords_list[0][0]
+    elif coords_list and coords_list[0]:
+        pt_lat, pt_lon = _micro_centroid(coords_list[0])
+    if pt_lat is None:
+        return polys, lines, points
+
+    if leisure == "playground":
+        points.append((pt_lat, pt_lon, PT_PLAYGROUND, name or None))
+    elif leisure == "pitch":
+        _, pt_k = _micro_sport_subtype_and_point_kind(tags.get("sport") or "")
+        points.append((pt_lat, pt_lon, pt_k, name or None))
+    elif leisure == "fitness_station":
+        points.append((pt_lat, pt_lon, PT_SPORT_FITNESS, name or None))
+    elif is_pool:
+        if not is_indoor_pool:
+            points.append((pt_lat, pt_lon, PT_SWIMMING_POOL, None))
+    elif amenity == "fountain":
+        points.append((pt_lat, pt_lon, PT_FOUNTAIN, name or None))
+    elif amenity == "bench":
+        points.append((pt_lat, pt_lon, PT_BENCH, None))
+    elif amenity == "waste_basket":
+        points.append((pt_lat, pt_lon, PT_WASTE_BASKET, None))
+    elif amenity == "recycling":
+        points.append((pt_lat, pt_lon, PT_RECYCLING, None))
+    elif natural == "tree":
+        points.append((pt_lat, pt_lon, PT_TREE, None))
+    elif leisure == "picnic_table":
+        points.append((pt_lat, pt_lon, PT_PICNIC_TABLE, None))
+    elif amenity == "toilets":
+        points.append((pt_lat, pt_lon, PT_TOILETS, None))
+    elif amenity == "parking":
+        points.append((pt_lat, pt_lon, PT_PARKING, name or None))
+    elif amenity == "drinking_water":
+        points.append((pt_lat, pt_lon, PT_DRINKING_WATER, None))
+    elif highway == "traffic_signals":
+        points.append((pt_lat, pt_lon, PT_TRAFFIC_SIGNALS, None))
+    elif highway == "crossing":
+        points.append((pt_lat, pt_lon, PT_CROSSING, None))
+    elif amenity == "cafe":
+        points.append((pt_lat, pt_lon, PT_CAFE, name or None))
+    elif amenity in ("restaurant", "fast_food", "bar", "pub"):
+        points.append((pt_lat, pt_lon, PT_RESTAURANT, name or None))
+    elif shop in ("supermarket", "convenience", "bakery", "greengrocer"):
+        points.append((pt_lat, pt_lon, PT_SHOP_MARKET, name or None))
+    elif tourism in ("hotel", "hostel", "guest_house", "motel", "apartment"):
+        points.append((pt_lat, pt_lon, PT_HOTEL, name or None))
+    elif amenity == "bbq":
+        points.append((pt_lat, pt_lon, PT_BBQ, None))
+    elif amenity == "shelter":
+        points.append((pt_lat, pt_lon, PT_SHELTER_GAZEBO, None))
+
+    return polys, lines, points
+
+
+def encode_kmd1(polygons, lines, points, cell_size_e5=2500):
+    """Encodes micro-detail geometries into `KMD1` bytes matching `Kmd1Codec` in Kotlin."""
+    cell_deg = cell_size_e5 / 1e5
+    poly_by_cell = collections.defaultdict(list)
+    line_by_cell = collections.defaultdict(list)
+    point_by_cell = collections.defaultdict(list)
+    all_cells = set()
+
+    for ring, kind, subtype, name in polygons:
+        if len(ring) < 3 or len(ring) > 255:
+            continue
+        key = (math.floor(ring[0][0] / cell_deg), math.floor(ring[0][1] / cell_deg))
+        all_cells.add(key)
+        poly_by_cell[key].append((ring, kind, subtype, name))
+
+    for pts, kind in lines:
+        if len(pts) < 2 or len(pts) > 255:
+            continue
+        key = (math.floor(pts[0][0] / cell_deg), math.floor(pts[0][1] / cell_deg))
+        all_cells.add(key)
+        line_by_cell[key].append((pts, kind))
+
+    for lat, lon, kind, name in points:
+        key = (math.floor(lat / cell_deg), math.floor(lon / cell_deg))
+        all_cells.add(key)
+        point_by_cell[key].append((lat, lon, kind, name))
+
+    sorted_keys = sorted(all_cells)
+    cell_payloads = []
+
+    for key in sorted_keys:
+        c_lat, c_lon = key
+        origin_lat_e5 = c_lat * cell_size_e5
+        origin_lon_e5 = c_lon * cell_size_e5
+        buf = bytearray()
+
+        c_polys = poly_by_cell.get(key, [])[:65535]
+        buf.extend(struct.pack(">H", len(c_polys)))
+        for ring, kind, subtype, name in c_polys:
+            prev_lat = round(ring[0][0] * 1e5)
+            prev_lon = round(ring[0][1] * 1e5)
+            deltas = []
+            wide = False
+            for lat, lon in ring[1:]:
+                cur_lat = round(lat * 1e5)
+                cur_lon = round(lon * 1e5)
+                dl = cur_lat - prev_lat
+                dn = cur_lon - prev_lon
+                if dl < -128 or dl > 127 or dn < -128 or dn > 127:
+                    wide = True
+                deltas.append((dl, dn))
+                prev_lat, prev_lon = cur_lat, cur_lon
+            name_bytes = name.encode("utf-8")[:120].decode("utf-8", errors="ignore").encode("utf-8") if name else b""
+            has_subtype = subtype != 0
+            has_name = len(name_bytes) > 0
+            flags = (kind & 0x0F) | (0x10 if has_subtype else 0) | (0x20 if has_name else 0) | (0x40 if wide else 0)
+            buf.append(flags)
+            if has_subtype:
+                buf.append(subtype & 0xFF)
+            if has_name:
+                buf.append(len(name_bytes))
+                buf.extend(name_bytes)
+            buf.append(len(ring))
+            lat0_off = max(-32768, min(32767, round(ring[0][0] * 1e5) - origin_lat_e5))
+            lon0_off = max(-32768, min(32767, round(ring[0][1] * 1e5) - origin_lon_e5))
+            buf.extend(struct.pack(">hh", lat0_off, lon0_off))
+            for dl, dn in deltas:
+                if wide:
+                    buf.extend(struct.pack(">hh", max(-32768, min(32767, dl)), max(-32768, min(32767, dn))))
+                else:
+                    buf.extend(struct.pack(">bb", dl, dn))
+
+        c_lines = line_by_cell.get(key, [])[:65535]
+        buf.extend(struct.pack(">H", len(c_lines)))
+        for pts, kind in c_lines:
+            prev_lat = round(pts[0][0] * 1e5)
+            prev_lon = round(pts[0][1] * 1e5)
+            deltas = []
+            wide = False
+            for lat, lon in pts[1:]:
+                cur_lat = round(lat * 1e5)
+                cur_lon = round(lon * 1e5)
+                dl = cur_lat - prev_lat
+                dn = cur_lon - prev_lon
+                if dl < -128 or dl > 127 or dn < -128 or dn > 127:
+                    wide = True
+                deltas.append((dl, dn))
+                prev_lat, prev_lon = cur_lat, cur_lon
+            flags = (kind & 0x0F) | (0x40 if wide else 0)
+            buf.append(flags)
+            buf.append(len(pts))
+            lat0_off = max(-32768, min(32767, round(pts[0][0] * 1e5) - origin_lat_e5))
+            lon0_off = max(-32768, min(32767, round(pts[0][1] * 1e5) - origin_lon_e5))
+            buf.extend(struct.pack(">hh", lat0_off, lon0_off))
+            for dl, dn in deltas:
+                if wide:
+                    buf.extend(struct.pack(">hh", max(-32768, min(32767, dl)), max(-32768, min(32767, dn))))
+                else:
+                    buf.extend(struct.pack(">bb", dl, dn))
+
+        c_points = point_by_cell.get(key, [])[:65535]
+        buf.extend(struct.pack(">H", len(c_points)))
+        for lat, lon, kind, name in c_points:
+            name_bytes = name.encode("utf-8")[:120].decode("utf-8", errors="ignore").encode("utf-8") if name else b""
+            has_name = len(name_bytes) > 0
+            flags = (kind & 0x1F) | (0x20 if has_name else 0)
+            buf.append(flags)
+            lat_off = max(-32768, min(32767, round(lat * 1e5) - origin_lat_e5))
+            lon_off = max(-32768, min(32767, round(lon * 1e5) - origin_lon_e5))
+            buf.extend(struct.pack(">hh", lat_off, lon_off))
+            if has_name:
+                buf.append(len(name_bytes))
+                buf.extend(name_bytes)
+
+        cell_payloads.append((key, bytes(buf)))
+
+    header_size = 10
+    index_size = len(cell_payloads) * 12
+    out = bytearray()
+    out.extend(b"KMD1")
+    out.extend(struct.pack(">HI", cell_size_e5, len(cell_payloads)))
+    offset = header_size + index_size
+    for (c_lat, c_lon), payload in cell_payloads:
+        out.extend(struct.pack(">hhII", c_lat, c_lon, offset, len(payload)))
+        offset += len(payload)
+    for _, payload in cell_payloads:
+        out.extend(payload)
+    return bytes(out)
+
+
+def build_micro_details_kmd1_from_pbf(pbf_path, out_gz_path, within_region_bbox, work_dir):
+    fpbf = os.path.join(work_dir, "_tmp_micro.osm.pbf")
+    gseq = os.path.join(work_dir, "_tmp_micro.geojsonseq")
+    tag_filters = [
+        "nwr/leisure=playground,pitch,fitness_station,swimming_pool,garden,picnic_table",
+        "nwr/amenity=fountain,bench,waste_basket,recycling,toilets,parking,drinking_water,cafe,restaurant,fast_food,bar,pub,bbq,shelter,swimming_pool",
+        "wr/water=pool,swimming_pool",
+        "w/barrier=fence,wall,retaining_wall,hedge",
+        "w/waterway=stream,drain,ditch,canal",
+        "w/oneway=yes,-1,1,true",
+        "w/highway=pedestrian,cycleway",
+        "n/natural=tree",
+        "n/highway=traffic_signals,crossing",
+        "nwr/shop=supermarket,convenience,bakery,greengrocer",
+        "nwr/tourism=hotel,hostel,guest_house,motel,apartment",
+        "wr/landuse=residential,grass,flowerbed",
+        "wr/man_made=bridge",
+    ]
+    subprocess.run(["osmium", "tags-filter", "-O", pbf_path, *tag_filters, "-o", fpbf], check=True)
+    subprocess.run(["osmium", "export", "-O", "-u", "type_id", "-f", "geojsonseq", fpbf, "-o", gseq], check=True)
+    os.remove(fpbf)
+
+    all_polys, all_lines, all_points = [], [], []
+    for feat in iter_geojsonseq(gseq):
+        props = feat.get("properties") or {}
+        geom = feat.get("geometry") or {}
+        gtype = geom.get("type")
+        coords = geom.get("coordinates")
+        if not coords:
+            continue
+        if gtype == "Point":
+            clist = [[(coords[1], coords[0])]]
+            if not within_region_bbox(clist[0]):
+                continue
+            ps, ls, pts = classify_osm_micro_feature(props, gtype, clist)
+            all_polys.extend(ps)
+            all_lines.extend(ls)
+            all_points.extend(pts)
+        elif gtype == "LineString":
+            clist = [[(c[1], c[0]) for c in coords]]
+            if not clist[0] or not within_region_bbox(clist[0]):
+                continue
+            ps, ls, pts = classify_osm_micro_feature(props, gtype, clist)
+            all_polys.extend(ps)
+            all_lines.extend(ls)
+            all_points.extend(pts)
+        elif gtype == "Polygon":
+            clist = [[(c[1], c[0]) for c in coords[0]]]
+            if not clist[0] or not within_region_bbox(clist[0]):
+                continue
+            ps, ls, pts = classify_osm_micro_feature(props, gtype, clist)
+            all_polys.extend(ps)
+            all_lines.extend(ls)
+            all_points.extend(pts)
+        elif gtype == "MultiPolygon":
+            for poly_coords in coords:
+                if not poly_coords or not poly_coords[0]:
+                    continue
+                clist = [[(c[1], c[0]) for c in poly_coords[0]]]
+                if not within_region_bbox(clist[0]):
+                    continue
+                ps, ls, pts = classify_osm_micro_feature(props, "Polygon", clist)
+                all_polys.extend(ps)
+                all_lines.extend(ls)
+                all_points.extend(pts)
+    os.remove(gseq)
+
+    raw_blob = encode_kmd1(all_polys, all_lines, all_points)
+    gz_blob = gzip.compress(raw_blob, compresslevel=9)
+    m_sz, m_sha = _sha256_and_write(out_gz_path, gz_blob)
+    return m_sz, len(raw_blob), m_sha, len(all_polys), len(all_lines), len(all_points)
 
 
 def iter_geojsonseq(path):
@@ -1249,7 +1790,7 @@ def build_region_pack(
                 )
     os.remove(gseq)
 
-    # 2. Highways / roads / tracks / paths / railways / power lines / aerialways / cliffs
+    # 2. Highways / roads / tracks / paths / railways / power lines / aerialways / cliffs / piers / aeroways
     gseq = run_tmp_export(
         [
             "w/highway",
@@ -1257,6 +1798,8 @@ def build_region_pack(
             "w/railway=rail,light_rail,narrow_gauge",
             "w/power=line,minor_line",
             "w/natural=cliff",
+            "w/man_made=pier,breakwater",
+            "w/aeroway=runway,taxiway",
         ],
         "hw",
     )
@@ -1274,7 +1817,10 @@ def build_region_pack(
         rw = props.get("railway")
         pwr = props.get("power")
         nat = props.get("natural")
+        mm = props.get("man_made")
+        aw = props.get("aeroway")
 
+        lod_override = None
         if hw:
             if hw == "service" and props.get("service") in ("parking_aisle", "driveway", "drive-through"):
                 continue
@@ -1291,6 +1837,14 @@ def build_region_pack(
                 kind, eps = 0, 0.000005
             else:
                 continue
+        elif mm == "pier":
+            kind, eps = 5, 0.00004
+        elif mm == "breakwater":
+            kind, eps = 6, 0.00004
+        elif aw == "runway":
+            kind, eps, lod_override = 37, 0.00004, 1
+        elif aw == "taxiway":
+            kind, eps, lod_override = 37, 0.00004, 2
         elif aerial in ("cable_car", "gondola", "chair_lift", "drag_lift", "t-bar", "j-bar", "platter", "rope_tow", "mixed_lift", "goods"):
             kind, eps = 10, 0.00008
         elif rw in ("rail", "light_rail", "narrow_gauge"):
@@ -1309,7 +1863,8 @@ def build_region_pack(
         if len(simp) >= 2:
             idx += 1
             diff, is_private, is_ford = classify_osm_trail_meta(props)
-            lod_tier = _classify_road_lod_tier(hw, props) if hw else 0
+            lod_tier = lod_override if lod_override is not None else (_classify_road_lod_tier(hw, props) if hw else 0)
+            bridge_val = str(props.get("bridge") or "").strip().lower()
             feats.append(
                 {
                     "id": f"{rid}_hw_{idx}",
@@ -1319,7 +1874,7 @@ def build_region_pack(
                     "difficulty": diff,
                     "kind": kind,
                     "lod_tier": lod_tier,
-                    "is_bridge": props.get("bridge") == "yes",
+                    "is_bridge": bridge_val not in ("", "no", "false"),
                     "is_steps": hw == "steps",
                     "is_private": is_private,
                     "is_ford": is_ford,
@@ -1346,9 +1901,13 @@ def build_region_pack(
     gseq = run_tmp_export(
         [
             "nwr/natural=wood,scrub,heath,bare_rock,scree,shingle,grassland,beach,sand,wetland,glacier",
-            "nwr/landuse=forest,residential,commercial,retail,industrial,meadow,grass,village_green,farmland,orchard,vineyard,military,cemetery,quarry",
+            "nwr/landuse=forest,residential,commercial,retail,industrial,meadow,grass,village_green,recreation_ground,farmland,orchard,vineyard,military,cemetery,quarry",
             "nwr/military",
-            "nwr/leisure=park,nature_reserve",
+            "nwr/leisure=park,nature_reserve,stadium,sports_centre,track,golf_course",
+            "nwr/amenity=parking,school,university,college,kindergarten,hospital",
+            "nwr/office=government",
+            "nwr/power=plant",
+            "nwr/aeroway=apron,helipad",
             "nwr/boundary=protected_area,national_park",
             "w/natural=coastline",
         ],
@@ -1358,6 +1917,7 @@ def build_region_pack(
     for feat in iter_geojsonseq(gseq):
         geom, props = feat.get("geometry") or {}, feat.get("properties") or {}
         nat, lu, lei, bnd = props.get("natural"), props.get("landuse"), props.get("leisure"), props.get("boundary")
+        am, off, pw, aw = props.get("amenity"), props.get("office"), props.get("power"), props.get("aeroway")
         gtype = geom.get("type")
         name = pick_name(props)[:50]
         if nat == "coastline" and gtype in ("LineString", "MultiLineString"):
@@ -1380,15 +1940,29 @@ def build_region_pack(
             kind, eps = 13, 0.00030
         elif bnd in ("protected_area", "national_park") or lei == "nature_reserve":
             kind, eps = 14, 0.00035
-        elif lu in ("residential", "commercial", "retail", "industrial"):
+        elif lu == "residential":
             kind, eps = 16, 0.00022
+        elif am == "parking":
+            kind, eps = 30, 0.00018
+        elif lei == "park" or lu in ("recreation_ground", "village_green"):
+            kind, eps = 31, 0.00022
+        elif lu == "industrial" or pw == "plant":
+            kind, eps = 32, 0.00022
+        elif lu in ("commercial", "retail"):
+            kind, eps = 33, 0.00022
+        elif am in ("school", "university", "college", "kindergarten", "hospital") or off == "government":
+            kind, eps = 34, 0.00020
+        elif lei in ("stadium", "sports_centre", "track", "golf_course"):
+            kind, eps = 35, 0.00020
+        elif aw in ("apron", "helipad"):
+            kind, eps = 36, 0.00018
         elif nat in ("scrub", "heath"):
             kind, eps = 17, 0.00028
         elif nat in ("bare_rock", "scree", "shingle"):
             kind, eps = 18, 0.00028
         elif nat == "glacier":
             kind, eps = 24, 0.00028
-        elif nat == "grassland" or lu in ("meadow", "grass", "village_green") or lei == "park":
+        elif nat == "grassland" or lu in ("meadow", "grass"):
             kind, eps = 19, 0.00028
         elif nat in ("beach", "sand"):
             kind, eps = 20, 0.00022
@@ -1420,7 +1994,7 @@ def build_region_pack(
                     simp.append(simp[0])
                 idx += 1
                 feats.append(
-                    {"id": f"{rid}_lc_{idx}", "name": name if kind in (14, 27, 28, 29) else "", "ref": "", "is_marked": False, "difficulty": 0, "kind": kind, "points": simp}
+                    {"id": f"{rid}_lc_{idx}", "name": name if kind in (14, 27, 28, 29, 31, 34, 35, 36) else "", "ref": "", "is_marked": False, "difficulty": 0, "kind": kind, "points": simp}
                 )
     os.remove(gseq)
 
@@ -1548,10 +2122,13 @@ def build_region_pack(
             "n/man_made=water_well,water_tap",
             "n/highway=bus_stop",
             "n/railway=station,halt",
+            "nwr/public_transport=station",
+            "n/emergency=fire_lookout",
+            "nwr/sport=climbing",
             "nwr/tourism=camp_site,caravan_site,alpine_hut,wilderness_hut,viewpoint,hotel,hostel,guest_house,motel,museum,attraction,gallery,information",
             "nwr/shop=supermarket,convenience,bakery,mall,outdoor,sports",
-            "nwr/leisure=park",
-            "nwr/historic=ruins,castle,monastery,fort,archaeological_site",
+            "nwr/leisure=park,water_park",
+            "nwr/historic=ruins,castle,monastery,fort,archaeological_site,monument,memorial,caravanserai",
         ],
         "pois",
     )
@@ -1629,11 +2206,19 @@ def build_region_pack(
         work_dir,
     )
 
+    m_sz, m_raw_sz, m_sha, m_polys, m_lines, m_pts = build_micro_details_kmd1_from_pbf(
+        pbf_path,
+        os.path.join(out_assets_dir, f"{rid}__micro_details.kmd.gz"),
+        within_region_bbox,
+        work_dir,
+    )
+
     print(
         f"Region {rid}: {len(deduped)} POIs ({p_sz/1024:.0f} KB), "
         f"{len(feats)} trails/roads/lc (KTR1 {t1_sz/1024/1024:.2f} MB, KTR2 {t2_sz/1024/1024:.2f} MB), "
         f"{len(wfeats)} water ({w_sz/1024:.0f} KB), "
-        f"{b_cnt} buildings ({b_sz/1024:.0f} KB)",
+        f"{b_cnt} buildings ({b_sz/1024:.0f} KB), "
+        f"micro {m_polys}p/{m_lines}l/{m_pts}pt ({m_sz/1024:.0f} KB)",
         flush=True,
     )
 
@@ -1659,6 +2244,7 @@ def build_region_pack(
             "pois.json.gz": {"url": f"{rel_base}/{rid}__pois.json.gz", "size": p_sz, "raw_size": len(raw_pois), "sha256": p_sha},
             "water.bin.gz": {"url": f"{rel_base}/{rid}__water.bin.gz", "size": w_sz, "raw_size": len(raw_water), "sha256": w_sha},
             "buildings.kbld.gz": {"url": f"{rel_base}/{rid}__buildings.kbld.gz", "size": b_sz, "raw_size": b_raw_sz, "sha256": b_sha},
+            "micro_details.kmd.gz": {"url": f"{rel_base}/{rid}__micro_details.kmd.gz", "size": m_sz, "raw_size": m_raw_sz, "sha256": m_sha},
         },
     }
     return entry

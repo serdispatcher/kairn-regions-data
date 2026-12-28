@@ -61,7 +61,12 @@ def cmd_check_only(args):
         for r in c_regs:
             m_entry = reg_map.get(r["id"], {})
             m_files = m_entry.get("files") or {}
-            if int(m_entry.get("pack_schema") or 1) < PACK_SCHEMA_VERSION or "trails_v2.bin.gz" not in m_files or "buildings.kbld.gz" not in m_files:
+            if (
+                int(m_entry.get("pack_schema") or 1) < PACK_SCHEMA_VERSION
+                or "trails_v2.bin.gz" not in m_files
+                or "buildings.kbld.gz" not in m_files
+                or "micro_details.kmd.gz" not in m_files
+            ):
                 needs_schema_upgrade = True
             dt = parse_iso_utc(m_entry.get("osm_timestamp"))
             if dt is None:
@@ -223,6 +228,10 @@ def cmd_merge_meta(args):
             fpath = os.path.join(root, fname)
             payload = json.load(open(fpath, encoding="utf-8"))
             for rid, entry in payload.get("regions", {}).items():
+                prev_files = (reg_map.get(rid) or {}).get("files") or {}
+                merged_files = dict(prev_files)
+                merged_files.update(entry.get("files") or {})
+                entry["files"] = merged_files
                 reg_map[rid] = entry
                 merged_count += 1
 
