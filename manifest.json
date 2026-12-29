@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-28T15:55:40Z",
+  "updated_at": "2026-12-29T12:50:55Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -2718,8 +2718,9 @@
     },
     "ie_kerry_carrauntoohil": {
       "id": "ie_kerry_carrauntoohil",
-      "version": 11,
-      "osm_timestamp": "2026-12-06T21:21:20Z",
+      "version": 12,
+      "pack_schema": 4,
+      "osm_timestamp": "2026-12-28T21:21:02Z",
       "name_en": "Ireland — Kerry & Carrauntoohil",
       "name_ru": "Ирландия — Керри и Каррантуил",
       "name_tr": "İrlanda — Kerry ve Carrauntoohil",
@@ -2748,33 +2749,39 @@
       "files": {
         "trails.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ie_kerry_carrauntoohil__trails.bin.gz",
-          "size": 3742661,
-          "raw_size": 9769266,
-          "sha256": "96bb8b55b5c8a1c5b20c0589ce34845e2506db48074df4c0d3869ba0e3d0c480"
+          "size": 5388040,
+          "raw_size": 12666038,
+          "sha256": "b69753f184c2157f91269fae80b3f35f99c6ad689d78174cf8d5074d77b928db"
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ie_kerry_carrauntoohil__pois.json.gz",
-          "size": 120899,
-          "raw_size": 799438,
-          "sha256": "cbc25a344667043450c1bb1f629dbe0c59ca8cb896e1c72a1ddb69092a8eaaf7"
+          "size": 124229,
+          "raw_size": 818558,
+          "sha256": "2ccfd53011a85e24aa8a17028bb66e4d43881a4758b2945548c96653f9923169"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ie_kerry_carrauntoohil__water.bin.gz",
-          "size": 284729,
-          "raw_size": 582128,
-          "sha256": "4dffaf4e7b6761658dbd88a26bfb0da7716cfcd94a6e0f5e1b432e21386268d2"
+          "size": 333291,
+          "raw_size": 671293,
+          "sha256": "33a8d1594cdd206fa9d2cf5f0d6a647d39c998e2b165767049feb90573402b5d"
         },
         "buildings.kbld.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ie_kerry_carrauntoohil__buildings.kbld.gz",
-          "size": 1820158,
-          "raw_size": 2639599,
-          "sha256": "ba05beb2aa971c57baa91d11d6c7b83e92c6776c54a0a05935b43cff637c1c81"
+          "size": 2524179,
+          "raw_size": 3649814,
+          "sha256": "4bc6c2c2c83c96a3746bf169842c8299b572daa8141b82e5927b88783c216485"
         },
         "micro_details.kmd.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ie_kerry_carrauntoohil__micro_details.kmd.gz",
-          "size": 862242,
-          "raw_size": 1098277,
-          "sha256": "3e39c7d9b73eff8517a8aa3342a6fb3181d2ddb065174306ce7788e428680053"
+          "size": 2004323,
+          "raw_size": 2888116,
+          "sha256": "5dfda4fbcd87b5f44e0b80f43c44537b7bd0cb31c8066977969523a63a818023"
+        },
+        "trails_v2.bin.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ie_kerry_carrauntoohil__trails_v2.bin.gz",
+          "size": 5564443,
+          "raw_size": 13383776,
+          "sha256": "dcc23ee29259ae42a9192bd8d9ea272b0227520a04794e45a418c8278d52bd71"
         }
       }
     },
@@ -2853,8 +2860,9 @@
     },
     "et_simien_mountains": {
       "id": "et_simien_mountains",
-      "version": 10,
-      "osm_timestamp": "2026-12-06T21:21:20Z",
+      "version": 11,
+      "pack_schema": 4,
+      "osm_timestamp": "2026-12-28T21:21:02Z",
       "name_en": "Ethiopia — Simien Mountains (Ras Dashen)",
       "name_ru": "Эфиопия — горы Сымен (Рас-Дашэн)",
       "name_tr": "Etiyopya — Simien Dağları (Ras Dashen)",
@@ -2879,33 +2887,39 @@
       "files": {
         "trails.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/et_simien_mountains__trails.bin.gz",
-          "size": 809403,
-          "raw_size": 1703240,
-          "sha256": "5a02dae1c5340c8cf7f6302e931e58e332822f8ca3344526f2d1d4895dd9f169"
+          "size": 1421132,
+          "raw_size": 2914901,
+          "sha256": "9c5796e2df7f5e99d1bccabfe2de8e13a8ebb4e7821f88c7c979dd83115662e8"
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/et_simien_mountains__pois.json.gz",
-          "size": 14614,
-          "raw_size": 94138,
-          "sha256": "ec68412def7911d271bd6614ec777d9d98292f6ebf9571d8bd206403584f26b6"
+          "size": 18983,
+          "raw_size": 115482,
+          "sha256": "e90878bc8df43522826703ca41ff3b91a14315767dc29c2450dd37fcc83275ed"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/et_simien_mountains__water.bin.gz",
-          "size": 229211,
-          "raw_size": 378685,
-          "sha256": "a66c340d38d4ad50f88fb5fe0dbd8fdda8bbd6f8fca3bbbea913241808ab57c3"
+          "size": 332470,
+          "raw_size": 595438,
+          "sha256": "a96f18e88bd53a978e5b8aa6bd374deecc0e5078fd0d2c5ee61c07cc2fa9918d"
         },
         "buildings.kbld.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/et_simien_mountains__buildings.kbld.gz",
-          "size": 125080,
-          "raw_size": 204077,
-          "sha256": "1f129c412735d802c84b7b253d1eded143be4508c1da8ffe31371b4716128fd6"
+          "size": 186725,
+          "raw_size": 300023,
+          "sha256": "ecad93a97cca3a077b1c339f052a95f39d7e111ad013c3eeff630c8d50df2d76"
         },
         "micro_details.kmd.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/et_simien_mountains__micro_details.kmd.gz",
-          "size": 261984,
-          "raw_size": 380367,
-          "sha256": "3583d2bec1f3e3613e40e715adbe6ac29421f10753368c912fcd457682aa9f76"
+          "size": 361170,
+          "raw_size": 520247,
+          "sha256": "99ffdd55ef3ba7b4e2ee1b50d94a6aafbd0885ade337675fd094f901912a665d"
+        },
+        "trails_v2.bin.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/et_simien_mountains__trails_v2.bin.gz",
+          "size": 1429641,
+          "raw_size": 2967089,
+          "sha256": "1af69030ac11553374ad99fd1c72b19bfa5cc1b8cbcdc9537803c5b001d14c4f"
         }
       }
     },
@@ -3115,8 +3129,9 @@
     },
     "alps_bernese_oberland": {
       "id": "alps_bernese_oberland",
-      "version": 11,
-      "osm_timestamp": "2026-12-06T21:21:20Z",
+      "version": 12,
+      "pack_schema": 4,
+      "osm_timestamp": "2026-12-28T21:21:02Z",
       "name_en": "Bernese Alps — Jungfrau & Eiger",
       "name_ru": "Бернские Альпы — Юнгфрау и Эйгер",
       "name_tr": "Bern Alpleri — Jungfrau ve Eiger",
@@ -3144,40 +3159,47 @@
       "files": {
         "trails.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_bernese_oberland__trails.bin.gz",
-          "size": 22235061,
-          "raw_size": 59870280,
-          "sha256": "63204061efb2138881c9b2542c24bf29fa101d542524a9cf9648e8e08733b761"
+          "size": 31244658,
+          "raw_size": 76291760,
+          "sha256": "096ecaa8395251bffc46a89dff9d4af33329d584a09c8df5eaf7186ee2926826"
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_bernese_oberland__pois.json.gz",
-          "size": 326034,
-          "raw_size": 2043737,
-          "sha256": "ce157302533387caac55734cf2c4dba59a60a90f68791bb559c2c2660ccbf7b4"
+          "size": 327906,
+          "raw_size": 2046519,
+          "sha256": "1cd44f6cf3107b4cab2a20dbf13cb8b290659deaf154c16f8547e833334c1b6f"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_bernese_oberland__water.bin.gz",
-          "size": 373553,
-          "raw_size": 671630,
-          "sha256": "a29176a7b5dc5baf53f3f4535ba534dc6ba933d936f858f55afd5b4facc7c0dc"
+          "size": 412964,
+          "raw_size": 743140,
+          "sha256": "076a1e3f066835435633cff7bf46724a115996dcbf8161e6890afd01ab3d7202"
         },
         "buildings.kbld.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_bernese_oberland__buildings.kbld.gz",
-          "size": 7501044,
-          "raw_size": 10894977,
-          "sha256": "e1c91be7e1b4c5f0c08662f3b385b2a7e27353e933c18d1a5849c59b87b1ca35"
+          "size": 12336073,
+          "raw_size": 17706187,
+          "sha256": "1fb9f7f1ae697cf13db0775b105f8d3e7ce2e745981d71f38d8b7e5ecb64a957"
         },
         "micro_details.kmd.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_bernese_oberland__micro_details.kmd.gz",
-          "size": 3610861,
-          "raw_size": 4675725,
-          "sha256": "26fc68157d036d10a089c0a2668f85ba32cc2e4332bfdcc4885da755b8c4c466"
+          "size": 6422939,
+          "raw_size": 8342826,
+          "sha256": "630b285119f99e5e1c66794eb228183e673831c53f3b6fa17f67d873d59efddc"
+        },
+        "trails_v2.bin.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_bernese_oberland__trails_v2.bin.gz",
+          "size": 32079076,
+          "raw_size": 79866252,
+          "sha256": "ce704be41a861bcf3cae638ed5ab71ae12ea7af058aaf9b157095e0ef5e7b5af"
         }
       }
     },
     "alps_dolomites": {
       "id": "alps_dolomites",
-      "version": 11,
-      "osm_timestamp": "2026-12-06T21:21:20Z",
+      "version": 12,
+      "pack_schema": 4,
+      "osm_timestamp": "2026-12-28T21:21:02Z",
       "name_en": "Dolomites",
       "name_ru": "Доломитовые Альпы",
       "name_tr": "Dolomitler",
@@ -3204,40 +3226,47 @@
       "files": {
         "trails.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_dolomites__trails.bin.gz",
-          "size": 18211658,
-          "raw_size": 41563060,
-          "sha256": "4e0e76b8718b4143603a2a0e18b70cd431f304f2de2309dd0ac20ad2f5ce83f2"
+          "size": 25323714,
+          "raw_size": 54932572,
+          "sha256": "98f358aa63261ccc1324dd65456ac69fa18e24fd6db3f28a066c0d6ea104ea04"
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_dolomites__pois.json.gz",
-          "size": 330955,
-          "raw_size": 1986753,
-          "sha256": "36952b91f888c9d682a5bbe6cdb30d0c73a21c38510c2ecc5c664a2632edf965"
+          "size": 331943,
+          "raw_size": 1990035,
+          "sha256": "02e39375cdc527775c264ef009f0874538e1e2b74a6b985b4a4e82b2f0a51921"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_dolomites__water.bin.gz",
-          "size": 245256,
-          "raw_size": 428035,
-          "sha256": "d1379f6161f77a4734e3e87ea15728bcbcd020eb46f12424e92f25916ab96d69"
+          "size": 278712,
+          "raw_size": 488792,
+          "sha256": "ed5cb0b941db92bd942972a77084a3d6918c7d7a25eb8e927d629ae9d1ca9ac2"
         },
         "buildings.kbld.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_dolomites__buildings.kbld.gz",
-          "size": 4663156,
-          "raw_size": 6508405,
-          "sha256": "7cbed9d5d273e976f3243c6ceb1365addaae48fb400a22ed387265c1f7c4d6e6"
+          "size": 8974525,
+          "raw_size": 12511750,
+          "sha256": "8d515b6f6e092f2d0b6f08bdd77a329c5678958041c96422f9da7ed025a92651"
         },
         "micro_details.kmd.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_dolomites__micro_details.kmd.gz",
-          "size": 3060549,
-          "raw_size": 4003254,
-          "sha256": "60be04685b1b7593be87fd46a9b8b68a9ccaae75e1ca62a3c9af6060df7c1747"
+          "size": 6144377,
+          "raw_size": 8093191,
+          "sha256": "ab76c0677dea3c99ea6cb1fd55021cb3c168831998697473a985a5568a2fd63a"
+        },
+        "trails_v2.bin.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_dolomites__trails_v2.bin.gz",
+          "size": 25841982,
+          "raw_size": 57086209,
+          "sha256": "d5a74214b8730ef65dd0c2b641718f3ee65f4bc2bc459887ae8fc1c6273d9153"
         }
       }
     },
     "alps_mont_blanc_chamonix": {
       "id": "alps_mont_blanc_chamonix",
-      "version": 11,
-      "osm_timestamp": "2026-12-06T21:21:20Z",
+      "version": 12,
+      "pack_schema": 4,
+      "osm_timestamp": "2026-12-28T21:21:02Z",
       "name_en": "Mont Blanc, Chamonix & Zermatt",
       "name_ru": "Монблан, Шамони и Церматт",
       "name_tr": "Mont Blanc, Chamonix ve Zermatt",
@@ -3270,33 +3299,39 @@
       "files": {
         "trails.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_mont_blanc_chamonix__trails.bin.gz",
-          "size": 40750418,
-          "raw_size": 113901301,
-          "sha256": "b28d0b76efda2adf15fe7569b7db0c51698d8f0a858036a4143efafa5c4d814b"
+          "size": 57625430,
+          "raw_size": 145538950,
+          "sha256": "41d50a146dce2fb2a53ac9a80f206c38141ec82b91830dc56b55565ae9b59e34"
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_mont_blanc_chamonix__pois.json.gz",
-          "size": 335215,
-          "raw_size": 2097705,
-          "sha256": "0426e3814acc50dbe5331825f03eaa6691ab6c106dda1323027ec73a9b12a570"
+          "size": 337955,
+          "raw_size": 2105833,
+          "sha256": "89bfde5a5559b7520911433d50caccda88d9d69aaedb336a3940cd288b54965c"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_mont_blanc_chamonix__water.bin.gz",
-          "size": 705261,
-          "raw_size": 1306522,
-          "sha256": "9468d6d8f13e1ab45d093339c61c500df2a99c53d90201b39036138b48662ba1"
+          "size": 792686,
+          "raw_size": 1465840,
+          "sha256": "965bb2aeb945eb2fea27c383401bf3aa528045772b273c653dfc8dd6ed3af0f1"
         },
         "buildings.kbld.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_mont_blanc_chamonix__buildings.kbld.gz",
-          "size": 17449607,
-          "raw_size": 25207168,
-          "sha256": "8e0c797118fd6ab29f89854049389379704e7ac8ce80bb994c30cdf7edaf6422"
+          "size": 23387607,
+          "raw_size": 33546344,
+          "sha256": "ef5746f798988d926c2f156535e4820500a74edf030bcc1d28439e1e720bd7a1"
         },
         "micro_details.kmd.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_mont_blanc_chamonix__micro_details.kmd.gz",
-          "size": 10432537,
-          "raw_size": 13752447,
-          "sha256": "c913f5f63494f8dd32f939555b7deb35b370f1986db1bbf5012afdb0bf18eddd"
+          "size": 14517947,
+          "raw_size": 19146871,
+          "sha256": "6e85af25045e40296bebcc143a2a33d6d3ef494e7430c259bb332eed5cb7f652"
+        },
+        "trails_v2.bin.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/alps_mont_blanc_chamonix__trails_v2.bin.gz",
+          "size": 59195671,
+          "raw_size": 152298498,
+          "sha256": "f76c36c14aebbfa25a1e46ba17ffd114eb13656671a0fa53ef522d1583974261"
         }
       }
     },
@@ -3733,8 +3768,9 @@
     },
     "es_pyrenees": {
       "id": "es_pyrenees",
-      "version": 10,
-      "osm_timestamp": "2026-12-06T21:21:20Z",
+      "version": 11,
+      "pack_schema": 4,
+      "osm_timestamp": "2026-12-28T21:21:02Z",
       "name_en": "Pyrenees, Andorra & Aneto",
       "name_ru": "Пиренеи, Андорра и Ането",
       "name_tr": "Pireneler, Andorra ve Aneto",
@@ -3765,33 +3801,39 @@
       "files": {
         "trails.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/es_pyrenees__trails.bin.gz",
-          "size": 16191468,
-          "raw_size": 33928879,
-          "sha256": "4f26adbceadc2b76e10275389b94fbee8395785e1e586cda72b8929a176b2866"
+          "size": 24089126,
+          "raw_size": 49088597,
+          "sha256": "b82d18f03b7c2e864442bf157f97abdab0a38db166a85589beaea0b791ed9873"
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/es_pyrenees__pois.json.gz",
-          "size": 182444,
-          "raw_size": 1099256,
-          "sha256": "dc944cee19f6e637d0c34bf2dfd9406094fe7a23f8ee0e7c10cef464a247c5c1"
+          "size": 322145,
+          "raw_size": 1942947,
+          "sha256": "43c86a049484e252aecce92df8626642626944ea7a31a5652f657603739f8ff5"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/es_pyrenees__water.bin.gz",
-          "size": 506879,
-          "raw_size": 858916,
-          "sha256": "34e649e26d62c71673b56ae5652412a5258d017f529f717fd55b089c06132292"
+          "size": 590306,
+          "raw_size": 1024506,
+          "sha256": "6dd25c98b03a30740e3d51dc15848f62565eb15a85a77d90cd8de8749e65e5f8"
         },
         "buildings.kbld.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/es_pyrenees__buildings.kbld.gz",
-          "size": 1768113,
-          "raw_size": 2495855,
-          "sha256": "af403a9c5d8fac9877854eb10504a8b7184f740c722b8e017b8d82a7708602ca"
+          "size": 3315070,
+          "raw_size": 4686970,
+          "sha256": "5c1f83f5d9462658e665376d80d6917d50f8f8df5fa0ce939e817ae92a487561"
         },
         "micro_details.kmd.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/es_pyrenees__micro_details.kmd.gz",
-          "size": 3225574,
-          "raw_size": 4201142,
-          "sha256": "2147935635073fe0a155cca4560d7a375254c12534f5e7cfdfc1766c086ab93b"
+          "size": 4733811,
+          "raw_size": 6230400,
+          "sha256": "2fb45469073a19991dc1318eefaea82c2234ff948951ade36be7ae4fad1ca1d3"
+        },
+        "trails_v2.bin.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/es_pyrenees__trails_v2.bin.gz",
+          "size": 24411819,
+          "raw_size": 50551082,
+          "sha256": "5dcfdbceae18e82b1f9dacfc2838a4d4b6fd4bec6103e893fccfdda56e24ac67"
         }
       }
     },
@@ -4731,8 +4773,9 @@
     },
     "np_annapurna_pokhara": {
       "id": "np_annapurna_pokhara",
-      "version": 11,
-      "osm_timestamp": "2026-12-06T21:21:20Z",
+      "version": 12,
+      "pack_schema": 4,
+      "osm_timestamp": "2026-12-28T21:21:02Z",
       "name_en": "Annapurna, Mustang & Pokhara",
       "name_ru": "Аннапурна, Мустанг и Покхара",
       "name_tr": "Annapurna, Mustang ve Pokhara",
@@ -4761,40 +4804,47 @@
       "files": {
         "trails.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/np_annapurna_pokhara__trails.bin.gz",
-          "size": 5250264,
-          "raw_size": 11252133,
-          "sha256": "2a3b595a02174217612ddb43b02d29e9a04174acd69eeb3f667ab5079aae9518"
+          "size": 8447770,
+          "raw_size": 18227946,
+          "sha256": "43c346851997309e77bb2a787738217c793b389b02a7f4577d71485fe11d0d99"
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/np_annapurna_pokhara__pois.json.gz",
-          "size": 239746,
-          "raw_size": 1707056,
-          "sha256": "4ab4f2d70b3e8a48386e6c5432be69b52332d412b15155f29260240832fffbc7"
+          "size": 240945,
+          "raw_size": 1715125,
+          "sha256": "d63ac114924ed0a683a9a1938544f6a8ca3feb4863aa41091b6ebd242006f1db"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/np_annapurna_pokhara__water.bin.gz",
-          "size": 245801,
-          "raw_size": 418851,
-          "sha256": "8decd26f2dca0549b666f69ad895bee9bc833385c8b4544100fbb8b441ec8efc"
+          "size": 290960,
+          "raw_size": 506137,
+          "sha256": "c5109edb5a63b647ab77faa2980d43ebf691996e4391709344e4f6a8b6f5f539"
         },
         "buildings.kbld.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/np_annapurna_pokhara__buildings.kbld.gz",
-          "size": 4568976,
-          "raw_size": 7624626,
-          "sha256": "e01781cd6901ee448413ad84814851facd38db3b5e4c8ee3a74989e9b1c2f681"
+          "size": 7024295,
+          "raw_size": 11736128,
+          "sha256": "1493c5743fedd2c518c05be06afe5da3ca0e0283ea24e14d728f35846b406e03"
         },
         "micro_details.kmd.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/np_annapurna_pokhara__micro_details.kmd.gz",
-          "size": 641772,
-          "raw_size": 874861,
-          "sha256": "baf6091d6b48d738bb64ce55099c2a811ba040331b4fa6840e1a822f435e420c"
+          "size": 840241,
+          "raw_size": 1129680,
+          "sha256": "b7d27236efe9e562fd3fa00790fe75f6c908d0cd4b0929dfbf3605dc2eb5e2b0"
+        },
+        "trails_v2.bin.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/np_annapurna_pokhara__trails_v2.bin.gz",
+          "size": 8607976,
+          "raw_size": 18750277,
+          "sha256": "869561225388ff2276138fac25d1be5d6aa95f40ef3d4ad55561a649273ed0f6"
         }
       }
     },
     "np_everest_khumbu": {
       "id": "np_everest_khumbu",
-      "version": 11,
-      "osm_timestamp": "2026-12-06T21:21:20Z",
+      "version": 12,
+      "pack_schema": 4,
+      "osm_timestamp": "2026-12-28T21:21:02Z",
       "name_en": "Everest, Khumbu & Makalu",
       "name_ru": "Эверест, Кхумбу и Макалу",
       "name_tr": "Everest, Khumbu ve Makalu",
@@ -4823,33 +4873,39 @@
       "files": {
         "trails.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/np_everest_khumbu__trails.bin.gz",
-          "size": 6251898,
-          "raw_size": 12515233,
-          "sha256": "a3fc18445dac093097b21f61bd0f00aa0c955bfdc85702b56f42fb9cea64a206"
+          "size": 9889731,
+          "raw_size": 20768544,
+          "sha256": "0ec4d204b44434ebbf6ccf8ad5563d97f8e1f76db1deaa5033cf4e03996531b8"
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/np_everest_khumbu__pois.json.gz",
-          "size": 100066,
-          "raw_size": 674794,
-          "sha256": "de1a85f7837ba67f7a5ec74875c35152f6b4453eca3408bf447c741754cfc2fd"
+          "size": 100794,
+          "raw_size": 678891,
+          "sha256": "174d30630bb44a773e5c6f800d2b0515c3c7bd635e7dcab7bca16731ab624ca7"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/np_everest_khumbu__water.bin.gz",
-          "size": 197952,
-          "raw_size": 336698,
-          "sha256": "f3667cf753a5ba6673fd10b6fc4815fe86aad26b685bab35607dfdb298791907"
+          "size": 233191,
+          "raw_size": 405672,
+          "sha256": "c8e8a1b0483b43ac34bba92733f791f9991b385e7f01730c240c4729687f9b5f"
         },
         "buildings.kbld.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/np_everest_khumbu__buildings.kbld.gz",
-          "size": 3988384,
-          "raw_size": 6906598,
-          "sha256": "a6887a431b57676ea5fa1136af15c6da07a32f9fd3e0e8537c7e40da70fd094c"
+          "size": 6170040,
+          "raw_size": 10615380,
+          "sha256": "a93ae539bd001325adfacf1e94810c68686e1ae5970c3ed22353dd07e0f203b5"
         },
         "micro_details.kmd.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/np_everest_khumbu__micro_details.kmd.gz",
-          "size": 538387,
-          "raw_size": 688719,
-          "sha256": "22bdfe4e20afc4a090c25e9cb059d3631940acfa348c52d2475837bd22570b0c"
+          "size": 724808,
+          "raw_size": 925899,
+          "sha256": "02b038d3e78b81933ec11b670aee1706b7535f6d152d909506fff955cbb50e72"
+        },
+        "trails_v2.bin.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/np_everest_khumbu__trails_v2.bin.gz",
+          "size": 9983853,
+          "raw_size": 21203734,
+          "sha256": "b0fd50127dafbbef38e8ecfb320bb987b7d5ae9d20d4dd92b26afe242b57ee76"
         }
       }
     },
@@ -6293,8 +6349,9 @@
     },
     "sk_pl_high_tatras": {
       "id": "sk_pl_high_tatras",
-      "version": 11,
-      "osm_timestamp": "2026-12-06T21:21:20Z",
+      "version": 12,
+      "pack_schema": 4,
+      "osm_timestamp": "2026-12-28T21:21:02Z",
       "name_en": "High & Low Tatras",
       "name_ru": "Высокие и Низкие Татры",
       "name_tr": "Yüksek ve Alçak Tatralar",
@@ -6322,33 +6379,39 @@
       "files": {
         "trails.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/sk_pl_high_tatras__trails.bin.gz",
-          "size": 24114189,
-          "raw_size": 61288956,
-          "sha256": "b54f0874ce3943ec7b4b41e632827925a99a2b7ca7e83445da3ab8c79cded99d"
+          "size": 33379020,
+          "raw_size": 77223428,
+          "sha256": "ba89eee679ed8db6ed94ce9b1723a5f6ba06e7d676e0fb4ba25072805e5a403f"
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/sk_pl_high_tatras__pois.json.gz",
-          "size": 307170,
-          "raw_size": 2028035,
-          "sha256": "b7ab578003fbc1fccb4317e1da1df8768fa9714b5a154f589f186f5f6cfc1a79"
+          "size": 313352,
+          "raw_size": 2009020,
+          "sha256": "fdc03e4f647fd04f67b7b4fa0ee719fc0cd3224fd34c9b601863b3610fde3ba7"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/sk_pl_high_tatras__water.bin.gz",
-          "size": 518018,
-          "raw_size": 915883,
-          "sha256": "1d2df991083fc940630823eba30c72be66b17f38bbdb9e073c6cd26b6f2f8913"
+          "size": 592714,
+          "raw_size": 1056875,
+          "sha256": "b5e80f343aae148165d3356405a73ed598f7e4430edc6520b8fda11b4f9f42cf"
         },
         "buildings.kbld.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/sk_pl_high_tatras__buildings.kbld.gz",
-          "size": 13909518,
-          "raw_size": 20343662,
-          "sha256": "d90c1b03dd320a2e73051f05868dff8a8ad5776d99fcf7a5cb6f5e55e518fa8b"
+          "size": 20731069,
+          "raw_size": 30210768,
+          "sha256": "fd6e7f49ff783c419a32e1c9ebdcfb6ad5baec81a6cb158cf687aaf66638bb14"
         },
         "micro_details.kmd.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/sk_pl_high_tatras__micro_details.kmd.gz",
-          "size": 6286398,
-          "raw_size": 8307035,
-          "sha256": "f23d51a2eb4c71daaa005ebad3dd2ab891beabb144d94069f79aa10a21f05f4a"
+          "size": 11402282,
+          "raw_size": 15367652,
+          "sha256": "ac904f176809130b7b772e6144fa89cc34e3985f44ea1515d0ce6e47b72ecdd0"
+        },
+        "trails_v2.bin.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/sk_pl_high_tatras__trails_v2.bin.gz",
+          "size": 34296408,
+          "raw_size": 81267141,
+          "sha256": "261f6c6da61e3502f25abb34dc618c037eb8748681b53e6725e12de6e47c71aa"
         }
       }
     },
