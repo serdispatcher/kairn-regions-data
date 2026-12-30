@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-29T12:50:55Z",
+  "updated_at": "2026-12-30T09:32:37Z",
   "regions": {
     "antalya_taurus": {
       "id": "antalya_taurus",
@@ -5523,8 +5523,9 @@
     },
     "ru_karelia_ladoga": {
       "id": "ru_karelia_ladoga",
-      "version": 11,
-      "osm_timestamp": "2026-12-06T21:21:20Z",
+      "version": 12,
+      "pack_schema": 4,
+      "osm_timestamp": "2026-12-29T21:22:51Z",
       "name_en": "Karelia, Lake Ladoga & Valaam",
       "name_ru": "Карелия, Ладога и Валаам",
       "name_tr": "Karelya, Ladoga Gölü ve Valaam",
@@ -5584,40 +5585,47 @@
       "files": {
         "trails.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_karelia_ladoga__trails.bin.gz",
-          "size": 25746978,
-          "raw_size": 56568399,
-          "sha256": "aa9f4d741888d7bf668e3c2e63f0a00f6cdefe3ad95afb9f34cd6695b9fd1833"
+          "size": 29811281,
+          "raw_size": 63223244,
+          "sha256": "501d31ea06a45d467d4f769da3e04ddf87b2ce4220773cd0d5ef267b7ae6fed7"
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_karelia_ladoga__pois.json.gz",
-          "size": 334857,
-          "raw_size": 2342643,
-          "sha256": "49e85a143d100ed71478c50140b02faf82ac95b5e1672aecae299eb787929254"
+          "size": 341669,
+          "raw_size": 2358889,
+          "sha256": "448db6184976a0b37768bca4e4813c3c69696c74691c96e15b14df6ca578ade0"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_karelia_ladoga__water.bin.gz",
-          "size": 5533410,
-          "raw_size": 9688233,
-          "sha256": "494c303fbeea81edd6928a7216ae52194cf0ff1fed24dd6f049eb6954e241e80"
+          "size": 5819495,
+          "raw_size": 10261816,
+          "sha256": "023457bd5a4c836bf52080adb4ead8587e705850a91c9595694d6016dab0bda7"
         },
         "buildings.kbld.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_karelia_ladoga__buildings.kbld.gz",
-          "size": 3273991,
-          "raw_size": 4723575,
-          "sha256": "a5a736a2e79577cfd699b7c79527b4627605a6186baa11ffad30b24850c1bc50"
+          "size": 5520426,
+          "raw_size": 8062470,
+          "sha256": "9d3e4ffb43628dcc9c26b128423e46958a5e20eaec8f62d8c562124e734511e4"
         },
         "micro_details.kmd.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_karelia_ladoga__micro_details.kmd.gz",
-          "size": 3114686,
-          "raw_size": 4037119,
-          "sha256": "86692fda2ef99e4504b885ffea02f5f20c21222e5ec80b8adbc697372d6f89f5"
+          "size": 5461127,
+          "raw_size": 7205812,
+          "sha256": "10f301a0d62b6a1b7d7ab566b06041596fddc691cdca5921547fa09e92e6a5e4"
+        },
+        "trails_v2.bin.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_karelia_ladoga__trails_v2.bin.gz",
+          "size": 30245956,
+          "raw_size": 65488170,
+          "sha256": "751e50c4e407d7728022370986bda0879d18d28060c855b2c379ba032222f0ee"
         }
       }
     },
     "ru_khibiny_kola": {
       "id": "ru_khibiny_kola",
-      "version": 11,
-      "osm_timestamp": "2026-12-06T21:21:20Z",
+      "version": 12,
+      "pack_schema": 4,
+      "osm_timestamp": "2026-12-29T21:22:51Z",
       "name_en": "Khibiny, Lovozero & Kola Peninsula",
       "name_ru": "Хибины, Ловозёры и Кольский п-ов",
       "name_tr": "Hibini, Lovozero ve Kola Yarımadası",
@@ -5662,40 +5670,47 @@
       "files": {
         "trails.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_khibiny_kola__trails.bin.gz",
-          "size": 6131944,
-          "raw_size": 11269091,
-          "sha256": "46f8d2d7697196ade134a08113dd3d72d5a19fa96fd541172334a972eafbb788"
+          "size": 6862698,
+          "raw_size": 12454149,
+          "sha256": "ea7633e8ec2796d3c2645b2ea28ef1b5dc1731750fc4eaf3919edadf863911d7"
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_khibiny_kola__pois.json.gz",
-          "size": 108098,
-          "raw_size": 718906,
-          "sha256": "5178383ce7a4a973bfad02dff21335a7cfc1b8113247316664823bace22588fc"
+          "size": 117578,
+          "raw_size": 774349,
+          "sha256": "8e10e4569353c14857d3b0e23d8926ca33f2ca673a28c4d8d82cd30fd2ed2d3b"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_khibiny_kola__water.bin.gz",
-          "size": 3226901,
-          "raw_size": 5692396,
-          "sha256": "0f3115982439cb6a72b02f840361ca17e60d8ea156f87ce55489c110fc0062d4"
+          "size": 3309242,
+          "raw_size": 5836836,
+          "sha256": "f9136cbcf0856e9a33b873d2cb8bdbd4b92d3ace7d96a41bd8dcf3eb3a6068ad"
         },
         "buildings.kbld.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_khibiny_kola__buildings.kbld.gz",
-          "size": 485576,
-          "raw_size": 640593,
-          "sha256": "47dd4e4dd7d853b0f0ed1bfc9ac928f1c389334f82c8e8a789fad9dea5e51578"
+          "size": 538316,
+          "raw_size": 734653,
+          "sha256": "fc3efef5feb972f7e51fe944fa9b334a395e4614c4c803de07bea483a875a204"
         },
         "micro_details.kmd.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_khibiny_kola__micro_details.kmd.gz",
-          "size": 677882,
-          "raw_size": 915379,
-          "sha256": "dc8225e77dc6481bc45acd6ebaa641f5cd89290d477bfb19277d1151669729fd"
+          "size": 739034,
+          "raw_size": 1000739,
+          "sha256": "870c7ef9facad423c3bc5571bdfd9bd9e35f65602a0fa7d41df3b9a091afe3c8"
+        },
+        "trails_v2.bin.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_khibiny_kola__trails_v2.bin.gz",
+          "size": 6993019,
+          "raw_size": 12903192,
+          "sha256": "66a1e56fc0cf85421d75ea982e58f04998c63aee7e8d0c832f3ef5aae0f84328"
         }
       }
     },
     "ru_moscow_central": {
       "id": "ru_moscow_central",
-      "version": 11,
-      "osm_timestamp": "2026-12-06T21:21:20Z",
+      "version": 12,
+      "pack_schema": 4,
+      "osm_timestamp": "2026-12-29T21:22:51Z",
       "name_en": "Moscow & Golden Ring",
       "name_ru": "Москва, Подмосковье и Золотое кольцо",
       "name_tr": "Moskova ve Altın Halka",
@@ -5754,40 +5769,47 @@
       "files": {
         "trails.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_moscow_central__trails.bin.gz",
-          "size": 55573860,
-          "raw_size": 138072025,
-          "sha256": "66aa23e75843ca5729ffcebe56cc80b9a9bb02a00af3dca65165f88187c7c04a"
+          "size": 69539877,
+          "raw_size": 159804585,
+          "sha256": "bb373175d4f456426fd1b139148b4750e360e36aa1a5dc4cda2688190d765a4b"
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_moscow_central__pois.json.gz",
-          "size": 326961,
-          "raw_size": 2301213,
-          "sha256": "3e98ec1af8b174f3182b2d3df0b2a3457b678e1134178adceba20b2301216e43"
+          "size": 374900,
+          "raw_size": 2383451,
+          "sha256": "efc87dbd0cef50c36ead4768ad9b67de1b71a0e7e6f9f9d8463f28a9a3809b46"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_moscow_central__water.bin.gz",
-          "size": 4580863,
-          "raw_size": 8155384,
-          "sha256": "20e27c0cacbcb7fa3361e1d08f8edb7ea20c7d29e561bce9f5de2cc6a49aa803"
+          "size": 5016845,
+          "raw_size": 8978777,
+          "sha256": "00ba1552b7e8f6898a06619e380b34068653e268501902c32e12db78f4f74239"
         },
         "buildings.kbld.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_moscow_central__buildings.kbld.gz",
-          "size": 31638582,
-          "raw_size": 45706086,
-          "sha256": "a4c357119f23d3b6e3cab66d2fd5d558f59e8f74506fb0fb4aa09d988b6a0a02"
+          "size": 34752120,
+          "raw_size": 50357622,
+          "sha256": "6ea1a49783e0e58054a4a06b0841320451293c6e07bb25e2210121c46a5829c2"
         },
         "micro_details.kmd.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_moscow_central__micro_details.kmd.gz",
-          "size": 16523101,
-          "raw_size": 21164116,
-          "sha256": "a7c60f7437e753073e20c473c815093802c816ce5adb9f50e8f0a6dcbc6dd17c"
+          "size": 18416030,
+          "raw_size": 23764060,
+          "sha256": "1a78fb8b12c4618947a05f40ae3b2a85e09446da21a6dd5019cc094ce4a77ee3"
+        },
+        "trails_v2.bin.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_moscow_central__trails_v2.bin.gz",
+          "size": 71586534,
+          "raw_size": 168239117,
+          "sha256": "cd1b8532685c721fe7d35791f44ecc1079f53c664931ec04319842fb8496435d"
         }
       }
     },
     "ru_polar_northern_ural": {
       "id": "ru_polar_northern_ural",
-      "version": 10,
-      "osm_timestamp": "2026-12-06T21:21:20Z",
+      "version": 11,
+      "pack_schema": 4,
+      "osm_timestamp": "2026-12-29T21:22:51Z",
       "name_en": "Subpolar & Polar Urals",
       "name_ru": "Приполярный и Полярный Урал",
       "name_tr": "Kutup Altı ve Kutup Uralları",
@@ -5847,33 +5869,39 @@
       "files": {
         "trails.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_polar_northern_ural__trails.bin.gz",
-          "size": 2465261,
-          "raw_size": 4215335,
-          "sha256": "9c3f36d0372536d4ba19048bbf56d40381be70efdc5bebfafeb3ae6ce4c4d76b"
+          "size": 2890880,
+          "raw_size": 4939244,
+          "sha256": "43316ce10206bb979effaa198f7ed31a8b6fcfb6798193755ab39f3c176bfdce"
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_polar_northern_ural__pois.json.gz",
-          "size": 18295,
-          "raw_size": 113379,
-          "sha256": "4fcac1f24bae1efc65078aae020821a2ba2b30db04d2513d2b49ff84dfd9bc3d"
+          "size": 24755,
+          "raw_size": 151488,
+          "sha256": "89ba4c7188167465499ba558a680dddc638fd0426b0bf827dbc3e395e23a1634"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_polar_northern_ural__water.bin.gz",
-          "size": 1270423,
-          "raw_size": 2199667,
-          "sha256": "1a52cc3dd770e6da87c14da3eb771b9e2439ca84a5d0bce2e095eece92998b8b"
+          "size": 1450348,
+          "raw_size": 2523681,
+          "sha256": "47955f569736cb7563ff4b1eede0812b7e491b29f78a74381089c292436f792c"
         },
         "buildings.kbld.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_polar_northern_ural__buildings.kbld.gz",
-          "size": 101187,
-          "raw_size": 143002,
-          "sha256": "3c4d60b83f3b729c84e1c433f5bc8f5d15f4248a96a683cf958fce83cab7bd32"
+          "size": 115996,
+          "raw_size": 164059,
+          "sha256": "330c1ef84f422e442791f710a16f4270c06b60cfded3223aff602c9619243c8c"
         },
         "micro_details.kmd.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_polar_northern_ural__micro_details.kmd.gz",
-          "size": 462792,
-          "raw_size": 626947,
-          "sha256": "fd9d0137bdc6dd77730dfe4c7a3a6126834b9a3d41e389ae6c9f2cc02af9fb10"
+          "size": 482169,
+          "raw_size": 653680,
+          "sha256": "69591ed611aba5513849e76490576a08584c028975724af63cd947572ffe7df8"
+        },
+        "trails_v2.bin.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_polar_northern_ural__trails_v2.bin.gz",
+          "size": 2911400,
+          "raw_size": 5038950,
+          "sha256": "7be6ee268bb709452b3b6b3b1d3988d0ca2b7f73ce9524b4d58671c1a92862f0"
         }
       }
     },
@@ -6197,8 +6225,9 @@
     },
     "ru_southern_ural": {
       "id": "ru_southern_ural",
-      "version": 11,
-      "osm_timestamp": "2026-12-06T21:21:20Z",
+      "version": 12,
+      "pack_schema": 4,
+      "osm_timestamp": "2026-12-29T21:22:51Z",
       "name_en": "Southern Urals, Taganay & Iremel",
       "name_ru": "Южный Урал, Таганай и Иремель",
       "name_tr": "Güney Ural, Taganay ve İremel",
@@ -6241,40 +6270,47 @@
       "files": {
         "trails.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_southern_ural__trails.bin.gz",
-          "size": 8875321,
-          "raw_size": 18240656,
-          "sha256": "177875e231708d590be754d3525d3fb5f749ddea945fe1de58892aca7cd28fb8"
+          "size": 11165390,
+          "raw_size": 21828860,
+          "sha256": "47aa0fc23fb1901dfaa9796d1d7b753cbd6821dec1bd1028c913a0ae8cf0ead8"
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_southern_ural__pois.json.gz",
-          "size": 272170,
-          "raw_size": 1809479,
-          "sha256": "e17b7b6ba4b1515d82c74a2a24ebea2e2041d2a87a0387f9862fa4cccc52f97c"
+          "size": 284387,
+          "raw_size": 1891223,
+          "sha256": "922166d4efd0f44841a5c6712b7251f61102bba80eb4ebd1a821ff8f8b4ed61a"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_southern_ural__water.bin.gz",
-          "size": 1004362,
-          "raw_size": 1632701,
-          "sha256": "92f80a06f480a78bda669ed3726b078fb27fd578613da1e57b9b8161dfc6e40c"
+          "size": 1101842,
+          "raw_size": 1813419,
+          "sha256": "8d24d0060d88126322367a2f447c5af64d1095c72cf60a60cc3ea1f05f6e0522"
         },
         "buildings.kbld.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_southern_ural__buildings.kbld.gz",
-          "size": 4263505,
-          "raw_size": 6525632,
-          "sha256": "455a51f005815193f90073055e3966c6a767e6fe33cae63a881791c45ccb1170"
+          "size": 4989344,
+          "raw_size": 7621051,
+          "sha256": "13b01ef94cb4025d3e75960844964a54051320d03bcc6d91f8af596c8eceab03"
         },
         "micro_details.kmd.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_southern_ural__micro_details.kmd.gz",
-          "size": 1064823,
-          "raw_size": 1425034,
-          "sha256": "14cfeb1953bb05b0a45cbc99c773041b7ca9ba0d882ebbb8d75277a523be90d0"
+          "size": 1269432,
+          "raw_size": 1697773,
+          "sha256": "8744033874f10862eac4aceba65efab1d40219f2ad5543804b5303f4dd02bafb"
+        },
+        "trails_v2.bin.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_southern_ural__trails_v2.bin.gz",
+          "size": 11480315,
+          "raw_size": 22970544,
+          "sha256": "992738afae6b968d12f92e14edec3d565aa5d4991449af0a79b3288245720aae"
         }
       }
     },
     "ru_spb_leningrad": {
       "id": "ru_spb_leningrad",
-      "version": 11,
-      "osm_timestamp": "2026-12-06T21:21:20Z",
+      "version": 12,
+      "pack_schema": 4,
+      "osm_timestamp": "2026-12-29T21:22:51Z",
       "name_en": "Saint Petersburg & Leningrad Region",
       "name_ru": "Санкт-Петербург и Ленобласть",
       "name_tr": "Sankt-Peterburg ve Leningrad Bölgesi",
@@ -6317,33 +6353,39 @@
       "files": {
         "trails.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_spb_leningrad__trails.bin.gz",
-          "size": 19824427,
-          "raw_size": 50362226,
-          "sha256": "504a8d8197b5a1e8a4b1c6b6259cfc881d363bcbf0a77bc09163b333bed99bb3"
+          "size": 24505607,
+          "raw_size": 57712066,
+          "sha256": "8efade64b1c8bee2e6eba965371c8859b5f97bf5f5280352937dc656521e829e"
         },
         "pois.json.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_spb_leningrad__pois.json.gz",
-          "size": 325918,
-          "raw_size": 2340454,
-          "sha256": "35697a3dfcd0f808a2a7f6bdeb506f2f1487321873c2de575a7bcf68529b6511"
+          "size": 348447,
+          "raw_size": 2357116,
+          "sha256": "6f38caa3949940081cec00dcc8523dd104b84b3664972a1b2c771aec2bbbb8bc"
         },
         "water.bin.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_spb_leningrad__water.bin.gz",
-          "size": 1774512,
-          "raw_size": 3071148,
-          "sha256": "4af2d72894dc18bb14cdb43cfe053da89ef673d002662359e6a33770173d1ff6"
+          "size": 1946097,
+          "raw_size": 3401675,
+          "sha256": "b698c0a64d9d978d70f77251350d3e38730b89701ad581f481d240e715e5b9cd"
         },
         "buildings.kbld.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_spb_leningrad__buildings.kbld.gz",
-          "size": 9468686,
-          "raw_size": 13976270,
-          "sha256": "28fe3bd02d71beef3662697b9b0ce61efbe4b451f3db147aead18ff89f17cf48"
+          "size": 10683528,
+          "raw_size": 15800104,
+          "sha256": "10d63902962aff84a8aebc49d89e33398e27ae5ff3e4ca44b54e4dcbc9de3d78"
         },
         "micro_details.kmd.gz": {
           "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_spb_leningrad__micro_details.kmd.gz",
-          "size": 4983913,
-          "raw_size": 6556071,
-          "sha256": "fb1081f9d0880a0a4068b5fa828b8e7970b675133e2eb60d6104fb7063e3fecb"
+          "size": 6246073,
+          "raw_size": 8315959,
+          "sha256": "e2a9d7d41c7482cf359a5d4857033e281a3483101a5051f9020c78a9d40135c1"
+        },
+        "trails_v2.bin.gz": {
+          "url": "https://github.com/serdispatcher/kairn-regions-data/releases/download/vectors-latest/ru_spb_leningrad__trails_v2.bin.gz",
+          "size": 25200328,
+          "raw_size": 60718876,
+          "sha256": "fdfb42a7c6a4fce9793dd86ba1ba7e0686e546929db68f73f9f9df8f8d82f8f2"
         }
       }
     },
