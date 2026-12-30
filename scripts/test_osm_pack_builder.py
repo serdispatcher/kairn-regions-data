@@ -600,9 +600,9 @@ class TestOsmPackBuilderLocalization(unittest.TestCase):
                     f.write(b"fresh-complete-data")
                 return type("Res", (), {"returncode": 0})()
 
-            with patch("osm_pack_builder.subprocess.run", side_effect=fake_run), patch(
-                "osm_pack_builder.time.sleep", side_effect=lambda s: sleeps.append(s)
-            ):
+            with patch.dict(os.environ, {"GITHUB_ACTIONS": ""}), patch(
+                "osm_pack_builder.subprocess.run", side_effect=fake_run
+            ), patch("osm_pack_builder.time.sleep", side_effect=lambda s: sleeps.append(s)):
                 download_file("https://example.com/test.osm.pbf", dst)
 
             self.assertEqual(len(cmds), 2)
@@ -612,6 +612,49 @@ class TestOsmPackBuilderLocalization(unittest.TestCase):
             self.assertGreater(sleeps[0], 2.0)
             with open(dst, "rb") as f:
                 self.assertEqual(f.read(), b"fresh-complete-data")
+
+
+class TestDownloadFile(unittest.TestCase):
+    def test_fails_fast_on_consecutive_curl_7(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            dst = os.path.join(tmpdir, "blocked.osm.pbf")
+            calls = []
+
+            def fake_run(cmd):
+                calls.append(list(cmd))
+                return type("Res", (), {"returncode": 7})()
+
+            with patch("osm_pack_builder.subprocess.run", side_effect=fake_run), patch(
+                "osm_pack_builder.time.sleep"
+            ):
+                with self.assertRaises(RuntimeError) as ctx:
+                    download_file("https://example.com/blocked.osm.pbf", dst)
+
+            self.assertIn("connection refused", str(ctx.exception))
+            self.assertEqual(len(calls), 6)
+
+    def test_retries_transient_error_and_succeeds(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            dst = os.path.join(tmpdir, "ok.osm.pbf")
+            tmp = dst + ".tmp"
+            calls = []
+
+            def fake_run(cmd):
+                calls.append(list(cmd))
+                if len(calls) < 3:
+                    return type("Res", (), {"returncode": 28})()
+                with open(tmp, "wb") as f:
+                    f.write(b"pbf-bytes")
+                return type("Res", (), {"returncode": 0})()
+
+            with patch("osm_pack_builder.subprocess.run", side_effect=fake_run), patch(
+                "osm_pack_builder.time.sleep"
+            ):
+                download_file("https://example.com/ok.osm.pbf", dst)
+
+            self.assertEqual(len(calls), 3)
+            with open(dst, "rb") as f:
+                self.assertEqual(f.read(), b"pbf-bytes")
 
 
 if __name__ == "__main__":

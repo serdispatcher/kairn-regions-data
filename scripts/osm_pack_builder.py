@@ -79,7 +79,10 @@ def download_file(url, dst):
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     tmp = dst + ".tmp"
     print(f"Downloading {url} -> {dst}...", flush=True)
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        time.sleep(random.uniform(1.0, 4.0))
     max_attempts = 15
+    consecutive_conn_refused = 0
     for attempt in range(max_attempts):
         cmd = ["curl", "-fL"]
         if os.path.exists(tmp) and os.path.getsize(tmp) > 0:
@@ -104,6 +107,16 @@ def download_file(url, dst):
             os.replace(tmp, dst)
             print(f"Downloaded {os.path.basename(dst)} ({os.path.getsize(dst) / 1024 / 1024:.1f} MB)", flush=True)
             return
+        if res.returncode == 7:
+            consecutive_conn_refused += 1
+            if consecutive_conn_refused >= 6:
+                raise RuntimeError(
+                    f"Failed to download {url}: connection refused (curl exit 7) "
+                    f"{consecutive_conn_refused} times in a row — runner IP may be temporarily "
+                    "rate-limited by host; re-run workflow for a fresh runner."
+                )
+        else:
+            consecutive_conn_refused = 0
         if res.returncode == 33 or (os.path.exists(tmp) and os.path.getsize(tmp) == 0):
             try:
                 os.remove(tmp)
